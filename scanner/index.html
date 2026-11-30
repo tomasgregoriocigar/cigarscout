@@ -163,7 +163,7 @@ Promise.all([fetch("data-meta.json").then(r=>r.json()),fetch("data-0.json").then
  DATA.forEach(function(c){DATA_BY_ID[idKey(c.brand,c.line,c.vitola)]=c});
  buildNameIndex();
  if(typeof tcResolveMisses==="function"){try{tcResolveMisses()}catch(e){}}
- document.getElementById("searchStatus").textContent="Catalogue loaded: "+DATA.length+" cigar identities. Search to begin.";
+ document.getElementById("searchStatus").textContent="Catalogue loaded: "+DATA.length.toLocaleString()+" cigars, "+DATA.filter(function(c){return c.prices&&c.prices.length}).length.toLocaleString()+" with verified prices. Search to begin.";
 }).catch(function(e){document.getElementById("searchStatus").textContent="Data failed to load: "+e});
 document.getElementById("btnSearch").addEventListener("click",function(){
  var q=norm(document.getElementById("q").value); var out=document.getElementById("lineResults"); out.innerHTML="";
@@ -1056,7 +1056,7 @@ $("btnScanAgain").addEventListener("click",function(){
  ["verdict","vitolaCard","scanCard","bandCard"].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display="none";});
  document.getElementById("lineResults").innerHTML="";
  var e=document.getElementById("scanEfforts"); if(e)e.style.display="block";
- setStatus("Catalogue loaded — <b>"+DATA.length.toLocaleString()+" priced cigars</b>. Photograph the band, or type its name in the search.");
+ setStatus("Catalogue loaded — <b>"+DATA.length.toLocaleString()+" cigars, "+DATA.filter(function(c){return c.prices&&c.prices.length}).length.toLocaleString()+" with verified prices</b>. Photograph the band, or type its name in the search.");
  window.scrollTo({top:0,behavior:"smooth"});
 });
 </script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1a0436df2f214d81b4258178c56bba9b"}'></script><!-- End Cloudflare Web Analytics -->
