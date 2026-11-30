@@ -68,10 +68,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <div id="histBody" style="display:none"><div id="histBackRow" style="margin:2px 0 10px"><button type="button" onclick="document.getElementById('btnHist').click();document.getElementById('histCard').scrollIntoView({block:'start'});" style="color:#ffe1a1;background:#2b241d;border:1px solid #d8a94e;border-radius:999px;padding:9px 22px;font-weight:700;font-size:15px;cursor:pointer">&#8249; Back</button></div>
 <div id="histList"></div>
 <div style="margin-top:10px;border-top:1px solid #e5d9c3;padding-top:10px">
-<div class="small"><b>Members keep every scan — unlimited history.</b> Free history holds your last 5 scans on this phone, each with the prices it saw, date-stamped. Membership stores them all, and V2 adds price-change alerts on the cigars in your history and your humidor. Join the list and we will email you when membership opens.</div>
-<input id="histEmail" type="email" placeholder="you@email.com" autocomplete="email" style="width:100%;padding:12px;border-radius:10px;border:1px solid #d8c9a8;font-size:16px;margin-top:8px">
-<button id="btnHistSave" style="margin-top:8px">Save my history — join the list</button>
-<div class="small" id="histSaveMsg" style="margin-top:6px"></div>
+<div class="small">Your scan history holds your last 5 scans on this phone, each with the prices it saw, date-stamped.</div>
 <div style="margin-top:10px;border-top:1px solid #e5d9c3;padding-top:10px">
 <div class="small"><b>Found-it alerts.</b> When we price a cigar you scanned, a dot appears on your home screen icon and you get one notification. Nothing else, ever.</div>
 <button id="btnAlerts" class="secondary" style="margin-top:8px">Turn on found-it alerts</button>
@@ -618,39 +615,13 @@ function renderBandNoMatch(){
  showBandCard();
 }
 function renderBandLimit(){
- $("bName").textContent="That's today's five";
- $("bMeta").textContent="Free-service limit reached for today.";
+ $("bName").textContent="Try the search";
+ $("bMeta").textContent="";
  $("bPill").style.display="none";
- var subbed=false;
- try{subbed=!!localStorage.getItem("tc_subscribed")}catch(e){}
- var html="Unfortunately, as a free service, we have a per-user limit of <b>5 successful scans a day</b>, and you've used today's five. Please come back tomorrow.<div style='margin-top:8px'>You can still type the brand or line in the search on this page. The prices are the same.</div>";
- if(!subbed){
-  html+="<div style='margin-top:12px'>Join the free mailing list and today's limit doubles: <b>5 more scans, right now.</b></div><div style='margin-top:8px;display:flex;gap:8px;flex-wrap:wrap'><input id='subEmail' type='email' placeholder='you@email.com' style='flex:1;min-width:180px;padding:10px;border-radius:8px;border:1px solid #6b543a;background:#241a12;color:#f5ead9'><button id='subBtn' class='btn' type='button'>Join and unlock 5 more</button></div><div id='subMsg' style='margin-top:6px'></div>";
- }
- $("bLines").innerHTML=html;
+ $("bLines").innerHTML="You can still type the brand or line in the search on this page. The prices are the same.";
  $("bBtns").style.display="none";
- $("bMoreRow").style.display="none";
+ $("bMoreRow").style.display="block";
  showBandCard();
- if(!subbed){
-  var btn=$("subBtn");
-  if(btn)btn.addEventListener("click",subscribeFromLimit);
- }
-}
-function subscribeFromLimit(){
- var inp=$("subEmail"),msg=$("subMsg");
- var email=((inp&&inp.value)||"").trim();
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){if(msg)msg.textContent="That email doesn't look right. Check it and try again.";return}
- if(msg)msg.textContent="Joining...";
- fetch(VISION_ENDPOINT.replace(/\/identify$/,"/subscribe"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email})})
- .then(function(r){return r.json()})
- .then(function(j){
-  if(j&&j.ok){
-   try{localStorage.setItem("tc_subscribed","1")}catch(e){}
-   $("bName").textContent="You're on the list";
-   $("bLines").innerHTML="Five more scans are unlocked for today. Scan the next band whenever you're ready.";
-  }else if(msg){msg.textContent="That didn't take. Try once more in a moment."}
- })
- .catch(function(){if(msg)msg.textContent="That didn't take. Try once more in a moment."});
 }
 function renderBandError(html){
  $("bName").textContent="The band reader didn't run";
