@@ -1,85 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4ZJFW35M55"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-4ZJFW35M55');
-</script>
-
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The $14.95 Charge — TrustedCigar</title>
-<meta name="description" content="Seeing a mystery $14.95 monthly charge after buying cigars online? What the checkout add-on programs are, which store group runs them, and how to cancel.">
-<link rel="stylesheet" href="styles.css">
+<title>Page moved — TrustedCigar</title>
+<link rel="canonical" href="https://trustedcigar.com/">
+<meta http-equiv="refresh" content="0; url=https://trustedcigar.com/">
+<meta name="robots" content="noindex">
 </head>
 <body>
-<div id="tcBackBar" style="position:sticky;top:0;z-index:65;display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#171310;border-bottom:1px solid #3a322a"><button type="button" onclick="tcGoBack()" style="color:#ffe1a1;background:#2b241d;border:1px solid #d8a94e;border-radius:999px;padding:9px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit">&#8249; Back</button><a href="/app/" style="color:#f5ead9;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #6b543a;border-radius:999px;padding:9px 20px">Home</a></div><script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
-
-<div id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
-  <div class="box">
-    <h2 id="ag-title">Are you 21 or older?</h2>
-    <p>TrustedCigar is a price and retailer-rating resource for adults of legal smoking age. We do not sell cigars.</p>
-    <button id="ag-yes">Yes — enter</button>
-    <button class="no" id="ag-no">No</button>
-    <p class="ev" id="ag-msg"></p>
-  </div>
-</div>
-<header class="site">
-  <div class="wrap">
-    <div class="brand"><div class="mark">✓</div><div class="name">Trusted<b>Cigar</b></div></div>
-    <nav class="main">
-      <a href="index.html">Home</a><a href="trust-index.html">Retailer Trust Index</a>
-      <a href="prices.html">Price checks</a>
-      <a href="standard.html">The Standard</a><a href="/scanner/">Scan a cigar</a>
-    </nav>
-  </div>
-</header>
-
-<section>
-  <div class="wrap">
-    <h1 style="font-size:34px">The truth about the $14.95 charge</h1>
-    <p class="sub">If a charge of about <strong>$14.95 to $16.52 a month</strong> appeared on your statement after an online cigar order — under a name you don't recognize — you are not alone, and you probably never agreed to it in any way you'd remember.</p>
-
-    <h2 class="sec" style="margin-top:26px">What it is</h2>
-    <p>Reviewers across several storefronts describe the same pattern: somewhere in checkout, an add-on "rewards" or "value" program is attached — a pre-ticked box, a post-purchase pop-up, a line in the fine print. The cigars ship. Then the monthly charge begins. Cancelling is reported as difficult; some reviewers describe being charged <em>after</em> cancelling, one to the tune of about $290.</p>
-
-    <h2 class="sec" style="margin-top:26px">Who runs the storefronts</h2>
-    <p>The storefronts where this pattern is documented — Cigars International and Thompson Cigar among them — are not independent competitors. They are brands of one parent company, Scandinavian Tobacco Group. The program names differ by storefront ("PuroPerks" at one, "Value Plus" at another). The pattern doesn't.</p>
-
-    <h2 class="sec" style="margin-top:26px">What to do if it's on your statement</h2>
-    <div class="cards">
-      <div class="card"><h3>1. Find the program name</h3><p class="ev">The charge descriptor on your statement is the program's billing name — search it exactly, in quotes, with the word "cancel."</p></div>
-      <div class="card"><h3>2. Cancel in writing</h3><p class="ev">Cancel through the program's own channel and keep the confirmation. Reviewers who relied on a phone promise report the charges continuing.</p></div>
-      <div class="card"><h3>3. Dispute what they won't refund</h3><p class="ev">If charges continue after cancellation, dispute with your card issuer and attach the cancellation confirmation. Card issuers know this pattern.</p></div>
-      <div class="card"><h3>4. Check every storefront</h3><p class="ev">Ordered from more than one store in this group? Each storefront runs its own program name — check for more than one enrollment.</p></div>
-    </div>
-
-    <h2 class="sec" style="margin-top:30px">Why it decides our ratings</h2>
-    <p class="sub">Under <a href="standard.html">the Standard</a>, an unresolved surprise-billing pattern earns an automatic Do Not Recommend — no score, however high, and no price, however low, offsets it. The retailers running these storefronts are listed as <a href="trust-index.html">Do Not Recommend</a> until the pattern stops and affected customers are made whole. That is what a standard is for: a line that money can't move.</p>
-  </div>
-</section>
-
-<footer class="site"><div class="wrap">
-  <p>TrustedCigar does not sell cigars. This page summarizes patterns documented in public consumer reviews and ratings, cited in our <a href="trust-index.html">Trust Index</a>. Adults 21+.</p>
-</div></footer>
-<script>
-(function(){
-  var gate=document.getElementById('agegate');
-  try{ if(sessionStorage.getItem('tc-age')==='1'){ gate.style.display='none'; } }catch(e){}
-  document.getElementById('ag-yes').addEventListener('click',function(){
-    try{ sessionStorage.setItem('tc-age','1'); }catch(e){}
-    gate.style.display='none';
-  });
-  document.getElementById('ag-no').addEventListener('click',function(){
-    document.getElementById('ag-msg').textContent='Sorry — this resource is for adults 21 and older.';
-  });
-})();
-</script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1a0436df2f214d81b4258178c56bba9b"}'></script><!-- End Cloudflare Web Analytics -->
-<script type="text/javascript" src="https://cdn.ywxi.net/js/1.js" async></script>
+<p>This page has moved. <a href="https://trustedcigar.com/">Continue to the current page</a>.</p>
 </body>
 </html>
