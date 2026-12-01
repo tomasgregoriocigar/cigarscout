@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TrustedCigar — Your launch point</title>
-<meta name="description" content="TrustedCigar on your phone: scan a cigar for its verified per-stick price, check retailer trust, and read the Standard. Scores are never for sale.">
+<meta name="description" content="TrustedCigar on your phone: scan a cigar for its verified per-stick price.">
 <link rel="stylesheet" href="/styles.css">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -38,10 +38,10 @@
 <div id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
   <div class="box">
     <h2 id="ag-title">Are you 21 or older?</h2>
-    <p>TrustedCigar is a price and retailer-rating resource for adults of legal smoking age. We do not sell cigars.</p>
+    <p>TrustedCigar is a cigar price-comparison resource for adults 21 and over. We do not sell cigars.</p>
     <button id="ag-yes">Yes — enter</button>
     <button class="no" id="ag-no">No</button>
-    <p class="ev" id="ag-msg"></p>
+    
   </div>
 </div>
 
@@ -56,9 +56,10 @@
       <a href="/scanner/">Scan a cigar</a>
       <a href="/ask/#ask-tito-form">Ask Cubichi</a>
       <a href="/cubichi/">Cubichi</a>
-      <a href="/trust-index.html">Retailer Trust Index</a>
+      
       <a href="/prices.html">Price checks</a>
-      <a href="/standard.html">The Standard</a>
+      
+      
     </nav>
   </div>
 </header>
@@ -66,7 +67,7 @@
 <div class="hero">
   <div class="wrap">
     <h1>Your cigar, checked.</h1>
-    <p class="lede">Standing in the shop with a stick in your hand? Photograph the band and get today's verified per-stick price across the retailers that meet the Standard — read from their own pages, never guessed.</p>
+    <p class="lede">Standing in the shop with a stick in your hand? Photograph the band and get today's verified per-stick price across the retailers we track — read from their own pages, never guessed.</p>
     <span class="scanbox"><a class="cta" href="/scanner/">Scan a cigar — check its price</a></span>
   </div>
 </div>
@@ -83,7 +84,7 @@
       <input id="appAlertsEmail" type="email" placeholder="you@email.com" autocomplete="email" style="width:100%;box-sizing:border-box;padding:12px;border:2px solid #d8a94e;border-radius:12px;font-size:16px">
       <button id="appAlertsSave" type="button" style="margin-top:8px;width:100%;background:#2b1d10;color:#fff;border:0;border-radius:12px;padding:12px;font-size:16px;font-weight:700;cursor:pointer">Save email and turn on alerts</button>
     </div>
-    <p class="ev" id="appAlertsMsg" style="margin:6px 0 0"></p>
+    
   </div>
 </div>
 
@@ -93,11 +94,12 @@
   <div class="wrap">
     <h2 class="sec">Everything TrustedCigar does</h2>
     <div class="cards">
-      <div class="card" style="display:flex;gap:14px;align-items:center"><img src="data:image/webp;base64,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" alt="Cubichi, the TrustedCigar cigar expert" style="width:84px;height:126px;object-fit:cover;border-radius:10px;flex:none"><div><h3 style="margin-top:0"><a href="/ask/#ask-tito-form">Ask Cubichi</a></h3><p class="ev">Cubichi is our cigar expert. Ask him a question right on his page: a price, a rating, or what to smoke next. Every answer is checked against the verified prices before it posts.</p></div></div>
+      <div class="card" style="display:flex;gap:14px;align-items:center"><img src="data:image/webp;base64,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" alt="Cubichi, the TrustedCigar cigar expert" style="width:84px;height:126px;object-fit:cover;border-radius:10px;flex:none"><div><h3 style="margin-top:0"><a href="/ask/#ask-tito-form">Ask Cubichi</a></h3><p class="ev">Cubichi is our cigar expert. Ask him a question right on his page: a price or what to smoke next. Every answer is checked against the verified prices before it posts.</p></div></div>
       <div class="card"><h3><a href="/cubichi/">Cubichi</a></h3><p class="ev">Cubichi is the Cuban of the family. He keeps the culture corner: cigar heritage, the stories behind the bands, and yes, he dances. Prices still come from the verified data, never from his charm.</p></div>
-      <div class="card"><h3><a href="/prices.html">Price checks</a></h3><p class="ev">Verified per-stick prices across trust-cleared retailers, checked on the retailer's own page.</p></div>
-      <div class="card"><h3><a href="/trust-index.html">Retailer Trust Index</a></h3><p class="ev">Every major online cigar retailer, scored on published evidence. Scores are never for sale.</p></div>
-      <div class="card"><h3><a href="/standard.html">The Standard</a></h3><p class="ev">How retailers are scored, what the bar is, and exactly what qualifying takes.</p></div>
+      <div class="card"><h3><a href="/prices.html">Price checks</a></h3><p class="ev">Verified per-stick prices across the retailers we track, checked on the retailer's own page.</p></div>
+      
+      
+      
     </div>
   </div>
 </section>
@@ -114,7 +116,7 @@
       </div>
       <div id="tcAppDone" style="display:none">
         <p style="margin:0"><strong>You're on the list — the link is on its way.</strong></p>
-        <p class="ev" id="tcAppDoneEmail" style="margin:6px 0 0"></p>
+        
       </div>
     </div>
   </div>
@@ -122,8 +124,8 @@
 
 <footer class="site">
   <div class="wrap">
-    <p><strong>Disclosures.</strong> TrustedCigar does not sell cigars. Scores are never for sale. Tobacco products are for adults 21+. Please smoke responsibly.</p>
-    <p>© 2026 TrustedCigar. The seal is a certification of the retailer, never of a cigar.</p>
+    <p><strong>Disclosures.</strong> TrustedCigar does not sell cigars. TrustedCigar may earn a commission when you buy through a retailer link. A commission never changes which prices we show or their order. Tobacco products are for adults 21+. Please smoke responsibly.</p>
+    <p>© 2026 TrustedCigar.</p>
   </div>
 </footer>
 

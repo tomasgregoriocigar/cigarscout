@@ -60,10 +60,10 @@ fieldset.q legend{font-size:21px;font-weight:700;padding:0 6px}
 <div id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
   <div class="box">
     <h2 id="ag-title">Are you 21 or older?</h2>
-    <p>TrustedCigar is a price and retailer-rating resource for adults of legal smoking age. We do not sell cigars.</p>
+    <p>TrustedCigar is a cigar price-comparison resource for adults 21 and over. We do not sell cigars.</p>
     <button id="ag-yes">Yes, enter</button>
     <button class="no" id="ag-no">No</button>
-    <p class="ev" id="ag-msg"></p>
+    
   </div>
 </div>
 
@@ -74,7 +74,7 @@ fieldset.q legend{font-size:21px;font-weight:700;padding:0 6px}
       <div class="name">Trusted<b>Cigar</b></div>
     </div>
     <nav class="main">
-      <a href="/trust-index.html">Retailer Trust Index</a>
+      
       <a href="/scanner/">Scanner</a>
       <a href="/chart/">The weekly chart</a>
       <a href="/ask/">Ask Cubichi</a>
@@ -86,14 +86,14 @@ fieldset.q legend{font-size:21px;font-weight:700;padding:0 6px}
   <h1>The 1,000 Smoker Survey</h1>
 
   <div class="counter-card" aria-live="polite">
-    <div class="counter-num"><span id="countNow">511</span></div>
+    <div class="counter-num"><span id="countNow">509</span></div>
     <div class="counter-of">of 1,000 smokers surveyed</div>
     <div class="counter-bar"><div class="counter-fill" id="countFill" style="width:50.8%"></div></div>
     <div class="counter-label">Answers so far across our polls and this survey</div>
   </div>
 
   <div class="why">
-    <p><strong>Why 1,000?</strong> We put two simple questions in front of thousands of cigar smokers this week. 511 have answered so far. We are stats people: that is a strong start, not yet a statistic, and we will not publish conclusions until the numbers mean something.</p>
+    <p><strong>Why 1,000?</strong> We put two simple questions in front of thousands of cigar smokers this week. 509 have answered so far. We are stats people: that is a strong start, not yet a statistic, and we will not publish conclusions until the numbers mean something.</p>
     <p>At 1,000 answers the numbers start to mean something. When the counter reaches 1,000, the full results go public, right here, for everyone. Until then the counter shows exactly where things stand. No rounding, no spin.</p>
     <p>Two questions. Under a minute.</p>
   </div>
@@ -120,7 +120,7 @@ fieldset.q legend{font-size:21px;font-weight:700;padding:0 6px}
 
     <div class="prize">
       <h3>The drawing</h3>
-      <p>The drawing is closed. The winner was announced on the TrustedCigar page on Tuesday, November 24. Thank you to everyone who entered. The survey stays open, and results publish at 1,000 answers.</p>
+      <p>Everyone who completes this survey by <strong>Tuesday, November 24 at 9:00 PM ET</strong> is entered to win a <strong>$100 Cigar Page gift certificate</strong>. One entry per person. The winner is announced on the TrustedCigar page.</p>
     </div>
 
     <button class="submitbtn" id="submitBtn" type="submit">Count my answers</button>
@@ -135,18 +135,18 @@ fieldset.q legend{font-size:21px;font-weight:700;padding:0 6px}
 </main>
 
 <script>
-// LIVE BUILD (wired Nov 17, 2026 on Tomás' go). SURVEY_API points at the
+// LIVE BUILD (wired Nov 17, 2026 ). SURVEY_API points at the
 // survey routes on the trustedcigar-band-vision Worker (KV-backed counter,
 // same Worker as the scanner/Ask Cubichi). If SURVEY_API were emptied, the
 // page would render with the seed count and submissions would NOT be
 // recorded; the thank-you card would be shown locally only.
 var SURVEY_API = "https://trustedcigar-band-vision.gregoriodigital.workers.dev/survey";
-// MANUAL COUNTER (Tomás' order, Nov 23, 2026): the page shows a hand-kept
+// MANUAL COUNTER (Nov 23, 2026): the page shows a hand-kept
 // combined count (this survey plus the room polls) instead of the Worker's
 // automated website-only count. Tito updates MANUAL_COUNT here as answers
 // land, through the drawing, Tuesday Nov 24, 9:00 PM ET. Submissions still
 // record to the Worker exactly as before; only the display is manual.
-var MANUAL_COUNT = 512;
+var MANUAL_COUNT = 509;
 function renderCount(n){
   document.getElementById('countNow').textContent = n.toLocaleString('en-US');
   document.getElementById('countFill').style.width = Math.min(100, n/10) + '%';

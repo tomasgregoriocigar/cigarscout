@@ -3,44 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TrustedCigar Scanner</title>
-<meta name="robots" content="noindex">
+<title>TrustedCigar — Scan a cigar</title>
+<meta name="description" content="Scan a cigar band and see every verified per-stick price from every retailer we track — nothing unverified is shown. Adults 21+.">
+<meta name="theme-color" content="#2b1d10">
+<link rel="canonical" href="https://trustedcigar.com/scanner/">
+<link rel="stylesheet" href="../styles.css">
 <style>
-  body{font-family:Georgia,serif;background:#faf6ef;color:#2b2118;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}
-  .card{max-width:420px;padding:32px 24px;text-align:center}
-  h1{font-size:22px;margin:0 0 12px}
-  p{font-size:16px;line-height:1.5}
-  button{font-family:inherit;font-size:17px;padding:12px 28px;margin:8px;border:1px solid #2b2118;border-radius:6px;cursor:pointer}
-  .yes{background:#2b2118;color:#faf6ef}
-  .no{background:transparent;color:#2b2118}
+  .route{max-width:640px;margin:0 auto;padding:56px 20px;text-align:center}
+  .route .cta{display:inline-block;margin-top:18px;font-size:18px;padding:15px 24px}
 </style>
 </head>
 <body>
-<div class="card" id="gate" hidden>
-  <h1>TrustedCigar</h1>
-  <p>You must be 21 or older to enter. Are you 21 or older?</p>
-  <button class="yes" id="yesBtn" type="button">Yes, I am 21+</button>
-  <button class="no" id="noBtn" type="button">No</button>
-  <p id="denied" hidden>You must be 21 or older to use the TrustedCigar scanner.</p>
+
+<div id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
+  <div class="box">
+    <h2 id="ag-title">Are you 21 or older?</h2>
+    <p>TrustedCigar is a cigar price-comparison resource for adults 21 and over. We do not sell cigars.</p>
+    <button id="ag-yes">Yes — enter</button>
+    <button class="no" id="ag-no">No</button>
+    <p class="ev" id="ag-msg"></p>
+  </div>
 </div>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">✓</div>
+      <div class="name">Trusted<b>Cigar</b></div>
+    </div>
+  </div>
+</header>
+
+<main class="route">
+  <h1>Scan a cigar</h1>
+  <p>Taking you to the scanner&hellip;</p>
+  <a class="cta" href="/scanner/">Open the scanner</a>
+</main>
+
 <script>
-  var target = '/scanner/' + window.location.search;
-  function go(){ window.location.replace(target); }
-  try {
-    if (sessionStorage.getItem('tc-age') === '1') { go(); }
-    else {
-      document.getElementById('gate').hidden = false;
-      document.getElementById('yesBtn').addEventListener('click', function(){
-        sessionStorage.setItem('tc-age','1'); go();
-      });
-      document.getElementById('noBtn').addEventListener('click', function(){
-        document.getElementById('denied').hidden = false;
-      });
-    }
-  } catch(e) {
-    document.getElementById('gate').hidden = false;
-    document.getElementById('yesBtn').addEventListener('click', go);
-  }
+(function(){
+  var gate=document.getElementById('agegate');
+  function go(){ window.location.replace('/scanner/'); }
+  try{ var ts=parseInt(localStorage.getItem('tc-age-ts')||'0',10); if(ts>0 && (Date.now()-ts)<30*24*60*60*1000){ go(); return; } }catch(e){}
+  document.getElementById('ag-yes').addEventListener('click',function(){
+    try{ localStorage.setItem('tc-age-ts',String(Date.now())); }catch(e){}
+    go();
+  });
+  document.getElementById('ag-no').addEventListener('click',function(){
+    document.getElementById('ag-msg').textContent='Sorry — this resource is for adults 21 and older.';
+  });
+})();
 </script>
 </body>
 </html>
