@@ -1,0 +1,4422 @@
+{
+ "ruling": "Tomás, Nov 26, 2026 — match set limited to published-catalogue identities + Famous additions (merges map).",
+ "excluded_unpriced_identities": 6042,
+ "excluded_priced_identities": [
+  {
+   "identity": "oliva|connecticut reserve|toro",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 6.0,
+     "checked_at": "2026-11-29 11:02:19",
+     "url": "https://www.cigarpage.com/oliva-connecticut-reserve.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 9.7495,
+     "checked_at": "2026-11-25 13:27:50",
+     "url": "https://www.gothamcigars.com/oliva-connecticut-reserve-toro/",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 10.95,
+     "checked_at": "2026-11-30 07:45:42",
+     "url": "https://www.neptunecigar.com/cigars/oliva-connecticut-reserve-toro",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "alec bradley|black market|churchill",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 12.05,
+     "checked_at": "2026-11-29 22:57:58",
+     "url": "https://www.neptunecigar.com/cigars/alec-bradley-black-market-churchill",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "alec bradley|black market|gordo",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 8.806,
+     "checked_at": "2026-11-29 15:08:56",
+     "url": "https://www.cigarpage.com/alec-bradley-black-market.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 9.375,
+     "checked_at": "2026-11-27 03:14:50",
+     "url": "https://iheartcigars.com/products/black-market-gordo",
+     "pack_size": 24
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 12.7,
+     "checked_at": "2026-11-29 22:57:58",
+     "url": "https://www.neptunecigar.com/cigars/alec-bradley-black-market-gordo",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "alec bradley|black market|robusto",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 5.0,
+     "checked_at": "2026-11-27 04:54:02",
+     "url": "https://www.cigarpage.com/alec-bradley-black-market.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.706249999999999,
+     "checked_at": "2026-11-29 22:57:58",
+     "url": "https://www.neptunecigar.com/cigars/alec-bradley-black-market-robusto",
+     "pack_size": 24
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 10.262,
+     "checked_at": "2026-11-27 17:16:08",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Black-Market-Robusto.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "alec bradley|black market|toro",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 9.24,
+     "checked_at": "2026-11-28 07:55:08",
+     "url": "https://www.gothamcigars.com/alec-bradley-black-market-toro/",
+     "pack_size": 24
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 11.682,
+     "checked_at": "2026-11-27 17:16:09",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Black-Market-Toro.htm",
+     "pack_size": 5
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 11.9,
+     "checked_at": "2026-11-29 22:57:58",
+     "url": "https://www.neptunecigar.com/cigars/alec-bradley-black-market-toro",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "alec bradley|black market|torpedo",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 8.556,
+     "checked_at": "2026-11-29 15:08:56",
+     "url": "https://www.cigarpage.com/alec-bradley-black-market.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 8.9375,
+     "checked_at": "2026-11-27 03:14:50",
+     "url": "https://iheartcigars.com/products/black-market-torpedo",
+     "pack_size": 24
+    },
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 9.551666666666668,
+     "checked_at": "2026-11-28 07:55:08",
+     "url": "https://www.gothamcigars.com/alec-bradley-black-market-torpedo/",
+     "pack_size": 24
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 12.35,
+     "checked_at": "2026-11-29 22:57:58",
+     "url": "https://www.neptunecigar.com/cigars/alec-bradley-black-market-torpedo",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "arturo fuente|opus x angels share|",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 31.47,
+     "checked_at": "2026-11-27 19:56:22",
+     "url": "https://www.neptunecigar.com/cigars/arturo-fuente-opus-x-angels-share-fuente-fuente",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "arturo fuente|opus x|",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 30.36,
+     "checked_at": "2026-11-27 19:56:24",
+     "url": "https://www.neptunecigar.com/cigars/arturo-fuente-opus-x-fuente-fuente",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "arturo fuente|chateau fuente sun grown queen b|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 6.9995,
+     "checked_at": "2026-11-28 02:13:15",
+     "url": "https://www.gothamcigars.com/arturo-fuente-sun-grown-chateau-fuente/",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 8.2,
+     "checked_at": "2026-12-01 01:50:30",
+     "url": "https://www.neptunecigar.com/cigars/arturo-fuente-sun-grown-chateau-fuente",
+     "pack_size": 1
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.96,
+     "checked_at": "2026-11-27 17:16:12",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Arturo-Fuente-Sun-Grown-Chateau-Fuente-5-Pack.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "dunbarton tobacco & trust|umbagog|gordo",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 10.795,
+     "checked_at": "2026-11-29 07:51:59",
+     "url": "https://www.neptunecigar.com/cigars/umbagog-gordo-gordo",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "dunbarton tobacco & trust|umbagog|toro",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.945,
+     "checked_at": "2026-11-29 07:51:59",
+     "url": "https://www.neptunecigar.com/cigars/umbagog-toro-toro",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "el mago|el cubano|tubo",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 11.55,
+     "checked_at": "2026-11-26 22:54:23",
+     "url": "https://www.neptunecigar.com/cigars/el-mago-el-cubano-toro-tubo",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "joya de nicaragua|cinco de cinco|gordo",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 15.134,
+     "checked_at": "2026-11-29 16:55:11",
+     "url": "https://www.cigarpage.com/joya-de-nicaragua-cinco-de-cinco.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|le bijou 1922 100 anos limited edition|especial",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 12.4773,
+     "checked_at": "2026-11-29 01:52:13",
+     "url": "https://www.thecigarstore.com/Cigars/My-Father-Le-Bijou-1922-Cigars.htm",
+     "pack_size": 22
+    }
+   ]
+  },
+  {
+   "identity": "oliva|connecticut reserve|churchill",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 8.788,
+     "checked_at": "2026-11-29 11:02:19",
+     "url": "https://www.cigarpage.com/oliva-connecticut-reserve.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 11.2495,
+     "checked_at": "2026-11-25 13:27:50",
+     "url": "https://www.gothamcigars.com/oliva-connecticut-reserve-churchill/",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 12.7,
+     "checked_at": "2026-11-30 07:45:41",
+     "url": "https://www.neptunecigar.com/cigars/oliva-connecticut-reserve-churchill",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "oliva|connecticut reserve|double toro",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 9.28,
+     "checked_at": "2026-11-29 20:08:45",
+     "url": "https://www.cigarpage.com/oliva-connecticut-reserve.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "oliva|connecticut reserve|lonsdale",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 7.8995,
+     "checked_at": "2026-11-25 13:27:50",
+     "url": "https://www.gothamcigars.com/oliva-connecticut-reserve-lonsdale/",
+     "pack_size": 20
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.66,
+     "checked_at": "2026-12-01 05:09:24",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Oliva-Connecticut-Reserve-Lonsdale-5-Pack.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "oliva|connecticut reserve|petit corona",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 4.779999999999999,
+     "checked_at": "2026-11-29 20:08:45",
+     "url": "https://www.cigarpage.com/oliva-connecticut-reserve.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "oliva|connecticut reserve|robusto",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 8.0995,
+     "checked_at": "2026-11-25 13:27:50",
+     "url": "https://www.gothamcigars.com/oliva-connecticut-reserve-robusto/",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.15,
+     "checked_at": "2026-11-30 16:54:36",
+     "url": "https://www.neptunecigar.com/cigars/oliva-connecticut-reserve-robusto",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "oliva|connecticut reserve|torpedo",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 8.788,
+     "checked_at": "2026-11-29 11:02:19",
+     "url": "https://www.cigarpage.com/oliva-connecticut-reserve.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 11.2495,
+     "checked_at": "2026-11-25 13:27:50",
+     "url": "https://www.gothamcigars.com/oliva-connecticut-reserve-torpedo/",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 12.7,
+     "checked_at": "2026-11-30 07:45:42",
+     "url": "https://www.neptunecigar.com/cigars/oliva-connecticut-reserve-torpedo",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "oliva|serie g|belicoso",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 5.454,
+     "checked_at": "2026-11-29 20:08:45",
+     "url": "https://www.cigarpage.com/oliva-serie-g.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 6.9996,
+     "checked_at": "2026-11-25 13:27:50",
+     "url": "https://www.gothamcigars.com/oliva-serie-g-belicoso/",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "oliva|serie g|churchill",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 5.568,
+     "checked_at": "2026-11-28 19:57:47",
+     "url": "https://www.cigarpage.com/oliva-serie-g.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 7.1596,
+     "checked_at": "2026-11-25 13:27:50",
+     "url": "https://www.gothamcigars.com/oliva-serie-g-churchill/",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "oliva|serie g|double robusto",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 8.4396,
+     "checked_at": "2026-11-25 13:27:50",
+     "url": "https://www.gothamcigars.com/oliva-serie-g-double-robusto/",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "oliva|serie g|figurado",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 7.9996,
+     "checked_at": "2026-11-25 13:27:50",
+     "url": "https://www.gothamcigars.com/oliva-serie-g-figurado/",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "oliva|serie g|robusto",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 6.8396,
+     "checked_at": "2026-11-25 13:27:50",
+     "url": "https://www.gothamcigars.com/oliva-serie-g-robusto/",
+     "pack_size": 25
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 7.7,
+     "checked_at": "2026-11-30 16:54:37",
+     "url": "https://www.neptunecigar.com/cigars/oliva-serie-g-robusto",
+     "pack_size": 1
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 8.478,
+     "checked_at": "2026-11-27 16:56:37",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Oliva-Serie-G-Robusto-5-Pack.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "oliva|serie g|toro",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 7.1596,
+     "checked_at": "2026-11-25 13:27:50",
+     "url": "https://www.gothamcigars.com/oliva-serie-g-toro/",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "oliva|serie g|torpedo",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 7.1596,
+     "checked_at": "2026-11-25 13:27:50",
+     "url": "https://www.gothamcigars.com/oliva-serie-g-torpedo/",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "tatuaje|black|robusto",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 7.012,
+     "checked_at": "2026-11-27 22:43:26",
+     "url": "https://www.cigarpage.com/tatuaje-black.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "espinosa|crema|corona",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 8.392,
+     "checked_at": "2026-12-01 16:45:41",
+     "url": "https://www.cigarpage.com/espinosa-crema.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.0,
+     "checked_at": "2026-11-29 15:00:44",
+     "url": "https://www.neptunecigar.com/cigars/espinosa-crema-corona",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "hoyo de monterrey|epicure seleccion|especial",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 8.55,
+     "checked_at": "2026-11-30 19:48:54",
+     "url": "https://www.neptunecigar.com/cigars/hoyo-de-monterrey-epicure-seleccion-toro-especial",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "1502|xo|gordo",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 21.15,
+     "checked_at": "2026-11-26 22:58:51",
+     "url": "https://www.neptunecigar.com/cigars/1502-xo-robusto-gordo",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "romeo|by romeo y julieta|churchill",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 7.26,
+     "checked_at": "2026-11-27 22:45:11",
+     "url": "https://www.cigarpage.com/romeo-y-julieta-1875-ks-roa.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "GT Cigars",
+     "per_stick": 10.07,
+     "checked_at": "2026-11-27 19:56:44",
+     "url": "https://gtcigars.com/products/1875-by-romeo-y-julieta",
+     "pack_size": 15
+    }
+   ]
+  },
+  {
+   "identity": "romeo y julieta|bully1|",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 7.08,
+     "checked_at": "2026-11-28 01:54:31",
+     "url": "https://www.cigarpage.com/romeo-y-julieta-1875-ks-roa.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|amar|gordo",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 10.15,
+     "checked_at": "2026-11-30 11:28:20",
+     "url": "https://www.neptunecigar.com/cigars/amar-by-aj-fernandez-gordo-6--60",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|amar|robusto",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.35,
+     "checked_at": "2026-11-27 17:07:54",
+     "url": "https://www.neptunecigar.com/cigars/amar-by-aj-fernandez-robusto-51-2--54",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|amar|toro",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.9,
+     "checked_at": "2026-11-27 17:07:54",
+     "url": "https://www.neptunecigar.com/cigars/amar-by-aj-fernandez-toro-6--56",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "avo|syncro nicaragua|tubo",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 14.0,
+     "checked_at": "2026-11-28 04:48:30",
+     "url": "https://www.neptunecigar.com/cigars/avo-syncro-nicaragua-toro-tubo",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|blackened s84 shade to black|corona",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.0,
+     "checked_at": "2026-11-30 11:28:21",
+     "url": "https://www.neptunecigar.com/cigars/blackened-cigars-by-drew-estate-s84-shade-to-black-corona",
+     "pack_size": 1
+    },
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 9.2995,
+     "checked_at": "2026-11-26 16:33:06",
+     "url": "https://www.gothamcigars.com/blackened-s84-shade-to-black-corona/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|blackened s84 shade to black|lancero",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 12.13,
+     "checked_at": "2026-11-28 13:33:23",
+     "url": "https://www.neptunecigar.com/cigars/blackened-cigars-by-drew-estate-s84-shade-to-black-lancero-7--40",
+     "pack_size": 15
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|blackened s84 shade to black|robusto",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.25,
+     "checked_at": "2026-11-28 13:33:23",
+     "url": "https://www.neptunecigar.com/cigars/blackened-cigars-by-drew-estate-s84-shade-to-black-robusto",
+     "pack_size": 1
+    },
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 9.4995,
+     "checked_at": "2026-11-26 16:33:06",
+     "url": "https://www.gothamcigars.com/blackened-s84-shade-to-black-robusto/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|blackened s84 shade to black|toro",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.7,
+     "checked_at": "2026-11-28 13:33:23",
+     "url": "https://www.neptunecigar.com/cigars/blackened-cigars-by-drew-estate-s84-shade-to-black-toro",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|blackened m81|corona",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 8.452,
+     "checked_at": "2026-11-19 22:23:06",
+     "url": "https://www.cigarpage.com/search.php?search_query=Blackened+M81",
+     "pack_size": 5
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.0,
+     "checked_at": "2026-11-28 13:33:23",
+     "url": "https://www.neptunecigar.com/cigars/blackened-m81-cigars-by-drew-estate-corona",
+     "pack_size": 1
+    },
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 9.3495,
+     "checked_at": "2026-11-26 16:33:06",
+     "url": "https://www.gothamcigars.com/blackened-m81-corona/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|blackened m81|robusto",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.25,
+     "checked_at": "2026-11-28 13:33:23",
+     "url": "https://www.neptunecigar.com/cigars/blackened-m81-cigars-by-drew-estate-robusto",
+     "pack_size": 1
+    },
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 9.5495,
+     "checked_at": "2026-11-26 16:33:06",
+     "url": "https://www.gothamcigars.com/blackened-m81-robusto/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|blackened m81|toro",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.7,
+     "checked_at": "2026-11-28 13:33:23",
+     "url": "https://www.neptunecigar.com/cigars/blackened-m81-cigars-by-drew-estate-toro",
+     "pack_size": 1
+    },
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 9.9995,
+     "checked_at": "2026-11-26 16:33:06",
+     "url": "https://www.gothamcigars.com/blackened-m81-toro/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "bohekio|colors|gordo",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 5.7975,
+     "checked_at": "2026-11-29 01:52:08",
+     "url": "https://www.neptunecigar.com/cigars/bohekio-colors-robusto-gordo",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "cao|zocalo|gigante",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.6,
+     "checked_at": "2026-11-28 16:47:14",
+     "url": "https://www.neptunecigar.com/cigars/cao-zocalo-gigante",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "cao|zocalo|robusto",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 8.45,
+     "checked_at": "2026-11-30 04:48:39",
+     "url": "https://www.neptunecigar.com/cigars/cao-zocalo-robusto",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "cao|zocalo|toro",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 8.75,
+     "checked_at": "2026-11-28 16:47:14",
+     "url": "https://www.neptunecigar.com/cigars/cao-zocalo-toro",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "cohiba|connecticut|robusto",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 16.178,
+     "checked_at": "2026-11-27 13:53:31",
+     "url": "https://www.cigarpage.com/cohiba-connecticut.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "cohiba|connecticut|toro",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 16.195,
+     "checked_at": "2026-12-01 19:52:28",
+     "url": "https://www.cigarpage.com/cohiba-connecticut.html",
+     "pack_size": 10
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 29.15,
+     "checked_at": "2026-11-30 04:48:39",
+     "url": "https://www.neptunecigar.com/cigars/cohiba-connecticut-toro",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "cohiba|connecticut|tubo",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 22.348,
+     "checked_at": "2026-11-28 01:50:50",
+     "url": "https://www.thecigarstore.com/Cigars/Cohiba-Connecticut-Cigars.htm",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "davidoff|winston churchill late hour|robusto",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 27.2,
+     "checked_at": "2026-11-30 05:19:45",
+     "url": "https://iheartcigars.com/products/winston-churchill-late-hour-robusto",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "davidoff|winston churchill late hour|toro",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 26.55,
+     "checked_at": "2026-11-30 05:19:45",
+     "url": "https://iheartcigars.com/products/winston-churchill-the-late-hour-toro-box-20",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "davidoff|winston churchill|panetela",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.3,
+     "checked_at": "2026-11-29 04:50:18",
+     "url": "https://www.neptunecigar.com/cigars/davidoff-winston-churchill-petit-panetela",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "don pepin garcia|el rey de los habanos|toro",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 8.95,
+     "checked_at": "2026-11-29 15:00:41",
+     "url": "https://www.neptunecigar.com/cigars/el-rey-de-los-habanos-toro",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|enclave broadleaf|belicoso",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 8.4995,
+     "checked_at": "2026-12-01 05:09:21",
+     "url": "https://www.gothamcigars.com/enclave-broadleaf-belicoso/",
+     "pack_size": 20
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.168,
+     "checked_at": "2026-11-26 23:18:43",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Enclave-Broadleaf-Belicoso-5-Pack.htm",
+     "pack_size": 5
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.45,
+     "checked_at": "2026-11-30 19:48:50",
+     "url": "https://www.neptunecigar.com/cigars/enclave-broadleaf-belicoso",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|enclave broadleaf|churchill",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 8.076,
+     "checked_at": "2026-12-01 08:00:41",
+     "url": "https://www.gothamcigars.com/enclave-broadleaf-churchill/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|enclave broadleaf|robusto",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 7.68,
+     "checked_at": "2026-11-27 17:22:11",
+     "url": "https://iheartcigars.com/products/enclave-broadleaf-robusto",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|enclave broadleaf|toro",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 7.5,
+     "checked_at": "2026-11-27 17:22:11",
+     "url": "https://iheartcigars.com/products/enclave-broadleaf-toro",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 8.1495,
+     "checked_at": "2026-12-01 05:09:21",
+     "url": "https://www.gothamcigars.com/enclave-broadleaf-toro/",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.0,
+     "checked_at": "2026-11-30 16:54:35",
+     "url": "https://www.neptunecigar.com/cigars/enclave-broadleaf--toro",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|factory smokes sweets|belicoso",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 2.823,
+     "checked_at": "2026-11-29 07:54:41",
+     "url": "https://www.cigarpage.com/drew-estate-factory-smokes-sweet.html",
+     "pack_size": 20
+    },
+    {
+     "vendor": "BnB Tobacco",
+     "per_stick": 2.85,
+     "checked_at": "2026-11-27 22:45:40",
+     "url": "https://www.bnbtobacco.com/products/drew-estate-factory-smokes-sweets",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|factory smokes sweets|churchill",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 2.95,
+     "checked_at": "2026-11-29 16:52:39",
+     "url": "https://www.neptunecigar.com/cigars/factory-smokes-sweets-churchill",
+     "pack_size": 1
+    },
+    {
+     "vendor": "BnB Tobacco",
+     "per_stick": 3.0,
+     "checked_at": "2026-11-27 22:45:40",
+     "url": "https://www.bnbtobacco.com/products/drew-estate-factory-smokes-sweets",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|factory smokes sweets|toro",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 2.5015,
+     "checked_at": "2026-11-29 07:54:41",
+     "url": "https://www.cigarpage.com/drew-estate-factory-smokes-sweet.html",
+     "pack_size": 20
+    },
+    {
+     "vendor": "BnB Tobacco",
+     "per_stick": 2.9,
+     "checked_at": "2026-11-27 22:45:40",
+     "url": "https://www.bnbtobacco.com/products/drew-estate-factory-smokes-sweets",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas|belicoso",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 7.11,
+     "checked_at": "2026-11-27 17:11:24",
+     "url": "https://www.cigarpage.com/flor-de-las-antillas.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 7.541,
+     "checked_at": "2026-11-29 04:50:22",
+     "url": "https://www.thecigarstore.com/Cigars/Flor-De-Las-Antillas-Cigars.htm",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 8.85,
+     "checked_at": "2026-11-30 16:54:36",
+     "url": "https://www.neptunecigar.com/cigars/flor-de-las-antillas-belicoso",
+     "pack_size": 1
+    },
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 8.974,
+     "checked_at": "2026-12-01 11:03:43",
+     "url": "https://www.gothamcigars.com/flor-de-las-antillas-belicoso/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas|toro gordo",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 8.26,
+     "checked_at": "2026-11-27 17:11:24",
+     "url": "https://www.cigarpage.com/flor-de-las-antillas.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.031,
+     "checked_at": "2026-11-29 04:50:23",
+     "url": "https://www.thecigarstore.com/Cigars/Flor-De-Las-Antillas-Cigars.htm",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas maduro|corona",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 6.808,
+     "checked_at": "2026-11-29 07:54:41",
+     "url": "https://www.cigarpage.com/flor-de-las-antillas-maduro.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas maduro|petit robusto",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 6.656,
+     "checked_at": "2026-11-29 07:54:41",
+     "url": "https://www.cigarpage.com/flor-de-las-antillas-maduro.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 7.684,
+     "checked_at": "2026-11-29 04:50:22",
+     "url": "https://www.thecigarstore.com/Cigars/Flor-De-Las-Antillas-Cigars.htm",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas maduro|torpedo",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 7.88,
+     "checked_at": "2026-11-29 07:54:41",
+     "url": "https://www.cigarpage.com/flor-de-las-antillas-maduro.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.0055,
+     "checked_at": "2026-11-29 04:50:22",
+     "url": "https://www.thecigarstore.com/Cigars/Flor-De-Las-Antillas-Cigars.htm",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas|tubo",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.2367,
+     "checked_at": "2026-11-29 04:50:23",
+     "url": "https://www.thecigarstore.com/Cigars/Flor-De-Las-Antillas-Cigars.htm",
+     "pack_size": 3
+    }
+   ]
+  },
+  {
+   "identity": "flor de oliva||robusto",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 3.32,
+     "checked_at": "2026-12-01 22:51:28",
+     "url": "https://www.cigarpage.com/flor-de-oliva.html",
+     "pack_size": 10
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 3.4475000000000002,
+     "checked_at": "2026-11-29 16:52:41",
+     "url": "https://www.neptunecigar.com/cigars/flor-de-oliva-robusto",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "flor de oliva|gold|churchill",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 4.9975,
+     "checked_at": "2026-11-29 01:52:30",
+     "url": "https://www.smokeinn.com/flor-de-oliva-Gold-Churchill.html",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "flor de oliva|gold|robusto",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 2.75,
+     "checked_at": "2026-12-01 08:00:34",
+     "url": "https://www.cigarpage.com/flor-de-oliva-gold.html",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 4.1475,
+     "checked_at": "2026-11-29 16:52:41",
+     "url": "https://www.neptunecigar.com/cigars/flor-de-oliva-gold-robusto",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 4.9975,
+     "checked_at": "2026-11-29 01:52:30",
+     "url": "https://www.smokeinn.com/flor-de-oliva-Gold-robusto.html",
+     "pack_size": 20
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 6.048,
+     "checked_at": "2026-11-27 16:56:35",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Flor-de-Oliva-Gold-Robusto.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "flor de oliva|gold|toro",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 5.0,
+     "checked_at": "2026-11-26 23:06:08",
+     "url": "https://www.smokeinn.com/flor-de-oliva-Gold-Toro.html",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|h. upmann|churchill",
+   "prices": [
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 11.25,
+     "checked_at": "2026-11-30 04:48:40",
+     "url": "https://www.neptunecigar.com/cigars/h-upmann-by-aj-fernandez-churchill",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|h. upmann|robusto",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 10.324,
+     "checked_at": "2026-11-27 04:54:03",
+     "url": "https://www.cigarpage.com/h-upmann-by-aj-fernandez.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|h. upmann|toro",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.646,
+     "checked_at": "2026-11-29 01:52:11",
+     "url": "https://www.thecigarstore.com/Cigars/H-Upmann-by-AJ-Fernandez-Cigars.htm",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 10.8,
+     "checked_at": "2026-11-30 16:54:36",
+     "url": "https://www.neptunecigar.com/cigars/h-upmann-by-aj-fernandez-toro",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "foundation|highclere castle|churchill",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 16.38,
+     "checked_at": "2026-11-27 20:19:35",
+     "url": "https://iheartcigars.com/products/highclere-castle-churchill",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "foundation|highclere castle|corona",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 12.437999999999999,
+     "checked_at": "2026-11-26 23:19:12",
+     "url": "https://iheartcigars.com/products/highclere-castle-corona",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "foundation|highclere castle|robusto",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 14.562,
+     "checked_at": "2026-11-27 20:19:35",
+     "url": "https://iheartcigars.com/products/highclere-castle-robusto",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "foundation|highclere castle|toro",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 15.48,
+     "checked_at": "2026-11-27 20:19:35",
+     "url": "https://iheartcigars.com/products/highclere-castle-toro",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 15.4975,
+     "checked_at": "2026-11-30 04:52:11",
+     "url": "https://www.neptunecigar.com/cigars/highclere-castle-toro",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 15.66,
+     "checked_at": "2026-12-02 01:46:35",
+     "url": "https://www.cigarpage.com/foundation-highclere-castle-edwardian-shade.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "foundation|highclere castle victorian|churchill",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 16.38,
+     "checked_at": "2026-11-27 20:19:35",
+     "url": "https://iheartcigars.com/products/highclere-castle-victorian-churchill",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "foundation|highclere castle victorian|corona",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 13.464,
+     "checked_at": "2026-11-27 20:19:35",
+     "url": "https://iheartcigars.com/products/highclere-castle-victorian-corona",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 14.25,
+     "checked_at": "2026-11-29 22:58:00",
+     "url": "https://www.neptunecigar.com/cigars/highclere-castle-victorian-corona",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "foundation|highclere castle victorian|robusto",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 14.562,
+     "checked_at": "2026-11-27 20:19:35",
+     "url": "https://iheartcigars.com/products/highclere-castle-victorian-robusto",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "foundation|highclere castle victorian|toro",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 15.48,
+     "checked_at": "2026-11-27 20:19:35",
+     "url": "https://iheartcigars.com/products/highclere-castle-victorian-toro",
+     "pack_size": 20
+    },
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 15.66,
+     "checked_at": "2026-12-02 16:07:00",
+     "url": "https://www.cigarpage.com/foundation-highclere-castle-victorian-sungrown.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 16.35,
+     "checked_at": "2026-11-29 22:58:00",
+     "url": "https://www.neptunecigar.com/cigars/highclere-castle-victorian-toro",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "hvc|cerro natural|gordo",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 9.12,
+     "checked_at": "2026-11-20 02:25:42",
+     "url": "https://www.cigarpage.com/search.php?search_query=HVC%20Cerro%20Natural%20Robusto%20Gordo",
+     "pack_size": 5
+    },
+    {
+     "vendor": "Neptune Cigar",
+     "per_stick": 9.4975,
+     "checked_at": "2026-11-30 22:48:07",
+     "url": "https://www.neptunecigar.com/cigars/hvc-cerro-natural-robusto-gordo",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "la gloria cubana|serie s|gordo",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 6.01,
+     "checked_at": "2026-11-28 16:50:57",
+     "url": "https://www.cigarpage.com/la-gloria-serie-s.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "leaf|maduro|toro",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 13.549090909090909,
+     "checked_at": "2026-11-28 02:20:15",
+     "url": "https://iheartcigars.com/products/the-oscar-maduro-toro",
+     "pack_size": 11
+    }
+   ]
+  },
+  {
+   "identity": "lfd|coronado|especial",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 8.7,
+     "checked_at": "2026-11-29 02:04:58",
+     "url": "https://www.cigarpage.com/la-flor-dominicana-coronado.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "perla|del mar corojo|corona gorda",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 8.628,
+     "checked_at": "2026-11-27 16:56:39",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Perla-Del-Mar-Corojo-Corona-Gorda.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "perla|del mar corojo|robusto",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 8.716,
+     "checked_at": "2026-11-27 16:56:39",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Perla-Del-Mar-Corojo-Robusto.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "punch||",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 8.812000000000001,
+     "checked_at": "2026-11-29 22:58:00",
+     "url": "https://www.cigarpage.com/punch.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "romeo y julieta|1875|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 11.586,
+     "checked_at": "2026-11-21 08:26:06",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Romeo-y-Julieta-1875-Churchill1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "rocky patel|sixty|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 18.396,
+     "checked_at": "2026-12-01 08:00:53",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Rocky-Patel-Sixty-Sixty.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "alec bradley|black market|robusto 5 pack 2x deal",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 5.0,
+     "checked_at": "2026-11-29 02:02:23",
+     "url": "https://www.cigarpage.com/alec-bradley-black-market.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "alec bradley|black market|toro 2x deal",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 4.5,
+     "checked_at": "2026-11-29 02:02:23",
+     "url": "https://www.cigarpage.com/alec-bradley-black-market.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "davidoff|winston churchill late hour|belicoso 5 tins of 4",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 12.4,
+     "checked_at": "2026-11-27 11:14:23",
+     "url": "https://iheartcigars.com/products/davidoff-winston-churchill-the-late-hour-belicosos",
+     "pack_size": 4
+    }
+   ]
+  },
+  {
+   "identity": "davidoff|winston churchill late hour|petit panetela 5 tins of 5",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 10.1648,
+     "checked_at": "2026-11-30 04:52:49",
+     "url": "https://www.cigarpage.com/davidoff-winston-churchill-late-hour.html",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "davidoff|winston churchill late hour|petit panetela tin of 5",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 10.164,
+     "checked_at": "2026-11-30 04:52:49",
+     "url": "https://www.cigarpage.com/davidoff-winston-churchill-late-hour.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "diesel|vintage series gigante|natural 500 robusto gordo",
+   "prices": [
+    {
+     "vendor": "BnB Tobacco",
+     "per_stick": 7.0,
+     "checked_at": "2026-11-27 22:44:00",
+     "url": "https://www.bnbtobacco.com/products/diesel-vintage-series-natural",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "diesel|vintage series gigante|natural 600 toro",
+   "prices": [
+    {
+     "vendor": "BnB Tobacco",
+     "per_stick": 7.4,
+     "checked_at": "2026-11-27 22:44:00",
+     "url": "https://www.bnbtobacco.com/products/diesel-vintage-series-natural",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas|maduro corona box~pressed",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 6.808,
+     "checked_at": "2026-11-27 10:58:23",
+     "url": "https://www.cigarpage.com/flor-de-las-antillas-maduro.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas|maduro petite robusto box~pressed",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 9.0,
+     "checked_at": "2026-11-27 22:44:29",
+     "url": "https://www.smokeinn.com/Flor-De-Las-Antillas-Maduro-Cigars/",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas|maduro toro box~pressed",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 7.498,
+     "checked_at": "2026-11-27 10:58:23",
+     "url": "https://www.cigarpage.com/flor-de-las-antillas-maduro.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas|maduro toro gordo box~pressed",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 11.6,
+     "checked_at": "2026-11-27 22:44:29",
+     "url": "https://www.smokeinn.com/Flor-De-Las-Antillas-Maduro-Cigars/",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas|maduro torpedo box~pressed",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 7.88,
+     "checked_at": "2026-11-27 10:58:23",
+     "url": "https://www.cigarpage.com/flor-de-las-antillas-maduro.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas|sungrown belicoso box~pressed",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 9.4,
+     "checked_at": "2026-11-27 22:44:29",
+     "url": "https://www.smokeinn.com/My-Father-Flor-de-las-Antillas/",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas|sungrown robusto box~pressed",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 6.656,
+     "checked_at": "2026-11-27 10:58:23",
+     "url": "https://www.cigarpage.com/flor-de-las-antillas.html",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas|sungrown toro box~press",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 9.1,
+     "checked_at": "2026-11-27 22:44:29",
+     "url": "https://www.smokeinn.com/My-Father-Flor-de-las-Antillas/",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas|sungrown toro gordo box~pressed",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 10.9,
+     "checked_at": "2026-11-27 22:44:29",
+     "url": "https://www.smokeinn.com/My-Father-Flor-de-las-Antillas/",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|flor de las antillas|sungrown toro grande box~pressed",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 11.3,
+     "checked_at": "2026-11-27 22:44:29",
+     "url": "https://www.smokeinn.com/My-Father-Flor-de-las-Antillas/",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "fuente|fuente opusx|",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 34.0,
+     "checked_at": "2026-11-28 20:19:34",
+     "url": "https://iheartcigars.com/products/opusx-fuente-fuente",
+     "pack_size": 32
+    }
+   ]
+  },
+  {
+   "identity": "perdomo|fresco maduro|robusto",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 5.118,
+     "checked_at": "2026-11-28 04:46:45",
+     "url": "https://www.smokeinn.com/fresco-maduro-robusto.html",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "perdomo|fresco maduro|toro",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 5.198,
+     "checked_at": "2026-11-28 04:46:45",
+     "url": "https://www.smokeinn.com/fresco-Maduro-toro.html",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "perdomo|fresco natural|churchill",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 5.278,
+     "checked_at": "2026-11-28 04:46:45",
+     "url": "https://www.smokeinn.com/fresco-natural-Churchill.html",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "perdomo|fresco natural|robusto",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 5.118,
+     "checked_at": "2026-11-28 04:46:45",
+     "url": "https://www.smokeinn.com/fresco-natural-robusto.html",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "perdomo|fresco natural|toro",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 5.198,
+     "checked_at": "2026-11-28 04:46:45",
+     "url": "https://www.smokeinn.com/fresco-natural-toro.html",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "perdomo|fresco natural|torpedo",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 5.358,
+     "checked_at": "2026-11-28 04:46:45",
+     "url": "https://www.smokeinn.com/fresco-natural-torpedo.html",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "aganorsa leaf|new cuba corojo|churchill",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 2.318,
+     "checked_at": "2026-11-28 04:46:46",
+     "url": "https://www.smokeinn.com/New-Cuba-Corojo-Churchill.html",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "aganorsa leaf|new cuba corojo|robusto",
+   "prices": [
+    {
+     "vendor": "Smoke Inn",
+     "per_stick": 2.078,
+     "checked_at": "2026-11-28 04:46:46",
+     "url": "https://www.smokeinn.com/New-Cuba-Corojo-Robusto.html",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "backwoods|true wraps aromatic|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 1.312375,
+     "checked_at": "2026-12-01 04:45:26",
+     "url": "https://www.gothamcigars.com/backwoods-true-wraps-aromatic/",
+     "pack_size": 80
+    }
+   ]
+  },
+  {
+   "identity": "backwoods|true wraps original|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 1.312375,
+     "checked_at": "2026-12-01 04:45:26",
+     "url": "https://www.gothamcigars.com/backwoods-true-wraps-original/",
+     "pack_size": 80
+    }
+   ]
+  },
+  {
+   "identity": "backwoods|true wraps vanilla|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 1.312375,
+     "checked_at": "2026-12-01 04:45:26",
+     "url": "https://www.gothamcigars.com/backwoods-true-wraps-vanilla/",
+     "pack_size": 80
+    }
+   ]
+  },
+  {
+   "identity": "captain|black little cigars cherry|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 0.26995,
+     "checked_at": "2026-12-01 07:36:30",
+     "url": "https://www.gothamcigars.com/captain-black-little-cigars-cherry/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "cheyenne|filtered cigars tropical|",
+   "prices": [
+    {
+     "vendor": "BnB Tobacco",
+     "per_stick": 0.08495,
+     "checked_at": "2026-12-01 14:54:45",
+     "url": "https://www.bnbtobacco.com/products/cheyenne-filtered-cigars-tropical",
+     "pack_size": 200
+    },
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 0.09995,
+     "checked_at": "2026-12-01 13:36:12",
+     "url": "https://www.gothamcigars.com/cheyenne-filtered-cigars-tropical/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "j.c. newman|factory throwouts|no 49",
+   "prices": [
+    {
+     "vendor": "BnB Tobacco",
+     "per_stick": 1.6495,
+     "checked_at": "2026-11-24 20:20:38",
+     "url": "https://www.bnbtobacco.com/products/factory-throwouts-no-49",
+     "pack_size": 20
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 2.92,
+     "checked_at": "2026-11-27 00:11:06",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Factory-Throwouts-No-49.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "j.c. newman|factory throwouts|no 59",
+   "prices": [
+    {
+     "vendor": "BnB Tobacco",
+     "per_stick": 1.6495,
+     "checked_at": "2026-11-24 20:20:38",
+     "url": "https://www.bnbtobacco.com/products/factory-throwouts-no-59",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "j.c. newman|factory throwouts|no 99",
+   "prices": [
+    {
+     "vendor": "BnB Tobacco",
+     "per_stick": 1.9995,
+     "checked_at": "2026-11-24 20:20:38",
+     "url": "https://www.bnbtobacco.com/products/factory-throwouts-no-99",
+     "pack_size": 20
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 3.268,
+     "checked_at": "2026-11-27 00:11:06",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Factory-Throwouts-No-99.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "flor de oliva|gold|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 6.048,
+     "checked_at": "2026-11-27 00:11:07",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Flor-de-Oliva-Gold-Churchill1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "leaf|maduro|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 12.09,
+     "checked_at": "2026-11-27 04:48:33",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Leaf-by-Oscar-Maduro-Toro1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "oliva|connecticut reserve|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.736,
+     "checked_at": "2026-11-21 05:24:10",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Oliva-Connecticut-Reserve-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "espinosa|601 blue label maduro|torpedo",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 8.83,
+     "checked_at": "2026-11-27 11:33:00",
+     "url": "https://www.gothamcigars.com/601-blue-label-maduro-torpedo/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "10th|anniversary maduro super|toro",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 11.25,
+     "checked_at": "2026-12-02 03:15:00",
+     "url": "https://iheartcigars.com/products/10th-anniversary-maduro-super-toro",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "perdomo|20th anniversary connecticut|torpedo",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 12.5,
+     "checked_at": "2026-12-02 03:15:00",
+     "url": "https://iheartcigars.com/products/20th-anniversary-connecticut-torpedo",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "aganorsa|signature corojo|corona gorda",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 11.65,
+     "checked_at": "2026-12-01 17:12:51",
+     "url": "https://iheartcigars.com/products/aganorsa-signature-corojo-corona-gorda",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "aganorsa|signature corojo|robusto",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 12.25,
+     "checked_at": "2026-12-01 17:12:51",
+     "url": "https://iheartcigars.com/products/aganorsa-signature-corojo-robusto",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "aganorsa|signature corojo|toro",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 12.25,
+     "checked_at": "2026-12-01 17:12:51",
+     "url": "https://iheartcigars.com/products/aganorsa-signature-corojo-toro",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "aganorsa|signature maduro|belicoso",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 13.5,
+     "checked_at": "2026-12-01 17:12:51",
+     "url": "https://iheartcigars.com/products/aganorsa-signature-maduro-belicoso",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "aganorsa|signature maduro|corona gorda",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 11.99,
+     "checked_at": "2026-12-01 17:12:51",
+     "url": "https://iheartcigars.com/products/aganorsa-signature-maduro-corona-gorda",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "aganorsa|signature maduro|robusto",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 12.99,
+     "checked_at": "2026-12-01 17:12:51",
+     "url": "https://iheartcigars.com/products/aganorsa-signature-maduro-robusto",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "aganorsa|signature maduro|toro",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 13.5,
+     "checked_at": "2026-12-01 17:12:51",
+     "url": "https://iheartcigars.com/products/aganorsa-signature-maduro-toro",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "aganorsa leaf|aniversario connecticut|gran robusto",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 15.5,
+     "checked_at": "2026-12-01 17:12:51",
+     "url": "https://iheartcigars.com/products/aganorsa-leaf-aniversario-connecticut-gran-robusto",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "aganorsa leaf|aniversario corojo|gran robusto",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 14.75,
+     "checked_at": "2026-12-01 17:12:51",
+     "url": "https://iheartcigars.com/products/aganorsa-leaf-aniversario-corojo-gran-robusto",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "aganorsa leaf|aniversario maduro|toro",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 16.5,
+     "checked_at": "2026-12-02 03:15:00",
+     "url": "https://iheartcigars.com/products/aganorsa-leaf-aniversario-maduro-toro",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|dias de gloria brazil|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 14.012,
+     "checked_at": "2026-11-27 04:56:21",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/AJ-Fernandez-Dias-de-Gloria-Brazil-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|last call habano flaquitas|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 7.372,
+     "checked_at": "2026-11-27 04:56:21",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/AJ-Fernandez-Last-Call-Habano-Flaquitas1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|last call maduro flaquitas|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 6.2396,
+     "checked_at": "2026-11-26 20:03:21",
+     "url": "https://www.gothamcigars.com/last-call-maduro-flaquitas/",
+     "pack_size": 25
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 7.65,
+     "checked_at": "2026-11-27 04:56:21",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/AJ-Fernandez-Last-Call-Maduro-Flaquitas1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "foundation|aksum maduro|doble corona",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 16.991999999999997,
+     "checked_at": "2026-11-29 03:14:58",
+     "url": "https://iheartcigars.com/products/aksum-maduro-doble-corona",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "plasencia|alma del fuego candente|robusto",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 13.55,
+     "checked_at": "2026-11-29 03:14:58",
+     "url": "https://iheartcigars.com/products/alma-del-fuego-candente-robusto",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "plasencia|alma fuerte colorado claro eduardo i|toro",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 20.97,
+     "checked_at": "2026-11-29 17:13:47",
+     "url": "https://iheartcigars.com/products/alma-fuerte-colorado-claro-eduardo-i-toro",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "plasencia|alma fuerte generacion v|salomon 1",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 16.7,
+     "checked_at": "2026-11-29 17:13:47",
+     "url": "https://iheartcigars.com/products/alma-fuerte-generacion-v-salomon-1",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "plasencia|alma fuerte nestor iv|toro",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 24.0,
+     "checked_at": "2026-12-02 03:15:00",
+     "url": "https://iheartcigars.com/products/alma-fuerte-nestor-iv-toro",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "arturo fuente|anejo reserva|46",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 10.48,
+     "checked_at": "2026-11-29 17:13:47",
+     "url": "https://iheartcigars.com/products/anejo-reserva-46",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "arturo fuente|anejo reserva|48",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 16.4,
+     "checked_at": "2026-11-29 17:13:47",
+     "url": "https://iheartcigars.com/products/anejo-reserva-48",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "arturo fuente|anejo reserva|60",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 14.56,
+     "checked_at": "2026-11-29 17:13:47",
+     "url": "https://iheartcigars.com/products/anejo-reserva-60",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "arturo fuente|anejo reserva|8 8 8",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 22.583333333333332,
+     "checked_at": "2026-11-29 17:13:47",
+     "url": "https://iheartcigars.com/products/anejo-reserva-8-8-8",
+     "pack_size": 24
+    }
+   ]
+  },
+  {
+   "identity": "asylum|867 midnight oil|601",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 13.206,
+     "checked_at": "2026-11-27 04:56:26",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Asylum-867-Midnight-Oil-The-601.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "asylum|867 midnight oil|70",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 14.55,
+     "checked_at": "2026-11-26 22:49:21",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Asylum-867-Midnight-Oil-The-70.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "avo|domaine|70",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 15.0,
+     "checked_at": "2026-12-02 03:15:00",
+     "url": "https://iheartcigars.com/products/avo-domaine-70",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "avo|slim wallet|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 24.99,
+     "checked_at": "2026-12-01 04:45:26",
+     "url": "https://www.gothamcigars.com/avo-slim-wallet/",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "alec bradley|black market|perfecto",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 18.0,
+     "checked_at": "2026-12-02 17:14:30",
+     "url": "https://iheartcigars.com/products/black-market-perfecto",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|blackened m81|corona doble",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 10.4995,
+     "checked_at": "2026-11-29 13:32:27",
+     "url": "https://www.gothamcigars.com/blackened-m81-corona-doble/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "bold|bold by nish patel|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.217,
+     "checked_at": "2026-11-26 23:13:56",
+     "url": "https://www.thecigarstore.com/Cigars/Bold-by-Nish-Patel-Cigars.htm",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "brick|house|",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 8.056000000000001,
+     "checked_at": "2026-11-29 02:02:24",
+     "url": "https://www.cigarpage.com/brick-house-maduro.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.04,
+     "checked_at": "2026-11-27 16:56:29",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Brick-House-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "bronze|champion|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 83.99,
+     "checked_at": "2026-12-01 04:45:26",
+     "url": "https://www.gothamcigars.com/bronze-champion-cigar-bundle/",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "caldwell|long live the king maduro|belicoso",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 15.2,
+     "checked_at": "2026-12-02 17:14:30",
+     "url": "https://iheartcigars.com/products/caldwell-long-live-the-king-maduro-belicoso",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "caldwell|long live the king maduro|corona",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 13.5,
+     "checked_at": "2026-12-02 17:14:30",
+     "url": "https://iheartcigars.com/products/caldwell-long-live-the-king-maduro-corona",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "caldwell|long live the king maduro super|toro",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 15.75,
+     "checked_at": "2026-12-02 17:14:30",
+     "url": "https://iheartcigars.com/products/caldwell-long-live-the-king-maduro-super-toro",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "camacho|corojo|corona",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 11.0,
+     "checked_at": "2026-12-02 17:14:30",
+     "url": "https://iheartcigars.com/products/camacho-corojo-corona",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "camacho|folding cigar rest|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 9.99,
+     "checked_at": "2026-12-01 04:45:26",
+     "url": "https://www.gothamcigars.com/camacho-folding-cigar-rest/",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "camacho|powerband|gordo",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 13.0,
+     "checked_at": "2026-12-02 17:14:30",
+     "url": "https://iheartcigars.com/products/camacho-powerband-gordo",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "camacho|powerband|robusto",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 12.0,
+     "checked_at": "2026-12-02 17:14:30",
+     "url": "https://iheartcigars.com/products/camacho-powerband-robusto",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "cao|amazon basin dagger|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 4.798,
+     "checked_at": "2026-12-01 07:36:30",
+     "url": "https://www.gothamcigars.com/cao-amazon-basin-dagger/",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "cao|bella vanilla|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.518,
+     "checked_at": "2026-11-27 04:48:28",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/CAO-Bella-Vanilla-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "cao|cigars brazilia box press|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 6.5995,
+     "checked_at": "2026-12-01 07:36:30",
+     "url": "https://www.gothamcigars.com/cao-cigars-brazilia-box-press/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "cao|eileen s dream|petit corona",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 5.1996,
+     "checked_at": "2026-12-01 07:36:30",
+     "url": "https://www.gothamcigars.com/cao-eileen-s-dream-petit-corona/",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "cao|fasa noche|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 7.372,
+     "checked_at": "2026-11-26 23:15:06",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/CAO-FASA-Noche-Toro1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "cao|fasa sol|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 7.284,
+     "checked_at": "2026-11-26 23:15:06",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/CAO-FASA-Sol-Toro1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "cao|gold minis|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 0.6899,
+     "checked_at": "2026-12-01 07:36:30",
+     "url": "https://www.gothamcigars.com/cao-gold-minis/",
+     "pack_size": 100
+    }
+   ]
+  },
+  {
+   "identity": "cao|moontrance|robusto",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 6.8495,
+     "checked_at": "2026-12-01 07:36:30",
+     "url": "https://www.gothamcigars.com/cao-moontrance-robusto/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "captain|black little cigar madagascar vanilla|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 0.26995,
+     "checked_at": "2026-12-01 07:36:30",
+     "url": "https://www.gothamcigars.com/captain-black-little-cigar-madagascar-vanilla/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "captain|black little cigars filter|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 0.26995,
+     "checked_at": "2026-12-01 07:36:30",
+     "url": "https://www.gothamcigars.com/captain-black-little-cigars-filter/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "captain|black little cigars peach|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 0.26995,
+     "checked_at": "2026-12-01 07:36:30",
+     "url": "https://www.gothamcigars.com/captain-black-little-cigars-peach/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "arturo fuente|casa cuba|doble tres",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 14.1,
+     "checked_at": "2026-12-02 17:14:30",
+     "url": "https://iheartcigars.com/products/casa-cuba-doble-tres",
+     "pack_size": 1
+    }
+   ]
+  },
+  {
+   "identity": "casa carrillo|allegiance confidant|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 12.8495,
+     "checked_at": "2026-12-01 07:36:30",
+     "url": "https://www.gothamcigars.com/casa-carrillo-allegiance-confidant/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "casa carrillo|allegiance sidekick|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 11.9495,
+     "checked_at": "2026-12-01 07:36:30",
+     "url": "https://www.gothamcigars.com/casa-carrillo-allegiance-sidekick/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "casa carrillo|allegiance wingman|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 13.5495,
+     "checked_at": "2026-12-01 07:36:30",
+     "url": "https://www.gothamcigars.com/casa-carrillo-allegiance-wingman/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "casa carrillo|encore celestial|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 12.8495,
+     "checked_at": "2026-12-01 07:36:30",
+     "url": "https://www.gothamcigars.com/casa-carrillo-encore-celestial/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "casa carrillo|encore majestic|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 12.5995,
+     "checked_at": "2026-12-01 13:36:12",
+     "url": "https://www.gothamcigars.com/casa-carrillo-encore-majestic/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "casa carrillo|encore valientes|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 13.2995,
+     "checked_at": "2026-12-01 13:36:12",
+     "url": "https://www.gothamcigars.com/casa-carrillo-encore-valientes/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "casa carrillo|la historia e iii|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 13.1495,
+     "checked_at": "2026-12-01 13:36:12",
+     "url": "https://www.gothamcigars.com/casa-carrillo-la-historia-e-iii/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "casa carrillo|la historia el senador|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 12.5995,
+     "checked_at": "2026-12-01 13:36:12",
+     "url": "https://www.gothamcigars.com/casa-carrillo-la-historia-el-senador/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "casa carrillo|la historia regalias d celia|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 13.249500000000001,
+     "checked_at": "2026-12-01 13:36:12",
+     "url": "https://www.gothamcigars.com/casa-carrillo-la-historia-regalias-d-celia/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "casa carrillo|pledge apogee|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 14.499500000000001,
+     "checked_at": "2026-12-01 13:36:12",
+     "url": "https://www.gothamcigars.com/casa-carrillo-pledge-apogee/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "casa carrillo|pledge prequel|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 11.999500000000001,
+     "checked_at": "2026-12-01 13:36:12",
+     "url": "https://www.gothamcigars.com/casa-carrillo-pledge-prequel/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "casa carrillo|pledge sojourn|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 12.8495,
+     "checked_at": "2026-12-01 16:45:07",
+     "url": "https://www.gothamcigars.com/casa-carrillo-pledge-sojourn/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "foundation|charter oak connecticut|grande",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 8.036,
+     "checked_at": "2026-11-27 17:16:06",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Charter-Oak-Connecticut-Grande.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "cherokee|filtered cigars cherry|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 0.06745,
+     "checked_at": "2026-12-01 13:36:12",
+     "url": "https://www.gothamcigars.com/cherokee-filtered-cigars-cherry/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "cherokee|filtered cigars full flavor|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 0.06745,
+     "checked_at": "2026-12-01 13:36:12",
+     "url": "https://www.gothamcigars.com/cherokee-filtered-cigars-full-flavor/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "cherokee|filtered cigars mellow|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 0.06745,
+     "checked_at": "2026-12-01 13:36:12",
+     "url": "https://www.gothamcigars.com/cherokee-filtered-cigars-mellow/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "cherokee|filtered cigars menthol|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 0.06745,
+     "checked_at": "2026-12-01 13:36:12",
+     "url": "https://www.gothamcigars.com/cherokee-filtered-cigars-menthol/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "cherokee|filtered cigars vanilla|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 0.06745,
+     "checked_at": "2026-12-01 13:36:12",
+     "url": "https://www.gothamcigars.com/cherokee-filtered-cigars-vanilla/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "clipper|filtered cigars cherry 100s|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 0.07745,
+     "checked_at": "2026-12-01 16:45:07",
+     "url": "https://www.gothamcigars.com/clipper-filtered-cigars-cherry-100s/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "cohiba|black pequeno bold flavor in a compact size|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 3.333,
+     "checked_at": "2026-12-01 16:45:07",
+     "url": "https://www.gothamcigars.com/cohiba-black-pequeno-bold-flavor-in-a-compact-size/",
+     "pack_size": 30
+    }
+   ]
+  },
+  {
+   "identity": "cohiba|blue|robusto tubos",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 13.2995,
+     "checked_at": "2026-12-01 16:45:07",
+     "url": "https://www.gothamcigars.com/cohiba-blue-robusto-tubos/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "cohiba|blue pequeno|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 3.3663333333333334,
+     "checked_at": "2026-12-01 16:45:07",
+     "url": "https://www.gothamcigars.com/cohiba-blue-pequeno/",
+     "pack_size": 30
+    }
+   ]
+  },
+  {
+   "identity": "cohiba|connecticut|robusto tubo",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 25.358,
+     "checked_at": "2026-11-26 23:20:19",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Cohiba-Connecticut-Robusto-Tubo.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "cohiba|nicaragua n47|8x50",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 15.624375,
+     "checked_at": "2026-12-01 16:45:07",
+     "url": "https://www.gothamcigars.com/cohiba-nicaragua-n47-8x50/",
+     "pack_size": 16
+    }
+   ]
+  },
+  {
+   "identity": "cohiba|nicaragua n5x52|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 17.37375,
+     "checked_at": "2026-12-01 16:45:07",
+     "url": "https://www.gothamcigars.com/cohiba-nicaragua-n5x52/",
+     "pack_size": 8
+    }
+   ]
+  },
+  {
+   "identity": "cohiba|nicaragua n6x60|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 19.186875,
+     "checked_at": "2026-12-01 16:45:07",
+     "url": "https://www.gothamcigars.com/cohiba-nicaragua-n6x60/",
+     "pack_size": 16
+    }
+   ]
+  },
+  {
+   "identity": "cohiba|red dot|toro tubo",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 18.499,
+     "checked_at": "2026-12-01 16:45:07",
+     "url": "https://www.gothamcigars.com/cohiba-red-dot-toro-tubo/",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "cohiba|red dot miniature|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 1.7799,
+     "checked_at": "2026-12-01 16:45:07",
+     "url": "https://www.gothamcigars.com/cohiba-red-dot-miniature/",
+     "pack_size": 100
+    }
+   ]
+  },
+  {
+   "identity": "cohiba|red dot pequeno|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 3.233,
+     "checked_at": "2026-12-01 16:45:07",
+     "url": "https://www.gothamcigars.com/cohiba-red-dot-pequeno/",
+     "pack_size": 30
+    }
+   ]
+  },
+  {
+   "identity": "villiger|corrida nicaragua|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 11.768,
+     "checked_at": "2026-12-01 11:03:34",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Corrida-Nicaragua.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "plasencia|cosecha 151 san diego corona gorda|",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 12.24,
+     "checked_at": "2026-11-29 02:20:17",
+     "url": "https://iheartcigars.com/products/cosecha-151-corona-gorda-san-diego",
+     "pack_size": 10
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 12.668000000000001,
+     "checked_at": "2026-12-01 11:03:38",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Plasencia-Cosecha-151-San-Diego-Corona-Gorda1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "plasencia|cosecha 151 la musica|",
+   "prices": [
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 12.42,
+     "checked_at": "2026-11-29 02:20:17",
+     "url": "https://iheartcigars.com/products/cosecha-151-robusto-la-musica",
+     "pack_size": 10
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 12.846,
+     "checked_at": "2026-12-01 11:03:38",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Plasencia-Cosecha-151-La-Musica-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "plasencia|cosecha 151 la tradicion|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 15.09,
+     "checked_at": "2026-12-01 08:00:50",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Plasencia-Cosecha-151-La-Tradicion-Toro1.htm",
+     "pack_size": 5
+    },
+    {
+     "vendor": "I Heart Cigars",
+     "per_stick": 15.48,
+     "checked_at": "2026-11-29 02:20:17",
+     "url": "https://iheartcigars.com/products/cosecha-151-toro-la-tradicion",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "cuban|rounds connecticut churchill|churchill",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 2.3995,
+     "checked_at": "2026-12-01 19:33:08",
+     "url": "https://www.gothamcigars.com/cuban-rounds-connecticut-churchill/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "cuban|rounds connecticut|robusto",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 1.8995,
+     "checked_at": "2026-12-01 19:33:08",
+     "url": "https://www.gothamcigars.com/cuban-rounds-connecticut-robusto/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "cuban|rounds connecticut|torpedo",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 2.3995,
+     "checked_at": "2026-12-01 19:33:08",
+     "url": "https://www.gothamcigars.com/cuban-rounds-connecticut-torpedo/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "cuban|rounds connecticut churchill|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 4.604,
+     "checked_at": "2026-11-26 23:22:41",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Cuban-Rounds-Connecticut-Churchill1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "cubiche|cuban wannabe|toro",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 1.7596,
+     "checked_at": "2026-12-01 19:33:08",
+     "url": "https://www.gothamcigars.com/cubiche-cuban-wannabe-toro/",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "cuesta rey|caravelles its a boy|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 1.3996,
+     "checked_at": "2026-12-01 19:33:08",
+     "url": "https://www.gothamcigars.com/cuesta-rey-caravelles-its-a-boy/",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "cuesta rey|caravelles its a girl|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 1.3996,
+     "checked_at": "2026-12-01 19:33:08",
+     "url": "https://www.gothamcigars.com/cuesta-rey-caravelles-its-a-girl/",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "curivari|reserva limitada 1000 series|20001",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 8.628,
+     "checked_at": "2026-11-26 23:23:39",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Curivari-Reserva-Limitada-1000-Series-Reserva-20001.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "curivari|reserva limitada 1000 series|30001",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.078,
+     "checked_at": "2026-11-26 23:23:46",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Curivari-Reserva-Limitada-1000-Series-Reserva-30001.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "curivari|reserva limitada 1000 series|40001",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.526,
+     "checked_at": "2026-11-26 23:23:46",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Curivari-Reserva-Limitada-1000-Series-Reserva-40001.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "curivari|seleccion privada|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 8.628,
+     "checked_at": "2026-11-26 23:24:06",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Curivari-Seleccion-Privada-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "cusano|18 year connecticut|churchill",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 5.610555555555556,
+     "checked_at": "2026-12-01 19:33:08",
+     "url": "https://www.gothamcigars.com/cusano-18-year-connecticut-churchill/",
+     "pack_size": 18
+    }
+   ]
+  },
+  {
+   "identity": "cusano|18 year connecticut|gordo",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 5.499444444444444,
+     "checked_at": "2026-12-01 19:33:08",
+     "url": "https://www.gothamcigars.com/cusano-18-year-connecticut-gordo/",
+     "pack_size": 18
+    }
+   ]
+  },
+  {
+   "identity": "cusano|m1 connecticut|gordo",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 2.7995,
+     "checked_at": "2026-12-01 19:33:08",
+     "url": "https://www.gothamcigars.com/cusano-m1-connecticut-gordo-bundle/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "cusano|m1 connecticut|robusto",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 1.9995,
+     "checked_at": "2026-12-01 19:33:08",
+     "url": "https://www.gothamcigars.com/cusano-m1-connecticut-robusto-bundle/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "dean|s large cigars strawberry|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 0.09495,
+     "checked_at": "2026-12-01 19:33:08",
+     "url": "https://www.gothamcigars.com/dean-s-large-cigars-strawberry-100/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "diesel|esteli puro|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 10.96,
+     "checked_at": "2026-11-27 19:56:26",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Diesel-Esteli-Puro-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "espinosa|crema|toro grande no 51",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 12.404,
+     "checked_at": "2026-11-27 00:11:05",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Espinosa-Crema-Toro-Grande-No-51.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "flor de oliva||",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 5.076,
+     "checked_at": "2026-11-27 00:11:07",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Flor-de-Oliva-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|fonseca mexico edition|robusto",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 10.872,
+     "checked_at": "2026-11-27 00:11:07",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Fonseca-Mexico-Edition-Robusto.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|fonseca mexico edition|toro gordo",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 13.116,
+     "checked_at": "2026-11-27 00:11:07",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Fonseca-Mexico-Edition-Toro-Gordo.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|fonseca mexico edition|toro grande",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 12.668000000000001,
+     "checked_at": "2026-11-27 00:11:07",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Fonseca-Mexico-Edition-Toro-Grande.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "oliva|reserva|toro",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 8.572,
+     "checked_at": "2026-11-27 00:11:08",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Gilberto-Reserva-By-Oliva-Toro.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "gurkha|bourbon collection|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.974,
+     "checked_at": "2026-11-27 00:11:09",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Gurkha-Bourbon-Collection-Corona1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "h. upmann|nicaragua|toro",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 10.79,
+     "checked_at": "2026-11-28 01:54:30",
+     "url": "https://www.cigarpage.com/h-upmann-by-aj-fernandez.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 13.34,
+     "checked_at": "2026-11-27 19:56:29",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/H-Upmann-Nicaragua-by-AJ-Fernandez-Toro.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|nicaragua heritage|robusto",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.9185,
+     "checked_at": "2026-11-29 01:52:11",
+     "url": "https://www.thecigarstore.com/Cigars/H-Upmann-Nicaragua-by-AJ-Fernandez-Cigars.htm",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|herrera esteli brazilian maduro|lonsdale",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 11.190000000000001,
+     "checked_at": "2026-11-27 00:11:11",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Herrera-Esteli-Brazilian-Maduro-Lonsdale.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "herrera|esteli miami|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 14.012,
+     "checked_at": "2026-11-27 00:11:12",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Herrera-Esteli-Miami-Lonsdale1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "illusione|haut 10|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 20.116,
+     "checked_at": "2026-11-27 00:11:13",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Illusione-Haut-10-Churchill1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "roma craft|intemperance vo 1920 izzy einstein|petite corona",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 8.054,
+     "checked_at": "2026-11-27 00:11:13",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Intemperance-VO-1920-Izzy-Einstein-Petite-Corona.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "jaime|garcia reserva especial|especial petite robusto",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 8.628,
+     "checked_at": "2026-11-27 00:11:14",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Jaime-Garcia-Reserva-Especial-Petite-Robusto.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "jaime|garcia reserva especial|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.168000000000001,
+     "checked_at": "2026-11-27 00:11:14",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Jaime-Garcia-Reserva-Especial-Toro1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "la gloria cubana|spanish press toro|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.868,
+     "checked_at": "2026-11-27 04:48:32",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/La-Gloria-Cubana-Spanish-Press-Toro1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|liga privada|no 9 petit corona",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 10.3196,
+     "checked_at": "2026-11-27 13:53:30",
+     "url": "https://www.gothamcigars.com/liga-privada-no-9-petit-corona/",
+     "pack_size": 24
+    }
+   ]
+  },
+  {
+   "identity": "liga|privada 10 year aniversario|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 19.698,
+     "checked_at": "2026-11-27 04:48:34",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Liga-Privada-10-Year-Aniversario-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|liga privada t52|petit corona",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 10.3196,
+     "checked_at": "2026-11-27 13:53:30",
+     "url": "https://www.gothamcigars.com/liga-privada-t52-petit-corona/",
+     "pack_size": 24
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|liga privada t52|toro tubo",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 14.681,
+     "checked_at": "2026-11-27 13:53:30",
+     "url": "https://www.gothamcigars.com/liga-privada-t52-toro-tubo/",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|undercrown|corona doble",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 14.594,
+     "checked_at": "2026-11-27 04:48:35",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Liga-Privada-Undercrown-10-Corona-Doble.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|undercrown|toro",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 13.25,
+     "checked_at": "2026-11-27 04:48:35",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Liga-Privada-Undercrown-10-Toro.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|undercrown maduro|corona doble",
+   "prices": [
+    {
+     "vendor": "Cigar Page",
+     "per_stick": 10.062,
+     "checked_at": "2026-11-27 13:54:05",
+     "url": "https://www.cigarpage.com/liga-undercrown.html",
+     "pack_size": 5
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 11.91,
+     "checked_at": "2026-11-27 19:56:42",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Liga-Undercrown-Maduro-Corona-Doble.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "macanudo|1968|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 12.612,
+     "checked_at": "2026-11-27 04:48:36",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Macanudo-1968-Toro1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "macanudo|inspirado orange cigarillos|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 16.884,
+     "checked_at": "2026-11-27 04:48:38",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Macanudo-Inspirado-Orange-Cigarillos1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "macanudo|inspirado white cigarillos|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 17.354,
+     "checked_at": "2026-11-27 04:48:38",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Macanudo-Inspirado-White-Cigarillos1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "micallef|a|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 6.832,
+     "checked_at": "2026-12-01 05:09:33",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Micallef-A-Churchill1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "micallef|black|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 6.026,
+     "checked_at": "2026-12-01 05:09:33",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Micallef-Black-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "micallef|blue robusto|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 7.284,
+     "checked_at": "2026-12-01 05:09:33",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Micallef-Blue-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "micallef|blue|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 8.18,
+     "checked_at": "2026-12-01 05:09:33",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Micallef-Blue-Toro1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "micallef|migdalia|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 12.216,
+     "checked_at": "2026-12-01 05:09:34",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Micallef-Migdalia-Toro1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "micallef|torcedores churchill|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 6.384,
+     "checked_at": "2026-12-01 05:09:34",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Micallef-Torcedores-Churchill1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "micallef|torcedores|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 5.936,
+     "checked_at": "2026-12-01 05:09:34",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Micallef-Torcedores-Torpedo1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "montecristo|classic collection churchill|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 16.518,
+     "checked_at": "2026-12-02 01:45:05",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Montecristo-Classic-Collection-Churchill1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|no 1|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 10.784,
+     "checked_at": "2026-12-01 05:09:37",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/My-Father-No-1-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|no 2|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 11.954,
+     "checked_at": "2026-12-01 05:09:37",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/My-Father-No-2-Belicoso1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|no 5|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 12.758,
+     "checked_at": "2026-12-01 05:09:37",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/My-Father-No-5-Toro1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "my father|the judge grand|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 12.936,
+     "checked_at": "2026-12-01 05:09:37",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/My-Father-The-Judge-Grand-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|new world connecticut|churchill",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.078,
+     "checked_at": "2026-12-01 05:09:35",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/New-World-Connecticut-Churchill.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|new world puro especial|especial gordo",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 8.4995,
+     "checked_at": "2026-11-25 06:36:56",
+     "url": "https://www.gothamcigars.com/new-world-puro-especial-gordo/",
+     "pack_size": 20
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.4,
+     "checked_at": "2026-12-01 11:03:37",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/New-World-Puro-Especial-Gordo-5-Pack.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "new|world puro especial short churchill|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 8.84,
+     "checked_at": "2026-12-01 05:09:38",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/New-World-Puro-Especial-Short-Churchill1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "nub|nuance cappuccino single roast|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 10.022,
+     "checked_at": "2026-12-01 08:00:43",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/NUB-Nuance-Single-Roast-Cappuccino.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "odyssey|connecticut gigante|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 3.89,
+     "checked_at": "2026-12-01 08:00:43",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Odyssey-Connecticut-Gigante1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "odyssey|habano churchill|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 3.658,
+     "checked_at": "2026-12-01 08:00:43",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Odyssey-Habano-Churchill1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "odyssey|habano robusto|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 3.206,
+     "checked_at": "2026-12-01 08:00:43",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Odyssey-Habano-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "odyssey|maduro gigante|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 3.89,
+     "checked_at": "2026-12-01 08:00:44",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Odyssey-Maduro-Gigante1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "oliva|master blends 3|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 16.82,
+     "checked_at": "2026-12-01 08:00:44",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Oliva-Master-Blends-3-Churchill1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "oliva|serie g|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 8.686,
+     "checked_at": "2026-11-21 05:24:10",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Oliva-Serie-G-Churchill2.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "perdomo|habano bourbon barrel aged connecticut churchill|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 11.544,
+     "checked_at": "2026-12-01 08:00:49",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Perdomo-Habano-Bourbon-Barrel-Aged-Connecticut-Churchill1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "plasencia|cosecha 149 la vega|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 14.194,
+     "checked_at": "2026-12-01 08:00:50",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Plasencia-Cosecha-149-La-Vega-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "quorum|double gordo|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 4.59,
+     "checked_at": "2026-12-01 08:00:51",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Quorum-Double-Gordo1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "rocky patel|tavicusa robusto|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 12.038,
+     "checked_at": "2026-12-01 08:00:53",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Rocky-Patel-Tavicusa-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "romeo y julieta|reserve robusto|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 10.938,
+     "checked_at": "2026-12-01 08:00:57",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Romeo-y-Julieta-Reserve-Robusto1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "san lotano|the bull|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 10.422,
+     "checked_at": "2026-12-01 08:00:58",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/San-Lotano-The-Bull-Gordo1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "asylum|schizo maduro|churchill",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 6.474,
+     "checked_at": "2026-12-01 05:09:35",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Schizo-Maduro-Churchill.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "asylum|schizo maduro|robusto",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 6.026,
+     "checked_at": "2026-12-01 05:09:35",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Schizo-Maduro-Robusto.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "asylum|schizo maduro|toro",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 6.206,
+     "checked_at": "2026-12-01 05:09:35",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Schizo-Maduro-Toro.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "tampa|trolleys|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 3.906,
+     "checked_at": "2026-12-01 11:03:30",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Tampa-Trolleys-Churchill1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "tatuaje|series p|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 5.038,
+     "checked_at": "2026-12-01 11:03:33",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Tatuaje-Series-P-Toro1.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "tatascan|habano gran|core sampler 2x deal",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 8.999,
+     "checked_at": "2026-11-18 12:56:13",
+     "url": "https://www.bestcigarprices.com/cigar-directory/gran-habano-cigars/gran-habano-core-sampler-2x-deal-253534/",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "tatascan|habano gran|premium sampler 2x deal",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 10.099,
+     "checked_at": "2026-11-18 12:56:13",
+     "url": "https://www.bestcigarprices.com/cigar-directory/gran-habano-cigars/gran-habano-premium-sampler-2x-deal-253487/",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "tatascan|habano gran|robusto sampler 2x deal",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 8.799,
+     "checked_at": "2026-11-18 12:56:13",
+     "url": "https://www.bestcigarprices.com/cigar-directory/gran-habano-cigars/gran-habano-robusto-sampler-2x-deal-253673/",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "aj fernandez|new world|5 cigar fresh pack sampler",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 6.598,
+     "checked_at": "2026-11-18 16:04:38",
+     "url": "https://www.bestcigarprices.com/cigar-directory/new-world-by-aj-fernandez-cigars/new-world-by-aj-fernandez-5-cigar-fresh-pack-sampler-251006/",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "undercrown||gran toro maduro 25 cigar retail shelf pack samplers by drew estate",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 8.5996,
+     "checked_at": "2026-11-19 00:57:08",
+     "url": "https://www.bestcigarprices.com/cigar-directory/undercrown-cigars/undercrown-gran-toro-maduro-25-cigar-retail-shelf-pack-samplers-by-drew-estate-257138/",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "undercrown||shade gran toro 25 cigar retail shelf pack samplers by drew estate",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 8.5996,
+     "checked_at": "2026-11-19 00:57:08",
+     "url": "https://www.bestcigarprices.com/cigar-directory/undercrown-cigars/undercrown-shade-gran-toro-25-cigar-retail-shelf-pack-samplers-by-drew-estate-257139/",
+     "pack_size": 25
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|isla del sol maduro|churchill",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 7.2,
+     "checked_at": "2026-11-27 00:11:21",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Isla-Del-Sol-Maduro-Churchill.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|isla del sol maduro|robusto",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 6.97,
+     "checked_at": "2026-11-27 16:56:36",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Isla-Del-Sol-Maduro-Robusto.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|isla del sol maduro|toro",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 6.742,
+     "checked_at": "2026-11-28 07:47:32",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Isla-Del-Sol-Maduro-Toro.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "rocky patel|java latte|corona",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 9.207916666666666,
+     "checked_at": "2026-11-26 14:21:30",
+     "url": "https://www.gothamcigars.com/java-latte-corona/",
+     "pack_size": 24
+    }
+   ]
+  },
+  {
+   "identity": "rocky patel|java latte|robusto",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 10.249583333333334,
+     "checked_at": "2026-11-26 14:21:30",
+     "url": "https://www.gothamcigars.com/java-latte-robusto/",
+     "pack_size": 24
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 10.828,
+     "checked_at": "2026-11-27 17:16:06",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Java-Latte-Robusto.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "rocky patel|java mint|robusto",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 9.707916666666666,
+     "checked_at": "2026-11-27 01:34:17",
+     "url": "https://www.gothamcigars.com/java-mint-robusto/",
+     "pack_size": 24
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 10.828,
+     "checked_at": "2026-11-27 17:16:06",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Java-Mint-Robusto.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "al capone||sweets cognac filtered 2x deal",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 0.77995,
+     "checked_at": "2026-11-19 03:53:19",
+     "url": "https://www.bestcigarprices.com/cigar-directory/al-capone-cigars/al-capone-sweets-cognac-filtered-2x-deal-240272/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|deadwood dominicana|gordo by drew estate",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 11.199,
+     "checked_at": "2026-11-19 06:57:32",
+     "url": "https://www.bestcigarprices.com/cigar-directory/deadwood-dominicana-cigars/deadwood-dominicana-gordo-by-drew-estate-254664/",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|deadwood dominicana|pequena by drew estate",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 5.3995,
+     "checked_at": "2026-11-19 06:57:32",
+     "url": "https://www.bestcigarprices.com/cigar-directory/deadwood-dominicana-cigars/deadwood-dominicana-pequena-by-drew-estate-254665/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|deadwood dominicana|robusto by drew estate",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 9.799,
+     "checked_at": "2026-11-19 06:57:32",
+     "url": "https://www.bestcigarprices.com/cigar-directory/deadwood-dominicana-cigars/deadwood-dominicana-robusto-by-drew-estate-254662/",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|deadwood dominicana|toro by drew estate",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 10.399,
+     "checked_at": "2026-11-19 06:57:32",
+     "url": "https://www.bestcigarprices.com/cigar-directory/deadwood-dominicana-cigars/deadwood-dominicana-toro-by-drew-estate-254663/",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "j.c. newman|factory throwouts|number 49 sweet",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 1.6995,
+     "checked_at": "2026-11-19 06:57:32",
+     "url": "https://www.bestcigarprices.com/cigar-directory/factory-throwouts-cigars/factory-throwouts-number-49-sweet-33226/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "j.c. newman|factory throwouts|number 59 sweet",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 1.6995,
+     "checked_at": "2026-11-19 06:57:32",
+     "url": "https://www.bestcigarprices.com/cigar-directory/factory-throwouts-cigars/factory-throwouts-number-59-sweet-14495/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "j.c. newman|factory throwouts|number 99 sweet",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 2.0995,
+     "checked_at": "2026-11-19 06:57:32",
+     "url": "https://www.bestcigarprices.com/cigar-directory/factory-throwouts-cigars/factory-throwouts-number-99-sweet-221161/",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|kentucky fire cured|sweet chunky by drew estate",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 6.199,
+     "checked_at": "2026-11-19 12:21:21",
+     "url": "https://www.bestcigarprices.com/cigar-directory/kentucky-fire-cured-cigars/kentucky-fire-cured-sweet-chunky-by-drew-estate-234649/",
+     "pack_size": 10
+    }
+   ]
+  },
+  {
+   "identity": "meharis||brasil",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 0.79495,
+     "checked_at": "2026-11-18 03:19:18",
+     "url": "https://www.bestcigarprices.com/cigar-directory/meharis-cigars/meharis-brasil-27097/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "meharis||ecuador",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 0.7998,
+     "checked_at": "2026-11-19 12:21:21",
+     "url": "https://www.bestcigarprices.com/cigar-directory/meharis-cigars/meharis-ecuador-229445/",
+     "pack_size": 50
+    }
+   ]
+  },
+  {
+   "identity": "meharis||java",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 0.79495,
+     "checked_at": "2026-11-18 03:19:18",
+     "url": "https://www.bestcigarprices.com/cigar-directory/meharis-cigars/meharis-java-27098/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "meharis||java 50 count",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 0.7398,
+     "checked_at": "2026-11-18 03:19:18",
+     "url": "https://www.bestcigarprices.com/cigar-directory/meharis-cigars/meharis-java-50-count-220655/",
+     "pack_size": 50
+    }
+   ]
+  },
+  {
+   "identity": "meharis||sweet orient",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 0.79495,
+     "checked_at": "2026-11-18 03:19:18",
+     "url": "https://www.bestcigarprices.com/cigar-directory/meharis-cigars/meharis-sweet-orient-27100/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "oliva|serie g|cigarillos",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 3.5398,
+     "checked_at": "2026-11-19 12:21:21",
+     "url": "https://www.bestcigarprices.com/cigar-directory/oliva-serie-g-cigars/oliva-serie-g-cigarillos-11386/",
+     "pack_size": 50
+    }
+   ]
+  },
+  {
+   "identity": "panter||dessert",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 0.57995,
+     "checked_at": "2026-11-18 03:19:18",
+     "url": "https://www.bestcigarprices.com/cigar-directory/panter-cigars/panter-dessert-26483/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "panter||mignon red vanilla",
+   "prices": [
+    {
+     "vendor": "Best Cigar Prices",
+     "per_stick": 0.69995,
+     "checked_at": "2026-11-18 03:19:18",
+     "url": "https://www.bestcigarprices.com/cigar-directory/panter-cigars/panter-mignon-red-vanilla-239634/",
+     "pack_size": 200
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|deadwood the girl with no name|",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 9.0495,
+     "checked_at": "2026-11-27 01:34:17",
+     "url": "https://www.gothamcigars.com/deadwood-girl-with-no-name/",
+     "pack_size": 20
+    },
+    {
+     "vendor": "BnB Tobacco",
+     "per_stick": 10.5,
+     "checked_at": "2026-11-27 13:53:20",
+     "url": "https://www.bnbtobacco.com/products/deadwood-the-girl-with-no-name",
+     "pack_size": 20
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|deadwood leather rose|belicoso",
+   "prices": [
+    {
+     "vendor": "BnB Tobacco",
+     "per_stick": 8.4,
+     "checked_at": "2026-11-27 11:14:24",
+     "url": "https://www.bnbtobacco.com/products/deadwood-leather-rose-maduro",
+     "pack_size": 5
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 10.79,
+     "checked_at": "2026-11-27 19:56:30",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Deadwood-Leather-Rose-Belicoso.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "drew estate|isla del sol maduro|gran corona",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 6.518000000000001,
+     "checked_at": "2026-11-27 00:11:21",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Isla-Del-Sol-Maduro-Gran-Corona.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "rocky patel|java mint|corona",
+   "prices": [
+    {
+     "vendor": "Gotham Cigars",
+     "per_stick": 8.749583333333334,
+     "checked_at": "2026-11-27 01:34:17",
+     "url": "https://www.gothamcigars.com/java-mint-corona/",
+     "pack_size": 24
+    },
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.884,
+     "checked_at": "2026-11-27 00:11:21",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Java-Mint-Corona.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "rocky patel|java mint|petite corona",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 8.538,
+     "checked_at": "2026-11-27 00:11:21",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Java-Mint-Petite-Corona.htm",
+     "pack_size": 5
+    }
+   ]
+  },
+  {
+   "identity": "tatiana|vanilla|",
+   "prices": [
+    {
+     "vendor": "The Cigar Store",
+     "per_stick": 9.078,
+     "checked_at": "2026-12-01 05:09:30",
+     "url": "https://www.thecigarstore.com/Cigar-5-Packs/Cigar-5-Packs/Tatiana-Vanilla-Toro1.htm",
+     "pack_size": 5
+    }
+   ]
+  }
+ ]
+}

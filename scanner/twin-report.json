@@ -1,0 +1,17 @@
+{
+ "ruling": "Tomás, Nov 28, 2026 — twin safety net: an unpriced record inherits the in-age prices of a priced twin (identity_merges resolution + whole-token aliases: connecticut -> ct, trailing '.' stripped, e.g. no. -> no). Data build only; matcher untouched.",
+ "twin_rescued_records": [
+  {
+   "identity": "avo|classic|no. 9",
+   "twin_prices_from": [
+    "Avo | Classic | No 9"
+   ],
+   "prices": [
+    [
+     "The Cigar Store",
+     9.584
+    ]
+   ]
+  }
+ ]
+}
