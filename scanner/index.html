@@ -25,6 +25,7 @@ button:disabled{opacity:.45}
 input[type=text]{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:16px;margin-top:10px}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 .small{font-size:12.5px;color:var(--muted);line-height:1.5}.warn{color:var(--red);font-weight:700}
+.tc-feed-photo{height:42px;width:auto;max-width:64px;object-fit:contain;vertical-align:middle;margin-right:8px;border-radius:4px;background:#fff}
 .verdict{border:1px solid var(--gold)} .name{font-size:19px;font-weight:700}.meta{color:var(--muted);font-size:13px;margin-top:3px}
 #reader{width:100%;border-radius:12px;overflow:hidden;background:#000;min-height:180px}
 #reader video{width:100%!important;height:auto!important;display:block}
@@ -44,7 +45,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 #agegate h2{margin:0 0 8px}
 #agegate button.no{background:transparent;color:var(--muted);border:1px solid var(--line)}
 #ag-msg{color:var(--red);font-size:13px;min-height:18px;margin:8px 0 0}
-</style></head><body>
+</style>
+<script src="/feed-photos.js"></script></head><body>
 <div id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
   <div class="box">
     <h2 id="ag-title">Are you 21 or older?</h2>
@@ -57,7 +59,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 
 <div id="tcBackBar" style="display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#171310;border-bottom:1px solid #3a322a"><button type="button" onclick="tcGoBack()" style="color:#ffe1a1;background:#2b241d;border:1px solid #d8a94e;border-radius:999px;padding:9px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit">&#8249; Back</button><a href="/app/" style="color:#f5ead9;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #6b543a;border-radius:999px;padding:9px 20px">Home</a></div><script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
 <header><h1><span class="dot"></span>TrustedCigar Scanner</h1>
-<div class="sub">Check a cigar before you buy it. Start with the band: photograph it and see every verified price per stick across the retailers we track, each read from the retailer itself, never guessed. Two bands on the stick? Photograph each one — every band adds evidence. A band photo is sent to our vision reader for the read and is never kept by us — a small copy stays on your phone only, for your own scan history. No account. We count successful scans in aggregate, no name attached, to learn which cigars smokers reach for and price those first. Stock status is shown only for paying partner retailers; there are none yet, so no stock status appears. A cigar with no verified price reads “not found.”</div></header>
+<div class="sub">Check a cigar before you buy it. Start with the band: photograph it and see every verified price per stick across the retailers we track, each read from the retailer itself. Two bands on the stick? Photograph each one — every band adds evidence. A band photo is sent to our vision reader for the read and is never kept by us — a small copy stays on your phone only, for your own scan history. No account. We count successful scans in aggregate, no name attached, to learn which cigars smokers reach for and price those first.</div></header>
 
 <div id="scanAgainBar" style="display:none"><button id="btnScanAgain">Scan another cigar</button></div>
 <div class="card" id="histCard">
@@ -132,8 +134,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <button class="secondary tcInstallDismiss" type="button">Not now</button>
 </div>
 </div>
-<div class="card"><div style="font-weight:700">The catalogue behind this scanner</div><!-- TrustedCigar scanner, build 2026-11-20.1 -->
-<div class="small" id="buildstamp">Scanner build: 2026-11-30.1</div></div>
+<div class="card"><div style="font-weight:700">The catalogue behind this scanner</div><!-- TrustedCigar scanner, build 2026-12-04.1 -->
+<div class="small" id="buildstamp">Scanner build: 2026-12-04.1</div></div>
 <div class="card" id="tcAppCard"><div style="font-weight:700">Put TrustedCigar on your phone</div>
 <div id="tcAppForm">
 <div class="small">Get the app link by email, then save TrustedCigar to your home screen — it opens straight here, like an app, every time you reach for a cigar.</div>
@@ -151,25 +153,357 @@ var HIDDEN_COST={}; // No trust-cleared retailer carries a documented hidden che
 var DATA=[],VIT={},META=null,UPCODES={},DATA_BY_ID={},NAME_INDEX=[];
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim()}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function tcVerDate(ts){var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];var p=String(ts||"").slice(0,10).split("-");if(p.length!==3)return esc(String(ts||"").slice(0,10));return m[parseInt(p[1],10)-1]+" "+parseInt(p[2],10)}
+function tcVerDate(ts){var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];var p=String(ts||"").slice(0,10).split("-");if(p.length!==3)return esc(String(ts||"").slice(0,10));return m[parseInt(p[1],10)-1]+" "+parseInt(p[2],10)+", "+p[0]}
 function idKey(b,l,v){return norm(b)+"|"+norm(l)+"|"+norm(v)}
+function dispName(s){return String(s==null?"":s).replace(/(\d+)(ST|ND|RD|TH)\b/gi,function(m,d,suf){return d+suf.toLowerCase()})}
+/* Price age (Release 1, Dec 4, 2026): the scanner data now carries the
+   most recent recorded price however old; "verified" is a display
+   label for prices checked within 14 days, never a data gate again. */
+function tcAgeDays(ts){var p=String(ts||"").slice(0,10).split("-");if(p.length!==3)return 99999;var d=new Date(+p[0],+p[1]-1,+p[2]);var now=new Date();now.setHours(0,0,0,0);return Math.round((now-d)/86400000)}
+function tcIsVerified(p){return tcAgeDays(p.checked_at)<=14}
+var tcSizeHint="";
+var TC_VITOLA_WORDS={"toro":1,"robusto":1,"churchill":1,"gordo":1,"corona":1,"torpedo":1,"belicoso":1,"lancero":1,"perfecto":1,"lonsdale":1,"rothschild":1,"figurado":1,"gigante":1,"magnum":1,"epicure":1,"tubo":1,"tubos":1,"sixty":1,"salomon":1,"piramide":1,"diadema":1,"presidente":1,"chisel":1,"hermoso":1,"dalia":1,"cervantes":1,"panetela":1,"petit":1,"petite":1,"doble":1,"grande":1,"especial":1,"no":1};
+function tcVitolaHint(raw){var toks=norm(raw).split(/[^a-z0-9]+/).filter(function(w){return w});for(var i=0;i<toks.length;i++){if(TC_VITOLA_WORDS[toks[i]]&&toks[i]!=="no")return toks[i]}return ""}
 Promise.all([fetch("data-meta.json").then(r=>r.json()),fetch("data-0.json").then(r=>r.json()),fetch("data-1.json").then(r=>r.json()),fetch("data-2.json").then(r=>r.json()),fetch("data-upc.json").then(r=>r.json()).catch(function(){return null})]).then(function(p){
  META=p[0]; VIT=META.vitolas_by_line||{}; DATA=p[1].concat(p[2],p[3]);
  if(p[4]&&p[4].codes)UPCODES=p[4].codes;
  DATA.forEach(function(c){if(!c.trust_prices&&c.prices)c.trust_prices=c.prices});
  DATA.forEach(function(c){DATA_BY_ID[idKey(c.brand,c.line,c.vitola)]=c});
  buildNameIndex();
+ try{TS3=TypedSearchV3.create(DATA)}catch(e){}
  if(typeof tcResolveMisses==="function"){try{tcResolveMisses()}catch(e){}}
- document.getElementById("searchStatus").textContent="Catalogue loaded: "+DATA.length.toLocaleString()+" cigars, "+DATA.filter(function(c){return c.prices&&c.prices.length}).length.toLocaleString()+" with verified prices. Search to begin.";
+ document.getElementById("searchStatus").textContent="Catalogue loaded: "+DATA.length.toLocaleString()+" cigars, "+DATA.filter(function(c){return c.prices&&c.prices.length}).length.toLocaleString()+" with a price on record. Search to begin.";
 }).catch(function(e){document.getElementById("searchStatus").textContent="Data failed to load: "+e});
+/* Proposal 14 — typed search v3 (ROUND 2), JavaScript port.
+ *
+ * A line-for-line port of typed_search_v3.py, written in the production
+ * scanner's own idiom (single-file page script, norm() identical to
+ * scanner/index.html build 2026-11-20.1, entries built once when the
+ * catalogue shards load — the buildNameIndex() slot — and a pure
+ * per-query search function).
+ *
+ * RELEASE 1 (Dec 4, 2026): integrated into the live scanner on the
+ * owner's order restoring TypedSearchV3 as the typed-search matcher
+ * (lost when the Nov 30, 2026 release built from the scanner-v2
+ * lineage). Apart from the Release 1 matcher amendments below, the
+ * code is the frozen round-2 port.
+ *
+ * RELEASE 1 MATCHER AMENDMENTS (Dec 4, 2026, owner's rulings after
+ * the staged-build scoring gate stopped the release): (1) a
+ * pack-class line (sampler / pack / combo / set / assortment, and
+ * the vitola-picker filter's other pack signals, incl. digit-glued
+ * "5Pack" / "5 Pack1" shapes) can never be the single direct
+ * answer — see isPackLine() and demotePack(); (2) ranking: an exact
+ * full-line-name match, then a contiguous phrase match of the query
+ * in the brand+line name, rank ahead of the frozen sort keys, so a
+ * shopper who types a line's name ("liga privada", even mistyped
+ * "liga privda") is shown that line. Both amendments are confined
+ * to buildEntries() / create().
+ *
+ * Usage (browser):  var ts = TypedSearchV3.create(DATA); ts.search(q)
+ * Usage (Node):     const { create } = require("./typed_search_v3.js");
+ * search(q) returns { shown: [{brand, line}...], total, path } with the
+ * same semantics as the Python search_v3: shown = first 12 distinct
+ * lines, total = distinct lines matched, path = "word" | "fallback".
+ */
+(function (global) {
+  "use strict";
+
+  /* norm(): identical to the production scanner page. */
+  function norm(s) {
+    return (s || "").toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function tokenize(s) {
+    return norm(s).split(/[^a-z0-9]+/).filter(function (w) { return w; });
+  }
+
+  var VITOLA_WORDS = new Set([
+    "toro", "robusto", "churchill", "gordo", "corona", "torpedo",
+    "belicoso", "lancero", "perfecto", "lonsdale", "rothschild",
+    "figurado", "gigante", "magnum", "epicure", "tubo", "sixty",
+    "salomon", "piramide", "diadema", "presidente", "chisel",
+    "hermoso", "dalia", "cervantes"
+  ]);
+
+  var CURATED = { uc: "undercrown", tat: "tatuaje" };
+
+  /* Pack-class signals: the vitola-picker filter's vocabulary
+   * (filter_picker.py SIGNALS), ported verbatim, plus one extension
+   * for digit-glued pack counts ("5Pack", "5 Pack1") that the picker
+   * regexes miss. "Box" signals only pack uses (box of / boxes);
+   * box-pressed is a shape, never a pack. */
+  var PACK_SIGNALS = [
+    /\bsamplers?\b/, /\bassortments?\b/, /\bcombos?\b/, /\bbundles?\b/,
+    /\bcartons?\b/, /\bgift\b/, /\bfresh\s?pack\b/, /\bpacks?\b/,
+    /\btins?\b/, /\bbox\s+of\b|\bboxes\b/,
+    /\b\d+\s*(?:cigars?|ct\.?|count)\b/, /\b\d+\s*x\s*deal\b|\bdeal\b/,
+    /\bsets?\b/, /\b\d+[\s-]*packs?\d*\b/
+  ];
+  function isPackLine(line) {
+    var s = (line || "").toLowerCase();
+    for (var i = 0; i < PACK_SIGNALS.length; i++) {
+      if (PACK_SIGNALS[i].test(s)) return true;
+    }
+    return false;
+  }
+
+  /* Damerau-Levenshtein (optimal string alignment), exact when
+   * <= limit, else some value > limit. Mirrors the Python dam(). */
+  function dam(a, b, limit) {
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > limit) return limit + 1;
+    var d = [];
+    for (var i0 = 0; i0 <= la; i0++) { d.push(new Array(lb + 1).fill(0)); d[i0][0] = i0; }
+    for (var j0 = 0; j0 <= lb; j0++) d[0][j0] = j0;
+    for (var i = 1; i <= la; i++) {
+      var rowMin = i;
+      for (var j = 1; j <= lb; j++) {
+        var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        var v = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          v = Math.min(v, d[i - 2][j - 2] + 1);
+        }
+        d[i][j] = v;
+        if (v < rowMin) rowMin = v;
+      }
+      if (rowMin > limit) return limit + 1;
+    }
+    return d[la][lb];
+  }
+
+  function typoLimit(q, w) {
+    return (q.length >= 8 && w.length >= 8) ? 2 : 1;
+  }
+
+  function initials(words) {
+    return words.map(function (w) { return w[0]; }).join("");
+  }
+
+  function initialsAliases(words) {
+    var out = new Set();
+    var ini = initials(words);
+    if (words.length >= 2 && ini.length >= 2) {
+      out.add(ini);
+      for (var n = 2; n < ini.length; n++) out.add(ini.slice(0, n));
+    }
+    return out;
+  }
+
+  /* Python truthiness for JSON values: {}, [] and "" are falsy in
+   * Python but truthy in JS. The Python build aggregates `priced`
+   * with `if c.get("trust_prices")`, so the port must test the same
+   * way or entries with trust_prices = {} change rank. */
+  function pyTruthy(v) {
+    if (v === null || v === undefined || v === false || v === 0 || v === "") return false;
+    if (Array.isArray(v)) return v.length > 0;
+    if (typeof v === "object") return Object.keys(v).length > 0;
+    return true;
+  }
+
+  function buildEntries(DATA) {
+    var entries = [], seen = new Map();
+    DATA.forEach(function (c) {
+      var k = norm(c.brand) + "||" + norm(c.line || "");
+      var e = seen.get(k);
+      if (!e) {
+        var bw = tokenize(c.brand), lw = tokenize(c.line || "");
+        var words = [], wseen = new Set();
+        bw.concat(lw).forEach(function (w) { if (!wseen.has(w)) { wseen.add(w); words.push(w); } });
+        var brandAliases = initialsAliases(bw);
+        bw.forEach(function (w) {
+          if (w.length >= 6) brandAliases.add(w.slice(0, 3));
+          if (w.length >= 8) brandAliases.add(w.slice(0, 2));
+        });
+        var lineAliases = initialsAliases(lw);
+        words.forEach(function (w) { brandAliases.delete(w); lineAliases.delete(w); });
+        e = {
+          brand: c.brand, line: c.line || "",
+          words: words, wordset: new Set(words),
+          brandWords: new Set(bw), lineWords: new Set(lw),
+          brandAliases: brandAliases, lineAliases: lineAliases,
+          vitolaWords: new Set(), priced: false, pair: false,
+          lineSeq: lw, seq: bw.concat(lw), pack: isPackLine(c.line || ""),
+          order: entries.length
+        };
+        seen.set(k, e); entries.push(e);
+      }
+      tokenize(c.vitola || "").forEach(function (vw) { e.vitolaWords.add(vw); });
+      if (pyTruthy(c.trust_prices)) e.priced = true;
+      if ((c.vendor_count || 0) >= 2) e.pair = true;
+    });
+    return entries;
+  }
+
+  /* Returns [rank, brandSide, typoDist] or null. Mirrors word_match(). */
+  function wordMatch(q, e) {
+    if (e.wordset.has(q)) return [0, e.brandWords.has(q), 0];
+    if (Object.prototype.hasOwnProperty.call(CURATED, q)) {
+      if (e.wordset.has(CURATED[q])) return [1, e.brandWords.has(CURATED[q]), 0];
+    } else {
+      if (e.brandAliases.has(q)) return [1, true, 0];
+      if (e.lineAliases.has(q)) return [1, false, 0];
+      if (/^\d+$/.test(q) && q.length === 2) {
+        for (var n = 0; n < e.words.length; n++) {
+          var w0 = e.words[n];
+          if (/^\d+$/.test(w0) && w0.length === 4 && w0.endsWith(q)) {
+            return [1, e.brandWords.has(w0), 0];
+          }
+        }
+      }
+    }
+    if (q.length >= 4) {
+      var best = null;
+      for (var i = 0; i < e.words.length; i++) {
+        var w = e.words[i];
+        if (w.length < 4) continue;
+        if (w.startsWith(q)) continue; /* proper prefix = truncation */
+        var lim = typoLimit(q, w);
+        var dd = dam(q, w, lim);
+        if (dd <= lim && (best === null || dd < best[0])) best = [dd, e.brandWords.has(w)];
+      }
+      if (best !== null) return [2, best[1], best[0]];
+    }
+    return null;
+  }
+
+  /* Phrase ranking (Release 1 fix, Dec 4, 2026): a query token
+   * matches a name word exactly, through the curated alias, or as a
+   * typo variant under the same limits wordMatch() uses. */
+  function tokWordMatch(t, w) {
+    if (t === w) return true;
+    if (Object.prototype.hasOwnProperty.call(CURATED, t) && CURATED[t] === w) return true;
+    if (t.length >= 4 && w.length >= 4 && !w.startsWith(t)) {
+      var lim = typoLimit(t, w);
+      if (dam(t, w, lim) <= lim) return true;
+    }
+    return false;
+  }
+  /* True when toks match a contiguous run of words, in order. */
+  function runMatches(toks, words) {
+    if (!toks.length || toks.length > words.length) return false;
+    for (var i = 0; i + toks.length <= words.length; i++) {
+      var ok = true;
+      for (var j = 0; j < toks.length; j++) {
+        if (!tokWordMatch(toks[j], words[i + j])) { ok = false; break; }
+      }
+      if (ok) return true;
+    }
+    return false;
+  }
+
+  function create(DATA) {
+    var entries = buildEntries(DATA);
+    var byKey = new Map();
+    entries.forEach(function (e) { byKey.set(norm(e.brand) + "||" + norm(e.line), e); });
+
+    /* Pack-class demotion (Release 1 fix, Dec 4, 2026): a pack-class
+     * line is a product, not a cigar line, and can never be the
+     * search's single direct answer. When it is the only line
+     * matched, the result is returned as a pick list (total 2 —
+     * every consumer of this interface takes the direct-answer
+     * branch only at total === 1, and exactly one line matched, so
+     * the demotion is recorded here rather than hidden) and the
+     * shopper chooses it; it is never asserted, on either the word
+     * path or the substring fallback. */
+    function demotePack(res) {
+      if (res && res.total === 1 && res.shown.length === 1) {
+        var e = byKey.get(norm(res.shown[0].brand) + "||" + norm(res.shown[0].line || ""));
+        if (e && e.pack) return { shown: res.shown, total: 2, path: res.path };
+      }
+      return res;
+    }
+
+    /* The current production search, unchanged: substring of
+     * norm(brand + " " + line), distinct lines in DATA order. */
+    function searchBox(qRaw) {
+      var q = norm(qRaw), lines = new Map(), order = [];
+      DATA.forEach(function (c) {
+        var s = norm(c.brand + " " + (c.line || ""));
+        if (s.indexOf(q) >= 0) {
+          var k = norm(c.brand) + "||" + norm(c.line || "");
+          if (!lines.has(k)) { lines.set(k, { brand: c.brand, line: c.line || "" }); order.push(k); }
+        }
+      });
+      return { shown: order.slice(0, 12).map(function (k) { return lines.get(k); }),
+               total: order.length, path: "fallback" };
+    }
+
+    function search(qRaw) {
+      var qtoks = tokenize(qRaw);
+      var vit = qtoks.filter(function (t) { return VITOLA_WORDS.has(t); });
+      var name = qtoks.filter(function (t) { return !VITOLA_WORDS.has(t); });
+      if (name.length) {
+        var scored = [];
+        entries.forEach(function (e) {
+          var ms = name.map(function (t) { return wordMatch(t, e); });
+          if (ms.some(function (m) { return m === null; })) return;
+          scored.push({
+            exact: (name.length === e.lineSeq.length && runMatches(name, e.lineSeq)) ? 0 : 1,
+            phrase: runMatches(name, e.seq) ? 0 : 1,
+            anchor: ms.some(function (m) { return m[1]; }) ? 0 : 1,
+            worst: Math.max.apply(null, ms.map(function (m) { return m[0]; })),
+            typoCount: ms.filter(function (m) { return m[0] === 2; }).length,
+            typoDist: ms.reduce(function (a, m) { return a + m[2]; }, 0),
+            priced: e.priced ? 0 : 1,
+            pair: e.pair ? 0 : 1,
+            order: e.order,
+            e: e
+          });
+        });
+        if (scored.length) {
+          if (vit.length) {
+            var narrowed = scored.filter(function (s) {
+              return vit.some(function (v) { return s.e.vitolaWords.has(v); });
+            });
+            if (narrowed.length) scored = narrowed;
+          }
+          scored.sort(function (a, b) {
+            return (a.exact - b.exact) || (a.phrase - b.phrase) ||
+                   (a.anchor - b.anchor) || (a.worst - b.worst) ||
+                   (a.typoCount - b.typoCount) || (a.typoDist - b.typoDist) ||
+                   (a.priced - b.priced) || (a.pair - b.pair) || (a.order - b.order);
+          });
+          return demotePack({ shown: scored.slice(0, 12).map(function (s) {
+                     return { brand: s.e.brand, line: s.e.line }; }),
+                   total: scored.length, path: "word" });
+        }
+      }
+      return demotePack(searchBox(qRaw));
+    }
+
+    return { search: search, entries: entries };
+  }
+
+  var api = { create: create, norm: norm, tokenize: tokenize, isPackLine: isPackLine };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  global.TypedSearchV3 = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+var TS3=null;
 document.getElementById("btnSearch").addEventListener("click",function(){
- var q=norm(document.getElementById("q").value); var out=document.getElementById("lineResults"); out.innerHTML="";
+ var raw=document.getElementById("q").value; var q=norm(raw); var out=document.getElementById("lineResults"); out.innerHTML="";
  clearResultCards(null);
  if(!q){out.innerHTML="<div class='small'>Type a brand or line first.</div>";return}
- var lines={},order=[];
- DATA.forEach(function(c){var s=norm(c.brand+" "+(c.line||"")); if(s.indexOf(q)>=0){var k=norm(c.brand)+"||"+norm(c.line); if(!lines[k]){lines[k]={brand:c.brand,line:c.line};order.push(k)}}});
- if(!order.length){reportMiss("search","",q,"","");tcRecordMiss("","","","search",q,"");out.innerHTML="<div class='small'><b>Not found.</b> No priced line in the catalogue matches that search. Check the spelling on the band and try again.</div>";return}
- order.slice(0,12).forEach(function(k){var L=lines[k];var b=document.createElement("button");b.className="secondary";b.textContent=L.brand+(L.line?" — "+L.line:"");b.addEventListener("click",function(){pickLine(L)});out.appendChild(b)});
+ tcSizeHint=tcVitolaHint(raw);
+ var res=null; try{res=TS3?TS3.search(raw):null}catch(e){}
+ var shown=res?res.shown:[], total=res?res.total:0;
+ if(!total){
+  /* Elmago route (Tomás, Dec 3, 2026): brand matching folds spaces —
+     a brand typed as one word still reaches the brand's lines. */
+  var folded=q.replace(/ /g,""),fb=null;
+  for(var fi=0;fi<DATA.length;fi++){if(norm(DATA[fi].brand).replace(/ /g,"")===folded){fb=DATA[fi].brand;break}}
+  if(fb){pickBrandLines(fb);return}
+  reportMiss("search","",q,"","");tcRecordMiss("","","","search",q,"");
+  out.innerHTML="<div class='small'><b>This cigar isn't in the catalogue yet</b>, so there is no price to show. Check the spelling on the band and try again.</div>";return;
+ }
+ /* Pack-class guard (Release 1, Dec 4, 2026): a sampler / pack /
+    combo / set / assortment line is never the single direct answer,
+    even if a matcher path ever returns it alone — it renders as a
+    pick-list button the shopper must choose. */
+ if(total===1&&!(TS3&&TS3.isPackLine&&TS3.isPackLine(shown[0].line))){pickLine(shown[0]);return}
+ shown.forEach(function(L){var b=document.createElement("button");b.className="secondary";b.textContent=dispName(L.brand)+(L.line?" — "+dispName(L.line):"");b.addEventListener("click",function(){pickLine(L)});out.appendChild(b)});
 });
 /* ---- Verdict focus (owner field note, Nov 6): when an answer renders,
    the scan machinery folds away behind a single "Scan another cigar"
@@ -222,7 +556,7 @@ function linePickerEntries(L){
   var parts=[];
   if(c.vitola)parts.push(c.vitola);
   if(c.length_in)parts.push(c.length_in+" in");
-  if(c.ring_gauge)parts.push("× "+c.ring_gauge+" ring");
+  if(c.length_in&&c.ring_gauge)parts.push("× "+c.ring_gauge+" ring");
   return parts.join(" · ");
  }
  exactRows.forEach(function(c){
@@ -254,8 +588,8 @@ function linePickerEntries(L){
  /* Vitola-in-line recovery: some identities file the vitola inside the
     line string ("1875 Romeos Court", vitola null) rather than as their
     own line+vitola row. When a picker entry has no record, or its record
-    carries no verified price, look for that shape before the entry can
-    render a Not found — the priced record sits one joined string away. */
+    carries no price, look for that shape before the entry can
+    render a no-price card — the priced record sits one joined string away. */
  out.forEach(function(en){
   if(!en.vitola)return;
   if(en.rec&&en.rec.trust_prices&&en.rec.trust_prices.length)return;
@@ -269,9 +603,13 @@ function linePickerEntries(L){
 function pickLine(L){
  clearResultCards("vitolaCard");
  var entries=linePickerEntries(L);
+ if(tcSizeHint){
+  var hint=tcSizeHint;
+  entries.sort(function(a,b){var am=(norm(a.vitola)===hint||norm(a.label).indexOf(hint)===0)?0:1;var bm=(norm(b.vitola)===hint||norm(b.label).indexOf(hint)===0)?0:1;return am-bm});
+ }
  var card=document.getElementById("vitolaCard"); card.style.display="block"; var el=document.getElementById("vitolaList"); el.innerHTML="";
  if(!entries.length){reportMiss("picker",L.brand,L.line,"","");tcRecordMiss(L.brand,L.line,"","picker","","");el.innerHTML="<div class='small'>No priced cigar is recorded for this line yet.</div>"}
- entries.forEach(function(en){var b=document.createElement("button");b.className="secondary";b.textContent=en.label+(en.rec?"":" — no verified price");b.addEventListener("click",function(){showVerdict(L,en.vitola,en.rec)});el.appendChild(b)});
+ entries.forEach(function(en){var b=document.createElement("button");b.className="secondary";var suf="";var ep=en.rec?(en.rec.trust_prices||en.rec.prices):null;if(!ep||!ep.length)suf=" — no price on record";else if(!ep.some(tcIsVerified))suf=" — no verified price";b.textContent=dispName(en.label)+suf;b.addEventListener("click",function(){showVerdict(L,en.vitola,en.rec)});el.appendChild(b)});
  card.scrollIntoView({behavior:"smooth"});
 }
 function tcPingHit(brand,line,vitola,priced){
@@ -284,60 +622,108 @@ function tcPingHit(brand,line,vitola,priced){
   fetch("https://trustedcigar-band-vision.gregoriodigital.workers.dev/hit",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({brand:brand||"",line:line||"",vitola:vitola||"",priced:!!priced})}).catch(function(){});
  }catch(e){}
 }
+function tcAboutHtml(c){
+ if(!(c&&(c.strength||c.wrapper||c.origin||c.notes||c.rating||c.length_in||c.ring_gauge)))return "";
+ var bits=[c.length_in?c.length_in+" in":"",(c.length_in&&c.ring_gauge)?"× "+c.ring_gauge+" ring":"",c.strength?("Strength: "+c.strength):"",c.wrapper?("Wrapper: "+c.wrapper):"",c.origin?("Origin: "+c.origin):"",c.rating?("Rating "+c.rating+(c.rating_source?" ("+c.rating_source+")":"")):""].filter(Boolean).join(" · ");
+ return "<div class='meta'>About this cigar</div>"+(bits?"<p class='small'>"+esc(bits)+"</p>":"")+(c.notes?"<p class='small'>Tasting notes: "+esc(c.notes)+"</p>":"")+(c.profile_source?"<p class='small'>Profile: "+esc(c.profile_source)+"</p>":"");
+}
+function tcPriceRow(p,fresh){
+ var ph=(window.TC_FEED_PHOTOS_ENABLED===true&&p.img)?"<img class='tc-feed-photo' src='"+esc(p.img).replace(/'/g,"&#39;")+"' alt='"+esc(p.img_title||"").replace(/'/g,"&#39;")+"' loading='lazy' onerror='this.remove()'>":"";
+ return "<tr><td>"+ph+esc(p.vendor)+(HIDDEN_COST[p.vendor]?"<br><span class='warn'>⚠ Hidden-cost warning: "+esc(HIDDEN_COST[p.vendor])+"</span>":"")+"</td><td>$"+p.per_stick.toFixed(2)+" / stick</td><td class='small'>"+(fresh?"Verified ":"Last seen ")+tcVerDate(p.checked_at)+"</td></tr>";
+}
 function showVerdict(L,vitola,c){
  var _pingOk=!window.__tcNoPing;window.__tcNoPing=false;
  collapseToVerdict();
  var v=document.getElementById("verdict"); v.style.display="block";
- /* Same vitola-in-line recovery at the verdict layer: never render Not
-    found while a priced record for this exact cigar exists filed under
-    the joined line+vitola string. */
+ /* Same vitola-in-line recovery at the verdict layer: never render a
+    no-price card while a priced record for this exact cigar exists
+    filed under the joined line+vitola string. */
  if((!c||!c.trust_prices||!c.trust_prices.length)&&L&&vitola){
   var wantV=norm(L.line)+" "+norm(vitola);
   var altV=DATA.filter(function(x){return norm(x.brand)===norm(L.brand)&&norm(x.line)===wantV&&x.trust_prices&&x.trust_prices.length});
   if(altV.length)c=altV[0];
  }
- if(!c||!c.trust_prices||!c.trust_prices.length){
-   /* Matched but unpriced (Nov 26, 2026): the catalogue knows
-      this cigar, but every price it held has aged past the 14-day
-      limit. The cigar is still recognised: the verdict names it, says
-      plainly that no price is verified inside the window, and the
-      scan is logged through the same missed-scan flow — marked
-      matched — which offers the existing notify-me signup (the miss
-      prompt reportMiss triggers) and promotes the cigar to the front
-      of the re-check queue. A scan with NO catalogue record at all
-      keeps the plain Not found verdict below. */
-   if(c){
-   reportMiss("verdict",c.brand,c.line||L.line,c.vitola||vitola,"",1); tcRecordMiss(c.brand,c.line||L.line,c.vitola||vitola,"verdict","","");
-   var nf="<div class='name'>"+esc(c.brand)+" "+esc(c.line||"")+" — "+esc(c.vitola||vitola)+"</div><div class='meta'>Prices</div><p><b>No price verified in the last 14 days</b> for this exact cigar. We never show a stale price, and we never guess. This cigar has been moved to the front of our re-check queue.</p><p class='small'>Want the price the moment it is verified again? Leave your email when the prompt appears and we will email it to you — it will be in your History box too.</p>";
-   }else{
-   reportMiss("verdict",L.brand,L.line,vitola,""); tcRecordMiss(L.brand,L.line,vitola,"verdict","","");
-   var nf="<div class='name'>"+esc(L.brand)+" "+esc(L.line||"")+" — "+esc(vitola)+"</div><div class='meta'>Prices</div><p><b>Not found</b> — no verified price for this exact cigar at a retailer we track. We never guess a price.</p>";
-   }
-   /* No price is not a dead end: when the catalogue knows the cigar
-      itself, the card still gives the smoker the cigar — size, strength,
-      wrapper, origin, rating and tasting notes, with the source named. */
-   if(c&&(c.strength||c.wrapper||c.origin||c.notes||c.rating||c.length_in||c.ring_gauge)){
-    var bits=[c.length_in?c.length_in+" in":"",c.ring_gauge?"× "+c.ring_gauge+" ring":"",c.strength?("Strength: "+c.strength):"",c.wrapper?("Wrapper: "+c.wrapper):"",c.origin?("Origin: "+c.origin):"",c.rating?("Rating "+c.rating+(c.rating_source?" ("+c.rating_source+")":"")):""].filter(Boolean).join(" · ");
-    nf+="<div class='meta'>About this cigar</div>"+(bits?"<p class='small'>"+esc(bits)+"</p>":"")+(c.notes?"<p class='small'>Tasting notes: "+esc(c.notes)+"</p>":"")+(c.profile_source?"<p class='small'>Profile: "+esc(c.profile_source)+"</p>":"");
-   }
-   if(_pingOk&&c&&(c.strength||c.wrapper||c.origin||c.notes||c.rating||c.length_in||c.ring_gauge))tcPingHit(L.brand,L.line,vitola,false);
-   v.innerHTML=nf; v.scrollIntoView({behavior:"smooth"}); return;
+ var nameHtml="<div class='name'>"+esc(dispName(c?c.brand:L.brand))+" "+esc(dispName((c?c.line:L.line)||""))+" — "+esc(dispName((c?c.vitola:vitola)||""))+"</div>";
+ var prices=c?(c.trust_prices||c.prices||[]):[];
+ if(c&&prices.length){
+  var ver=prices.filter(tcIsVerified), old=prices.filter(function(p){return !tcIsVerified(p)});
+  if(ver.length){
+   /* Card 1 (Appendix A as amended Dec 2, 2026): shows only when a
+      price was verified in the last 14 days. Verified range and Best
+      verified come from verified rows alone; last-seen rows sit below
+      them in the table and never count toward either figure. */
+   var lo=ver[0].per_stick, hi=ver[ver.length-1].per_stick;
+   var head=ver.length===1?("<p><b>One verified price: $"+lo.toFixed(2)+" per stick</b>.</p>"):("<p><b>Verified range: $"+lo.toFixed(2)+" – $"+hi.toFixed(2)+" per stick</b> across "+ver.length+" retailer"+(ver.length>1?"s":"")+". Best verified: $"+lo.toFixed(2)+".</p>");
+   var rows=ver.map(function(p){return tcPriceRow(p,true)}).join("")+old.map(function(p){return tcPriceRow(p,false)}).join("");
+   v.innerHTML=nameHtml+
+   "<div class='meta'>"+[c.length_in?c.length_in+" in":"",(c.length_in&&c.ring_gauge)?"× "+c.ring_gauge+" ring":"",c.strength||"",c.origin||"",c.wrapper?c.wrapper+" wrapper":""].filter(Boolean).join(" · ")+(c.rating?" · Rating "+c.rating+(c.rating_source?" ("+esc(c.rating_source)+")":""):"")+"</div>"+
+   head+
+   (c.msrp?"<p class='small'>MSRP: $"+Number(c.msrp).toFixed(2)+" per stick</p>":"<p class='small'>MSRP: not recorded for this cigar</p>")+
+   (c.notes?"<p class='small'>Tasting notes: "+esc(c.notes)+(c.profile_source?" ("+esc(c.profile_source)+")":"")+"</p>":"")+
+   "<table><tr><th>Retailer</th><th>Per-stick</th><th>Freshness</th></tr>"+rows+"</table>"+
+   "<p class='small'><a href='/about-privacy.html' style='color:inherit'>We may earn a commission. It never changes which prices show or their order</a></p>"+
+   /* Shipping disclaimer — approved Nov 26, 2026. */
+   "<p class='small'>Shipping rules differ by retailer and by state, and some retailers cannot ship to every state — check the retailer's shipping page before you order.</p>";
+   v.scrollIntoView({behavior:"smooth"});
+   if(_pingOk)tcPingHit(c.brand,c.line,c.vitola||vitola,true);
+   tcRecordHistory(c,vitola);
+   return;
+  }
+  /* Card 2 (Dec 2, 2026 display rule): no verified price, but a price
+     is on record. The headline is the most recent last-seen price;
+     the table under it is cheapest first. The scan is reported as a
+     matched miss so the cigar goes to the front of the re-check
+     queue. */
+  reportMiss("verdict",c.brand,c.line||L.line,c.vitola||vitola,"",1); tcRecordMiss(c.brand,c.line||L.line,c.vitola||vitola,"verdict","","");
+  var recent=old.slice().sort(function(a,b){return String(b.checked_at).localeCompare(String(a.checked_at))})[0];
+  var rows2=old.map(function(p){return tcPriceRow(p,false)}).join("");
+  v.innerHTML=nameHtml+"<div class='meta'>Prices</div>"+
+  "<p><b>Last seen $"+recent.per_stick.toFixed(2)+" per stick at "+esc(recent.vendor)+" — "+tcVerDate(recent.checked_at)+".</b></p>"+
+  "<p>No price for this cigar has been checked in the last 14 days.</p>"+
+  "<table><tr><th>Retailer</th><th>Per-stick</th><th>Freshness</th></tr>"+rows2+"</table>"+
+  "<p class='small'>This cigar has been moved to the front of our re-check queue.</p>"+
+  "<p class='small'>Want the price the moment it is verified again? Leave your email when the prompt appears and we will email it to you — it will be in your History box too.</p>"+
+  tcAboutHtml(c);
+  v.scrollIntoView({behavior:"smooth"});
+  if(_pingOk)tcPingHit(c.brand,c.line,c.vitola||vitola,true);
+  tcRecordHistory(c,vitola);
+  return;
  }
- var prices=c.trust_prices; var lo=prices[0].per_stick, hi=prices[prices.length-1].per_stick;
- var rows=prices.map(function(p){return "<tr><td>"+esc(p.vendor)+(HIDDEN_COST[p.vendor]?"<br><span class='warn'>⚠ Hidden-cost warning: "+esc(HIDDEN_COST[p.vendor])+"</span>":"")+"</td><td>$"+p.per_stick.toFixed(2)+" / stick</td><td class='small'>Verified "+tcVerDate(p.checked_at)+"</td></tr>"}).join("");
- v.innerHTML="<div class='name'>"+esc(c.brand)+" "+esc(c.line||"")+" — "+esc(c.vitola||vitola)+"</div>"+
- "<div class='meta'>"+[c.length_in?c.length_in+" in":"",c.ring_gauge?"× "+c.ring_gauge+" ring":"",c.strength||"",c.origin||"",c.wrapper?c.wrapper+" wrapper":""].filter(Boolean).join(" · ")+(c.rating?" · Rating "+c.rating+(c.rating_source?" ("+esc(c.rating_source)+")":""):"")+"</div>"+
- "<p><b>Verified range: $"+lo.toFixed(2)+" – $"+hi.toFixed(2)+" per stick</b> across "+prices.length+" retailer"+(prices.length>1?"s":"")+". Best verified: $"+lo.toFixed(2)+".</p>"+
- (c.msrp?"<p class='small'>MSRP: $"+Number(c.msrp).toFixed(2)+" per stick</p>":"<p class='small'>MSRP: not recorded for this cigar</p>")+
- (c.notes?"<p class='small'>Tasting notes: "+esc(c.notes)+(c.profile_source?" ("+esc(c.profile_source)+")":"")+"</p>":"")+
- "<table><tr><th>Retailer</th><th>Per-stick</th><th>Freshness</th></tr>"+rows+"</table>"+
- "<p class='small'>Stock status is not displayed — it is shown only for paying partner retailers, and there are none yet.</p>"+
- "<p class='small'><a href='/about-privacy.html' style='color:inherit'>We may earn a commission. It never changes which prices show or their order</a></p>"+
- /* Shipping disclaimer — approved Nov 26, 2026. */
- "<p class='small'>Shipping rules differ by retailer and by state, and some retailers cannot ship to every state — check the retailer's shipping page before you order.</p>";
+ if(c){
+  /* The catalogue knows this cigar but no retailer price was ever
+     recorded for this exact size. Reported as a matched miss: the
+     identity is right, there is simply no price yet. */
+  reportMiss("verdict",c.brand,c.line||L.line,c.vitola||vitola,"",1); tcRecordMiss(c.brand,c.line||L.line,c.vitola||vitola,"verdict","","");
+  var html=nameHtml+"<div class='meta'>Prices</div>";
+  var sibs=DATA.filter(function(x){return norm(x.brand)===norm(c.brand)&&norm(x.line)===norm(c.line||L.line)&&x!==c&&((x.trust_prices||x.prices||[]).length)});
+  if(c.msrp){
+   /* Card 2b: maker's list price on record, no retailer price ever. */
+   html+="<p><b>Maker's list price: $"+Number(c.msrp).toFixed(2)+" per stick.</b></p>"+
+   "<p>No retailer price is on record for this cigar yet.</p>"+
+   "<p class='small'>This cigar has been moved to the front of our re-check queue.</p>";
+  }else if(sibs.length){
+   /* Card 2c: this size has no price; the line's other sizes do. */
+   var best=sibs.map(function(x){var ps=(x.trust_prices||x.prices).slice().sort(function(a,b){return a.per_stick-b.per_stick});return {vit:x.vitola,p:ps[0]}});
+   best.sort(function(a,b){return a.p.per_stick-b.p.per_stick});
+   var lo2=best[0].p.per_stick, hi2=best[best.length-1].p.per_stick;
+   html+="<p>No price on record for this size.</p>"+
+   "<p><b>Other sizes of this line: $"+lo2.toFixed(2)+" to $"+hi2.toFixed(2)+" per stick.</b></p>"+
+   best.map(function(b){return "<p class='small'>"+esc(dispName(b.vit||""))+" — $"+b.p.per_stick.toFixed(2)+" per stick at "+esc(b.p.vendor)+", "+(tcIsVerified(b.p)?"Verified ":"Last seen ")+tcVerDate(b.p.checked_at)+".</p>"}).join("")+
+   "<p class='small'>This cigar has been moved to the front of our re-check queue.</p>";
+  }else{
+   /* Card 5: nothing on record at any level. */
+   html+="<p><b>No price on record yet.</b></p>"+
+   "<p class='small'>Email me the price. No price is on record for this cigar yet. Leave your email and we will email you the price when it is verified. One email, about this cigar only.</p>";
+  }
+  html+=tcAboutHtml(c);
+  v.innerHTML=html; v.scrollIntoView({behavior:"smooth"});
+  if(_pingOk&&(c.strength||c.wrapper||c.origin||c.notes||c.rating||c.length_in||c.ring_gauge))tcPingHit(L.brand,L.line,vitola,false);
+  return;
+ }
+ /* Card 3 (Appendix A): no catalogue record at all. */
+ reportMiss("verdict",L.brand,L.line,vitola,""); tcRecordMiss(L.brand,L.line,vitola,"verdict","","");
+ v.innerHTML=nameHtml+"<div class='meta'>Prices</div><p>This cigar isn't in the catalogue yet, so there is no price to show.</p>";
  v.scrollIntoView({behavior:"smooth"});
- if(_pingOk)tcPingHit(c.brand,c.line,c.vitola||vitola,true);
- tcRecordHistory(c,vitola);
 }
 
 /* ================= Scan window — restored from the original Oct 27, 2026
@@ -402,7 +788,7 @@ function resolveCode(rawCode,how){
    reportMiss("barcode",entry.db_brand,entry.db_line,"",hitCode); tcRecordMiss(entry.db_brand,entry.db_line,"","barcode","",hitCode);
    showScanCard(entry.name,"UPC "+hitCode+" · in the catalogue",
      "known","✓ In the catalogue",
-     "That exact vitola has no verified price at a retailer we track yet, so there is no price to show, and we never guess one. The line's other vitolas are one tap away.",
+     "That exact vitola has no verified price at a retailer we track yet, so there is no price to show. The line's other vitolas are one tap away.",
      {brand:entry.db_brand,line:entry.db_line});
    collapseEfforts();
    setStatus("<b>Matched.</b> "+esc(entry.name)+".");
@@ -457,6 +843,7 @@ var BAND_STOP={"THE":1,"DE":1,"Y":1,"OF":1,"LA":1};
 var BAND_GENERIC={"SERIE":1,"TORO":1,"ROBUSTO":1,"GORDO":1,"CHURCHILL":1,"LANCERO":1,
  "PERFECTO":1,"GRAN":1,"RESERVA":1,"MADURO":1,"NATURAL":1,"HABANO":1,"COROJO":1,
  "OSCURO":1,"CONNECTICUT":1,"TABACOS":1,"TABACO":1,"CIGAR":1,"CIGARS":1};
+var TC_PACK_LINE=/(sampler|assortment|\bcombo\b|gift set|box of \d|boxes of \d|\d+\s*(pack|packs)\b|pack of \d|bundle of \d|\btin of \d|\btins of \d)/;
 function bandTokens(s){
  return String(s||"").toUpperCase().replace(/[^A-Z0-9 ]+/g," ").split(/\s+/)
   .filter(function(w){return w&&!BAND_STOP[w]});
@@ -503,6 +890,11 @@ function levDist(a,b){
    as common in OCR noise as on bands. Fuzzy-only and fragment-only
    reads never make a candidate: a weak read stays "no match", never
    a guess. */
+var _tbcFor=null,_tbc=null;
+function tokBrandCount(tok,brand){
+ if(_tbcFor!==NAME_INDEX){_tbc={};_tbcFor=NAME_INDEX;NAME_INDEX.forEach(function(x){x.tokens.forEach(function(t2){if(!_tbc[t2])_tbc[t2]={};_tbc[t2][x.brand]=(_tbc[t2][x.brand]||0)+1})})}
+ var m=_tbc[tok];return m?(m[brand]||0):0;
+}
 function matchBand(texts){
  if(typeof texts==="string")texts=[texts];
  var ocrSet={},joinedList=[],allToks=[];
@@ -513,6 +905,7 @@ function matchBand(texts){
  });
  var out=[];
  NAME_INDEX.forEach(function(e){
+  if(e.line&&TC_PACK_LINE.test(norm(e.line)))return;
   var exact=[],fuzzy=[],frag=[],standalone={};
   e.tokens.forEach(function(t){
    if(t.length<4)return;
@@ -522,8 +915,8 @@ function matchBand(texts){
    if(t.length>=6){
     for(var k=0;k<allToks.length;k++){var o=allToks[k];if(o.length>=5&&Math.abs(o.length-t.length)<=1&&levDist(o,t)<=1){fuzzy.push(t);return}}
    }
-   if(t.length>=6){
-    for(var k2=0;k2<allToks.length;k2++){var o2=allToks[k2];if(o2.length>=5&&(t.indexOf(o2)>=0||o2.indexOf(t)>=0)){frag.push(t);return}}
+   if(t.length>=5){
+    for(var k2=0;k2<allToks.length;k2++){var o2=allToks[k2];if(o2.length>=4&&o2!==t&&((o2.length<t.length&&(t.indexOf(o2)===0||t.lastIndexOf(o2)===t.length-o2.length))||(t.length<o2.length&&(o2.indexOf(t)===0||o2.lastIndexOf(t)===o2.length-t.length)))){frag.push(t);return}}
    }
   });
   var pairHit=false;
@@ -541,7 +934,7 @@ function matchBand(texts){
   var matched=exact.slice();
   fuzzy.forEach(function(t){if(matched.indexOf(t)<0)matched.push(t)});
   var distinctive=exact.some(function(t){return standalone[t]&&e.freq[t]===1&&t.length>=5&&!BAND_GENERIC[t]});
-  var ok=false,conf="possible";
+  var ok=false,conf="possible",brandRoute=false;
   if(exact.length>=2){
    /* Anchor rule (Nov 17, 2026): two loose exact reads are not enough on
       their own — a vision read of "LIVE MADURO" (carved out of OLIVA)
@@ -555,11 +948,27 @@ function matchBand(texts){
   else if(exact.length===1&&distinctive){ok=true}
   else if(exact.length>=1&&matched.length>=2&&matched.some(function(t){return !BAND_GENERIC[t]})){ok=true}
   else if(exact.length===1&&frag.length>=1&&!BAND_GENERIC[exact[0]]){ok=true}
+  else if(exact.length===0&&frag.length===1&&e.freq[frag[0]]===1&&!BAND_GENERIC[frag[0]]){ok=true}
+  /* Distinctive-name route (Release 1, Tier 1): a lone truncated read
+     ("EL PULP", "UMBAGO"), or a lone whole read of a name the catalogue
+     files under several entries of one brand ("UMBAGOG"), reaches that
+     brand's picker when at least half the entries carrying the token
+     belong to this entry's brand. Never asserted — brand level only. */
+  else if(exact.length===0&&frag.length===1&&frag[0].length>=5&&!BAND_GENERIC[frag[0]]&&e.freq[frag[0]]>1&&tokBrandCount(frag[0],e.brand)*2>=e.freq[frag[0]]){ok=true;brandRoute=true}
+  else if(exact.length===0&&fuzzy.length===1&&matched.length===1&&e.freq[fuzzy[0]]===1&&!BAND_GENERIC[fuzzy[0]]){ok=true}
+  else if(exact.length===0&&fuzzy.length===1&&matched.length===1&&fuzzy[0].length>=5&&!BAND_GENERIC[fuzzy[0]]&&e.freq[fuzzy[0]]>1&&tokBrandCount(fuzzy[0],e.brand)*2>=e.freq[fuzzy[0]]){ok=true;brandRoute=true}
+  else if(exact.length===1&&exact[0].length>=5&&!BAND_GENERIC[exact[0]]&&e.freq[exact[0]]>1&&tokBrandCount(exact[0],e.brand)*2>=e.freq[exact[0]]){ok=true;brandRoute=true}
   if(ok){
    var shown=matched.slice();
    frag.forEach(function(t){if(shown.indexOf(t)<0)shown.push(t)});
+   if(brandRoute){
+    if(out.some(function(x){return x.brandOnly&&norm(x.entry.brand)===norm(e.brand)}))return;
+    out.push({entry:{brand:e.brand,line:"",tokens:e.tokens,brandOnly:true},matched:shown,exact:exact,fuzzy:fuzzy,frag:frag,
+     ratio:e.tokens.length?matched.length/e.tokens.length:0,conf:"possible",brandOnly:true});
+    return;
+   }
    out.push({entry:e,matched:shown,exact:exact,fuzzy:fuzzy,frag:frag,
-    ratio:e.tokens.length?matched.length/e.tokens.length:0,conf:conf});
+    ratio:e.tokens.length?matched.length/e.tokens.length:0,conf:conf,brandOnly:!norm(e.line||"")});
   }
  });
  out.sort(function(a,b){return (b.matched.length-a.matched.length)||(b.exact.length-a.exact.length)||(b.ratio-a.ratio)});
@@ -577,7 +986,7 @@ function pickBrandLines(brand){
  var lines={},order=[];
  DATA.forEach(function(c){if(norm(c.brand)===norm(brand)){var k=norm(c.brand)+"||"+norm(c.line); if(!lines[k]){lines[k]={brand:c.brand,line:c.line};order.push(k)}}});
  if(!order.length){el.innerHTML="<div class='small'>No priced cigar is recorded for this brand yet.</div>"}
- order.slice(0,40).forEach(function(k){var L=lines[k];var b=document.createElement("button");b.className="secondary";b.textContent=L.brand+(L.line?" — "+L.line:"");b.addEventListener("click",function(){pickLine(L)});el.appendChild(b)});
+ order.slice(0,40).forEach(function(k){var L=lines[k];var b=document.createElement("button");b.className="secondary";b.textContent=dispName(L.brand)+(L.line?" — "+dispName(L.line):"");b.addEventListener("click",function(){pickLine(L)});el.appendChild(b)});
  card.scrollIntoView({behavior:"smooth"});
 }
 function renderBandCandidate(){
@@ -595,10 +1004,12 @@ function renderBandCandidate(){
   if(Object.keys(tb).length&&!tb[norm(c.entry.brand)])pillConf="possible";
  }
  pill.className="pill "+(pillConf==="strong"?"good":"known");
- pill.textContent=(pillConf==="strong"?"Strong match":"Possible match")+" · band read: "+c.matched.join(" ");
+ pill.textContent=(pillConf==="strong"?"Strong match":"Possible match")+" · band read: "+(bandText?bandText.slice(0,90):c.matched.join(" "));
  $("bLines").innerHTML=c.brandOnly
   ?"That band names the brand but no line. Is that the brand in your hand? If it is, pick its line and we'll show the prices."
-  :"Is that the cigar in your hand? If it is, pick its vitola and we'll show the prices.";
+  :(pillConf!=="strong"
+   ?"That read was faint. A second photo with the name showing reads better. If this is the cigar in your hand, pick its vitola and we'll show the prices."
+   :"Is that the cigar in your hand? If it is, pick its vitola and we'll show the prices.");
  $("bBtns").style.display="flex";
  $("bMoreRow").style.display="block";
  showBandCard();
@@ -690,11 +1101,66 @@ function makePassCanvas(img,def){
  }catch(e){}
  return c;
 }
+/* Read-handling rules (Release 1, Tier 1; Tomás, Nov 30, 2026):
+   applied where band reads are handled — the vision candidate build
+   and this on-device finish — not inside the text matcher itself.
+   A candidate naming a shared-design family line (La Historia,
+   Encore, Pledge, Allegiance, including vitola-in-line filings of
+   those families), a candidate landing on a wrapper-bearing line
+   whose wrapper the read never named, and a candidate on a bare stem
+   with wrapper siblings are never asserted: each becomes a
+   brand-level candidate and the smoker picks the line. */
+var TC_FAMILY_LINES={"la historia":1,"encore":1,"pledge":1,"allegiance":1};
+var TC_WRAPPER_TOKENS={"maduro":1,"connecticut":1,"habano":1,"corojo":1,"oscuro":1,"natural":1,"rosado":1,"cameroon":1,"claro":1,"colorado":1,"criollo":1,"sumatra":1,"broadleaf":1,"shade":1,"grown":1,"ct":1};
+function tcFamilyStem(nl){
+ if(TC_FAMILY_LINES[nl])return true;
+ var w=nl.split(" ");
+ for(var i=w.length-1;i>=2;i--){if(TC_FAMILY_LINES[w.slice(0,i).join(" ")])return true}
+ return false;
+}
+function tcToBrandLevel(c){
+ c.entry={brand:c.entry.brand,line:"",tokens:c.entry.tokens,brandOnly:true};
+ c.brandOnly=true;
+ return c;
+}
+function tcWrapperSiblingStem(nb,nl){
+ if(!nl)return false;
+ for(var i=0;i<NAME_INDEX.length;i++){var e=NAME_INDEX[i];if(norm(e.brand)!==nb)continue;var el=norm(e.line);if(el.indexOf(nl+" ")===0&&TC_WRAPPER_TOKENS[el.slice(nl.length+1).split(" ")[0]])return true}
+ return false;
+}
+function tcReadLayer(c,evid){
+ var nl=norm(c.entry.line||"");
+ if(!nl)return c;
+ if(tcFamilyStem(nl))return tcToBrandLevel(c);
+ var toks=nl.split(/[^a-z0-9]+/).filter(function(w){return w});
+ if(toks.some(function(t){return TC_WRAPPER_TOKENS[t]&&!evid[t]}))return tcToBrandLevel(c);
+ if(tcWrapperSiblingStem(norm(c.entry.brand),nl))return tcToBrandLevel(c);
+ return c;
+}
+function tcFinishLayer(cands){
+ var out=[];
+ cands.forEach(function(c){
+  var evid={};(c.matched||[]).forEach(function(t){evid[norm(t)]=1});
+  c=tcReadLayer(c,evid);
+  /* The on-device fallback never nominates a cigar from one word
+     (Tier 1): a candidate evidenced by a single token survives only
+     when that token is one of the candidate brand's own name tokens
+     — a whole-band brand read, like UMBAGOG. */
+  if(!c.brandOnly){
+   var distinct={};(c.matched||[]).forEach(function(t){distinct[t]=1});
+   var keys=Object.keys(distinct);
+   if(keys.length<=1&&!(keys.length&&c.entry.brandToks&&c.entry.brandToks[keys[0]]))return;
+  }
+  out.push(c);
+ });
+ return out;
+}
+var bandSizeHint="";
 function finishBand(texts){
  var best="";
  texts.forEach(function(tx){if(bandTokens(tx).length>bandTokens(best).length)best=tx});
  bandText=String(best||"").replace(/\s+/g," ").trim();
- bandCands=matchBand(texts);
+ bandCands=tcFinishLayer(matchBand(texts));
  bandIdx=0;
  if(bandCands.length)renderBandCandidate();else renderBandNoMatch();
 }
@@ -722,10 +1188,11 @@ var VISION_ENDPOINT="https://trustedcigar-band-vision.gregoriodigital.workers.de
    daily catcher can promote it to the front of the re-check queue
    (recheck_priority.txt) instead of treating it as an unknown miss. */
 function reportMiss(mode,brand,line,vitola,code,matched){
+ if(!brand&&!line&&!vitola&&!code)return;
  try{
   window.__tcLastMiss={mode:mode,brand:String(brand||"").slice(0,80),line:String(line||"").slice(0,120),vitola:String(vitola||"").slice(0,60),code:String(code||"").slice(0,24),matched:matched?1:0};
   var member=""; try{member=localStorage.getItem("tc_member_email")||""}catch(e){}
-  fetch(VISION_ENDPOINT.replace(/\/identify$/,"/miss"),{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({brand:window.__tcLastMiss.brand,line:window.__tcLastMiss.line,vitola:window.__tcLastMiss.vitola,code:window.__tcLastMiss.code,member:member,mode:mode,matched:window.__tcLastMiss.matched,build:"2026-11-20.1"})}).catch(function(){});
+  fetch(VISION_ENDPOINT.replace(/\/identify$/,"/miss"),{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({brand:window.__tcLastMiss.brand,line:window.__tcLastMiss.line,vitola:window.__tcLastMiss.vitola,code:window.__tcLastMiss.code,member:member,mode:mode,matched:window.__tcLastMiss.matched,build:"2026-12-04.1"})}).catch(function(){});
   setTimeout(maybeMissPrompt,400);
  }catch(e){}
 }
@@ -761,7 +1228,7 @@ function missPromptSubmit(){
   try{localStorage.setItem("tc_member_email",email);localStorage.setItem("tc_subscribed","1")}catch(e){}
   var lm=window.__tcLastMiss;
   if(lm){
-   fetch(VISION_ENDPOINT.replace(/\/identify$/,"/miss"),{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({brand:lm.brand,line:lm.line,vitola:lm.vitola,code:lm.code,member:email,mode:lm.mode,matched:lm.matched||0,build:"2026-11-20.1"})}).catch(function(){});
+   fetch(VISION_ENDPOINT.replace(/\/identify$/,"/miss"),{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({brand:lm.brand,line:lm.line,vitola:lm.vitola,code:lm.code,member:email,mode:lm.mode,matched:lm.matched||0,build:"2026-12-04.1"})}).catch(function(){});
   }
   var body=document.getElementById("missPromptBody");
   if(body)body.innerHTML="<div style='font-weight:700;font-size:19px;margin-bottom:8px'>You're in.</div><div class='small' style='font-size:15px;line-height:1.5'>We will email you the price as soon as we find it. It will be in your History box too.</div><div style='margin-top:14px'><button class='btn' type='button' onclick='missPromptClose()'>Done</button></div>";
@@ -792,11 +1259,13 @@ function visTextBrands(rt){
  /* Map of normalized catalogue brand -> catalogue brand spelling,
     for every brand the readable_text actually names (whole-phrase,
     space-padded match on the normalized text). */
- var out={},nrt=" "+norm(rt||"")+" ",seenB={};
+ var out={},nrt=" "+norm(rt||"")+" ",nrtF=norm(rt||"").replace(/ /g,""),seenB={};
  NAME_INDEX.forEach(function(e){
   var nb=norm(e.brand);
   if(!nb||seenB[nb])return;seenB[nb]=1;
   if(nrt.indexOf(" "+nb+" ")>=0)out[nb]=e.brand;
+  var bf=nb.replace(/ /g,"");
+  if(bf.length>=4&&nrtF.indexOf(bf)>=0)out[nb]=e.brand;
  });
  return out;
 }
@@ -811,12 +1280,44 @@ function visLineBrand(line){
  }
  return null;
 }
+/* Line-name reinterpretations (Release 1, Tier 1): the reader can
+   put a line name where the brand belongs ("War Hawk"), or name a
+   line that starts with another brand's name ("El Pulpo San
+   Andres" — El Pulpo is the brand). These resolve the read to the
+   filed brand and line. */
+function visBrandFieldLine(brandRaw){
+ var nl=norm(visClean(brandRaw||""));
+ if(!nl)return null;
+ for(var i=0;i<NAME_INDEX.length;i++){if(norm(NAME_INDEX[i].brand)===nl)return null}
+ for(var j=0;j<NAME_INDEX.length;j++){if(norm(NAME_INDEX[j].line)===nl)return {brand:NAME_INDEX[j].brand,line:NAME_INDEX[j].line}}
+ return null;
+}
+function visLineBrandPrefix(line){
+ var nl=norm(visClean(line||""));
+ if(!nl)return null;
+ var best=null;
+ NAME_INDEX.forEach(function(e){var nb=norm(e.brand);if(nb&&nl.indexOf(nb+" ")===0&&(!best||nb.length>best.nb.length))best={nb:nb,brand:e.brand}});
+ return best;
+}
+/* Brand aliases for genuine gaps in the filed names (Tier 1): the
+   reader's "Aliados" is the line filed under the brand "Cuba";
+   "Joya" alone also reaches Joya de Nicaragua. */
+var TC_BRAND_ALIASES={"joya":"joya de nicaragua","aliados":"cuba","aliados cigars":"cuba"};
+/* Multi-word line phrases named in the read's own text (Tier 1): a
+   line the readable text names is evidence even when the reader's
+   structured candidates point somewhere else. */
+function visTextLineEntries(rt){
+ var nrt=" "+norm(rt||"")+" ",out=[],seenL={};
+ NAME_INDEX.forEach(function(e){var nl=norm(e.line);if(!nl||seenL[nl])return;if(nl.split(" ").length>=2&&nrt.indexOf(" "+nl+" ")>=0){seenL[nl]=1;out.push(e)}});
+ return out;
+}
 function visionCandidates(resp){
  var out=[],seen={};
  var textBrands=visTextBrands(resp&&resp.readable_text);
  var hasTextBrands=Object.keys(textBrands).length>0;
  (resp.candidates||[]).forEach(function(vc){
   if(!vc||!vc.brand)return;
+  if(typeof vc.confidence==="number"&&vc.confidence<0.2)return;
   /* Build the job list for this reader candidate. Normally one job:
      the candidate as read. When the line field names a DIFFERENT
      catalogue brand that the readable_text itself names, the
@@ -824,7 +1325,7 @@ function visionCandidates(resp){
      brand-level job for that brand goes FIRST (same confidence),
      and the as-read job is kept but may never show as "strong". */
   var jobs=[{brand:vc.brand,line:vc.line,confidence:vc.confidence,forcePossible:false}];
-  var lb=visLineBrand(vc.line);
+  var lb=visLineBrand(vc.line)||visLineBrandPrefix(vc.line);
   if(lb){
    var readBrands=visBrandVariants(vc.brand).map(function(v){return norm(v)});
    if(readBrands.indexOf(lb.nb)<0){
@@ -836,6 +1337,11 @@ function visionCandidates(resp){
     }
    }
   }
+  var bfl=visBrandFieldLine(vc.brand);
+  if(bfl)jobs.unshift({brand:bfl.brand,line:bfl.line,confidence:vc.confidence,forcePossible:false,reinterpreted:true});
+  if(norm(visClean(vc.brand))==="joya black"&&!vc.line)jobs.unshift({brand:"Joya de Nicaragua",line:"Black",confidence:vc.confidence,forcePossible:false,reinterpreted:true});
+  var aliasT=TC_BRAND_ALIASES[norm(visClean(vc.brand))];
+  if(aliasT&&visBrandVariants(vc.brand).indexOf(aliasT)<0)jobs.push({brand:aliasT,line:vc.line,confidence:vc.confidence,forcePossible:false});
   jobs.forEach(function(job){
   var vc2={brand:job.brand,line:job.line,confidence:job.confidence};
   var rawLine=String(vc2.line||"");
@@ -843,9 +1349,9 @@ function visionCandidates(resp){
   for(vi=0;vi<variants.length&&!e;vi++){
    var nb=variants[vi],nl=norm(visClean(vc2.line||""));
    if(nl&&nl.indexOf(nb)===0)nl=nl.slice(nb.length).trim();
-   for(i=0;i<NAME_INDEX.length;i++){if(norm(NAME_INDEX[i].brand)===nb&&norm(NAME_INDEX[i].line)===nl){e=NAME_INDEX[i];break}}
-   if(!e&&nl){for(i=0;i<NAME_INDEX.length;i++){var y=NAME_INDEX[i];if(norm(y.brand)===nb&&(norm(y.line).indexOf(nl)>=0||nl.indexOf(norm(y.line))>=0)){e=y;break}}}
-   if(!e){var bl=NAME_INDEX.filter(function(z){return norm(z.brand)===nb});if(bl.length===1)e=bl[0]
+   for(i=0;i<NAME_INDEX.length;i++){if(norm(NAME_INDEX[i].brand)===nb&&norm(NAME_INDEX[i].line)===nl&&!(NAME_INDEX[i].line&&TC_PACK_LINE.test(norm(NAME_INDEX[i].line)))){e=NAME_INDEX[i];break}}
+   if(!e&&nl){for(i=0;i<NAME_INDEX.length;i++){var y=NAME_INDEX[i];if(norm(y.brand)===nb&&norm(y.line)&&!(y.line&&TC_PACK_LINE.test(norm(y.line)))&&(norm(y.line).indexOf(nl)>=0||nl.indexOf(norm(y.line))>=0)){e=y;break}}}
+   if(!e){var bl=NAME_INDEX.filter(function(z){return norm(z.brand)===nb});if(bl.length===1&&!(bl[0].line&&TC_PACK_LINE.test(norm(bl[0].line))))e=bl[0]
     /* Scanner V2 (2026-11-19): a brand-only read (the band
        names the brand and NO line — the El Mago band is exactly this)
        used to resolve to NOTHING when the brand had more than one
@@ -855,11 +1361,27 @@ function visionCandidates(resp){
     else if(bl.length>1&&!nl){e={brand:bl[0].brand,line:"",tokens:Object.keys(bl[0].brandToks||{}),brandOnly:true}}}
    if(!e&&/original/i.test(rawLine)){var bl2=NAME_INDEX.filter(function(z){return norm(z.brand)===nb&&norm(z.line)==="classic"});if(bl2.length===1)e=bl2[0]}
   }
+  if(e&&norm(e.brand)==="joya"&&norm(e.line)==="black"){for(var ti=0;ti<NAME_INDEX.length;ti++){if(norm(NAME_INDEX[ti].brand)==="joya de nicaragua"&&norm(NAME_INDEX[ti].line)==="black"){e=NAME_INDEX[ti];break}}}
   if(!e)return;
   var k=norm(e.brand)+"||"+norm(e.line);if(seen[k])return;seen[k]=1;
   var anchored=!!textBrands[norm(e.brand)];
-  out.push({entry:e,brandOnly:!!e.brandOnly,matched:e.tokens.slice(0,4),conf:(typeof vc2.confidence==="number"&&vc2.confidence>=0.5&&!job.forcePossible)?"strong":"possible",vconf:(typeof vc2.confidence==="number"?vc2.confidence:null),viaVision:true,textAnchor:anchored,reinterpreted:!!job.reinterpreted});
+  var evid={};(visClean(vc.brand||"")+" "+visClean(vc.line||"")+" "+(resp.readable_text||"")).split(/[^A-Za-z0-9]+/).forEach(function(t){if(t)evid[norm(t)]=1});
+  var cand=tcReadLayer({entry:e,brandOnly:!!e.brandOnly,matched:e.tokens.slice(0,4),conf:(typeof vc2.confidence==="number"&&vc2.confidence>=0.5&&!job.forcePossible)?"strong":"possible",vconf:(typeof vc2.confidence==="number"?vc2.confidence:null),viaVision:true,textAnchor:anchored,reinterpreted:!!job.reinterpreted},evid);
+  cand.brandOnly=!!cand.entry.brandOnly||!!cand.brandOnly;
+  out.push(cand);
   });
+ });
+ /* Lines the readable text itself names (Tier 1): a filed line
+    phrase sitting in the read's text becomes a candidate even when
+    the reader's structured candidates missed it. Never asserted —
+    always "possible". */
+ var maxVc=0;(resp.candidates||[]).forEach(function(vc9){if(vc9&&typeof vc9.confidence==="number"&&vc9.confidence>maxVc)maxVc=vc9.confidence});
+ visTextLineEntries(resp&&resp.readable_text).forEach(function(e){
+  var k2=norm(e.brand)+"||"+norm(e.line);if(seen[k2])return;seen[k2]=1;
+  var evid2={};String(resp.readable_text||"").split(/[^A-Za-z0-9]+/).forEach(function(t){if(t)evid2[norm(t)]=1});
+  var cand2=tcReadLayer({entry:e,brandOnly:false,matched:e.tokens.slice(0,4),conf:"possible",vconf:maxVc||null,viaVision:true,textAnchor:true},evid2);
+  cand2.brandOnly=!!cand2.entry.brandOnly||!!cand2.brandOnly;
+  out.push(cand2);
  });
  /* Text-anchor guard: when the readable_text names a catalogue
     brand, candidates for that brand win. Any candidate whose brand
@@ -933,6 +1455,7 @@ function tryVisionBand(file,done){
        bandPool=mergeVision(bandPool,mapped);
        bandText=(bandMoreMode&&bandText)?(bandText+" · "+rt):rt;
        bandCands=bandPool;bandIdx=0;bandMoreMode=false;
+       bandSizeHint=(res.j.candidates[0]&&res.j.candidates[0].vitola)?norm(res.j.candidates[0].vitola):bandSizeHint;
        renderBandCandidate();
        done(true);return;
       }
@@ -1013,6 +1536,7 @@ $("bandInput").addEventListener("change",onBandFile);
 $("bandUploadInput").addEventListener("change",onBandFile);
 $("btnBandYes").addEventListener("click",function(){
  var c=bandCands[bandIdx];if(!c)return;
+ tcSizeHint=bandSizeHint||"";
  $("bandCard").style.display="none";
  if(c.brandOnly){pickBrandLines(c.entry.brand);setStatus("<b>Matched from the band.</b> Pick the line in your hand, then its vitola, for the prices.");return}
  pickLine({brand:c.entry.brand,line:c.entry.line});
@@ -1027,7 +1551,7 @@ $("btnScanAgain").addEventListener("click",function(){
  ["verdict","vitolaCard","scanCard","bandCard"].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display="none";});
  document.getElementById("lineResults").innerHTML="";
  var e=document.getElementById("scanEfforts"); if(e)e.style.display="block";
- setStatus("Catalogue loaded — <b>"+DATA.length.toLocaleString()+" cigars, "+DATA.filter(function(c){return c.prices&&c.prices.length}).length.toLocaleString()+" with verified prices</b>. Photograph the band, or type its name in the search.");
+ setStatus("Catalogue loaded — <b>"+DATA.length.toLocaleString()+" cigars, "+DATA.filter(function(c){return c.prices&&c.prices.length}).length.toLocaleString()+" with a price on record</b>. Photograph the band, or type its name in the search.");
  window.scrollTo({top:0,behavior:"smooth"});
 });
 </script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1a0436df2f214d81b4258178c56bba9b"}'></script><!-- End Cloudflare Web Analytics -->
