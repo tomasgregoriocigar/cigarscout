@@ -165,7 +165,7 @@ function tcAgeDays(ts){var p=String(ts||"").slice(0,10).split("-");if(p.length!=
    sold-out observation — sold-out observations never count as Verified
    prices). Honor the stamp when present; fall back to the 14-day age
    label for any entry that carries none. */
-function tcIsVerified(p){return (p&&typeof p.verified==="boolean")?p.verified:tcAgeDays(p.checked_at)<=14}
+function tcIsVerified(p){return !!(p&&p.verified===true&&tcAgeDays(p.checked_at)<=14)}
 var tcSizeHint="";
 var TC_VITOLA_WORDS={"toro":1,"robusto":1,"churchill":1,"gordo":1,"corona":1,"torpedo":1,"belicoso":1,"lancero":1,"perfecto":1,"lonsdale":1,"rothschild":1,"figurado":1,"gigante":1,"magnum":1,"epicure":1,"tubo":1,"tubos":1,"sixty":1,"salomon":1,"piramide":1,"diadema":1,"presidente":1,"chisel":1,"hermoso":1,"dalia":1,"cervantes":1,"panetela":1,"petit":1,"petite":1,"doble":1,"grande":1,"especial":1,"no":1};
 function tcVitolaHint(raw){var toks=norm(raw).split(/[^a-z0-9]+/).filter(function(w){return w});for(var i=0;i<toks.length;i++){if(TC_VITOLA_WORDS[toks[i]]&&toks[i]!=="no")return toks[i]}return ""}
