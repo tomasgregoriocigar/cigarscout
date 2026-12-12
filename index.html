@@ -58,7 +58,7 @@
     <a href="/about-privacy.html">About &amp; privacy</a>
     
   </p>
-  <p style="margin-top:22px;font-size:16px;">Per-stick price checks: <strong id="ps-count" style="font-size:22px;">27,363</strong>, and climbing. Every one read from the retailer itself, never guessed.</p>
+  <p style="margin-top:22px;font-size:16px;">Cigars with a price on record: <strong style="font-size:22px;">13,253</strong> of the 17,675 cigars in the catalogue. Every price read from the retailer itself, and every price shows the date it was checked.</p>
 </main>
 
 <footer class="site">
@@ -83,25 +83,5 @@
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1a0436df2f214d81b4258178c56bba9b"}'></script><!-- End Cloudflare Web Analytics -->
 <script type="text/javascript" src="https://cdn.ywxi.net/js/1.js" async></script>
-<script>
-(function(){
-  var el = document.getElementById('ps-count');
-  if(!el) return;
-  fetch('stats.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
-    var target = parseInt(d.verified_per_stick_prices, 10);
-    if(!target || isNaN(target)) return;
-    var start = parseInt(el.textContent.replace(/[^0-9]/g,''), 10) || 0;
-    if(target <= start){ el.textContent = target.toLocaleString('en-US'); return; }
-    var t0 = null, dur = 1200;
-    function step(ts){
-      if(!t0) t0 = ts;
-      var p = Math.min((ts - t0)/dur, 1);
-      el.textContent = Math.round(start + (target - start) * p).toLocaleString('en-US');
-      if(p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }).catch(function(){});
-})();
-</script>
 </body>
 </html>

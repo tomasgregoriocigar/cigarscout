@@ -160,7 +160,12 @@ function dispName(s){return String(s==null?"":s).replace(/(\d+)(ST|ND|RD|TH)\b/g
    most recent recorded price however old; "verified" is a display
    label for prices checked within 14 days, never a data gate again. */
 function tcAgeDays(ts){var p=String(ts||"").slice(0,10).split("-");if(p.length!==3)return 99999;var d=new Date(+p[0],+p[1]-1,+p[2]);var now=new Date();now.setHours(0,0,0,0);return Math.round((now-d)/86400000)}
-function tcIsVerified(p){return tcAgeDays(p.checked_at)<=14}
+/* Sold-out tier (Dec 5, 2026): the builder stamps each price with
+   its tier in `verified` (checked within 14 days AND not backed by a
+   sold-out observation — sold-out observations never count as Verified
+   prices). Honor the stamp when present; fall back to the 14-day age
+   label for any entry that carries none. */
+function tcIsVerified(p){return (p&&typeof p.verified==="boolean")?p.verified:tcAgeDays(p.checked_at)<=14}
 var tcSizeHint="";
 var TC_VITOLA_WORDS={"toro":1,"robusto":1,"churchill":1,"gordo":1,"corona":1,"torpedo":1,"belicoso":1,"lancero":1,"perfecto":1,"lonsdale":1,"rothschild":1,"figurado":1,"gigante":1,"magnum":1,"epicure":1,"tubo":1,"tubos":1,"sixty":1,"salomon":1,"piramide":1,"diadema":1,"presidente":1,"chisel":1,"hermoso":1,"dalia":1,"cervantes":1,"panetela":1,"petit":1,"petite":1,"doble":1,"grande":1,"especial":1,"no":1};
 function tcVitolaHint(raw){var toks=norm(raw).split(/[^a-z0-9]+/).filter(function(w){return w});for(var i=0;i<toks.length;i++){if(TC_VITOLA_WORDS[toks[i]]&&toks[i]!=="no")return toks[i]}return ""}
@@ -629,7 +634,7 @@ function tcAboutHtml(c){
 }
 function tcPriceRow(p,fresh){
  var ph=(window.TC_FEED_PHOTOS_ENABLED===true&&p.img)?"<img class='tc-feed-photo' src='"+esc(p.img).replace(/'/g,"&#39;")+"' alt='"+esc(p.img_title||"").replace(/'/g,"&#39;")+"' loading='lazy' onerror='this.remove()'>":"";
- return "<tr><td>"+ph+esc(p.vendor)+(HIDDEN_COST[p.vendor]?"<br><span class='warn'>⚠ Hidden-cost warning: "+esc(HIDDEN_COST[p.vendor])+"</span>":"")+"</td><td>$"+p.per_stick.toFixed(2)+" / stick</td><td class='small'>"+(fresh?"Verified ":"Last seen ")+tcVerDate(p.checked_at)+"</td></tr>";
+ return "<tr><td>"+ph+esc(p.vendor)+(HIDDEN_COST[p.vendor]?"<br><span class='warn'>⚠ Hidden-cost warning: "+esc(HIDDEN_COST[p.vendor])+"</span>":"")+"</td><td>$"+p.per_stick.toFixed(2)+" / stick</td><td class='small'>"+(fresh?"Verified ":"Last seen ")+tcVerDate(p.checked_at)+(p.feed_absent?" — Not in Famous's current feed":"")+"</td></tr>";
 }
 function showVerdict(L,vitola,c){
  var _pingOk=!window.__tcNoPing;window.__tcNoPing=false;
@@ -675,14 +680,14 @@ function showVerdict(L,vitola,c){
      matched miss so the cigar goes to the front of the re-check
      queue. */
   reportMiss("verdict",c.brand,c.line||L.line,c.vitola||vitola,"",1); tcRecordMiss(c.brand,c.line||L.line,c.vitola||vitola,"verdict","","");
-  var recent=old.slice().sort(function(a,b){return String(b.checked_at).localeCompare(String(a.checked_at))})[0];
+  var _liveOld=old.filter(function(p){return !p.feed_absent});
+  var recent=(_liveOld.length?_liveOld:old).slice().sort(function(a,b){return String(b.checked_at).localeCompare(String(a.checked_at))})[0];
   var rows2=old.map(function(p){return tcPriceRow(p,false)}).join("");
   v.innerHTML=nameHtml+"<div class='meta'>Prices</div>"+
-  "<p><b>Last seen $"+recent.per_stick.toFixed(2)+" per stick at "+esc(recent.vendor)+" — "+tcVerDate(recent.checked_at)+".</b></p>"+
+  "<p><b>Last seen $"+recent.per_stick.toFixed(2)+" per stick at "+esc(recent.vendor)+" — "+tcVerDate(recent.checked_at)+(recent.feed_absent?" — Not in Famous's current feed":"")+".</b></p>"+
   "<p>No price for this cigar has been checked in the last 14 days.</p>"+
   "<table><tr><th>Retailer</th><th>Per-stick</th><th>Freshness</th></tr>"+rows2+"</table>"+
-  "<p class='small'>This cigar has been moved to the front of our re-check queue.</p>"+
-  "<p class='small'>Want the price the moment it is verified again? Leave your email when the prompt appears and we will email it to you — it will be in your History box too.</p>"+
+    "<p class='small'>Want the price the moment it is verified again? Leave your email when the prompt appears and we will email it to you — it will be in your History box too.</p>"+
   tcAboutHtml(c);
   v.scrollIntoView({behavior:"smooth"});
   if(_pingOk)tcPingHit(c.brand,c.line,c.vitola||vitola,true);
@@ -699,21 +704,23 @@ function showVerdict(L,vitola,c){
   if(c.msrp){
    /* Card 2b: maker's list price on record, no retailer price ever. */
    html+="<p><b>Maker's list price: $"+Number(c.msrp).toFixed(2)+" per stick.</b></p>"+
-   "<p>No retailer price is on record for this cigar yet.</p>"+
-   "<p class='small'>This cigar has been moved to the front of our re-check queue.</p>";
+   "<p>No retailer price is on record for this cigar yet.</p>";
   }else if(sibs.length){
    /* Card 2c: this size has no price; the line's other sizes do. */
-   var best=sibs.map(function(x){var ps=(x.trust_prices||x.prices).slice().sort(function(a,b){return a.per_stick-b.per_stick});return {vit:x.vitola,p:ps[0]}});
+   var best=sibs.map(function(x){var ps=(x.trust_prices||x.prices);var ver=ps.filter(tcIsVerified);var p;if(ver.length){p=ver.slice().sort(function(a,b){return a.per_stick-b.per_stick})[0]}else{var lv=ps.filter(function(q){return !q.feed_absent});p=(lv.length?lv:ps).slice().sort(function(a,b){return String(b.checked_at).localeCompare(String(a.checked_at))})[0]}return {vit:x.vitola,p:p}});
    best.sort(function(a,b){return a.p.per_stick-b.p.per_stick});
    var lo2=best[0].p.per_stick, hi2=best[best.length-1].p.per_stick;
    html+="<p>No price on record for this size.</p>"+
    "<p><b>Other sizes of this line: $"+lo2.toFixed(2)+" to $"+hi2.toFixed(2)+" per stick.</b></p>"+
-   best.map(function(b){return "<p class='small'>"+esc(dispName(b.vit||""))+" — $"+b.p.per_stick.toFixed(2)+" per stick at "+esc(b.p.vendor)+", "+(tcIsVerified(b.p)?"Verified ":"Last seen ")+tcVerDate(b.p.checked_at)+".</p>"}).join("")+
-   "<p class='small'>This cigar has been moved to the front of our re-check queue.</p>";
+   best.map(function(b){return "<p class='small'>"+esc(dispName(b.vit||""))+" — $"+b.p.per_stick.toFixed(2)+" per stick at "+esc(b.p.vendor)+", "+(tcIsVerified(b.p)?"Verified ":"Last seen ")+tcVerDate(b.p.checked_at)+(b.p.feed_absent?" — Not in Famous's current feed":"")+".</p>"}).join("");
   }else{
    /* Card 5: nothing on record at any level. */
    html+="<p><b>No price on record yet.</b></p>"+
-   "<p class='small'>Email me the price. No price is on record for this cigar yet. Leave your email and we will email you the price when it is verified. One email, about this cigar only.</p>";
+   /* Card 5 email prompt (Tomás, Dec 5, 2026): a sampler, pack,
+      combo, set or assortment line never carries the prompt —
+      the gate is isPackLine, the same class test as the
+      direct-answer demotion. */
+   ((TS3&&TS3.isPackLine&&TS3.isPackLine(c.line||L.line||""))?"":"<p class='small'>Email me the price. No price is on record for this cigar yet. Leave your email and we will email you the price when it is verified. One email, about this cigar only.</p>");
   }
   html+=tcAboutHtml(c);
   v.innerHTML=html; v.scrollIntoView({behavior:"smooth"});
