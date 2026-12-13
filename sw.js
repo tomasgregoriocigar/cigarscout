@@ -1,4 +1,4 @@
-/* TrustedCigar service worker — build 2026-11-30.1
+/* TrustedCigar service worker — build 2026-12-07.2
    Owner rule (Nov 8, 2026): the home-screen shortcut must always
    be up to date — an installed shortcut that serves a stale build is a
    product defect. So the app shell is NETWORK-FIRST here: while online,
@@ -8,7 +8,7 @@
    deletes every older cache, evicting stale shells from installed
    phones. Cross-origin and non-GET requests are left to the browser
    untouched (analytics beacon, vision reader, OCR CDN). */
-var CACHE = "tc-2026-11-30-1";
+var CACHE = "tc-2026-12-07-2";
 var SHELL = [
   "/",
   "/app/",
@@ -84,6 +84,19 @@ self.addEventListener("fetch", function (event) {
   /* App shell and page navigations: network-first, always current
      while online; cache is the offline fallback only. */
   if (SHELL.indexOf(url.pathname) !== -1 || req.mode === "navigate") {
+    networkFirst(event, true);
+    return;
+  }
+
+  /* Scanner data files (Dec 7, 2026 cache fix): the scanner bundle and
+     its data are served under plain, non-hashed names on GitHub Pages'
+     Cache-Control: max-age=600, so a plain network-first fetch can be
+     answered from the HTTP cache with a pre-push copy — a returning
+     visitor would keep seeing the old prices and the old off-display
+     state after a push. Treat the data files exactly like the shell:
+     bypass the HTTP cache (no-store); the SW cache stays only as the
+     offline fallback. */
+  if (url.pathname.indexOf("/scanner/data-") === 0) {
     networkFirst(event, true);
     return;
   }

@@ -614,7 +614,7 @@ function pickLine(L){
  }
  var card=document.getElementById("vitolaCard"); card.style.display="block"; var el=document.getElementById("vitolaList"); el.innerHTML="";
  if(!entries.length){reportMiss("picker",L.brand,L.line,"","");tcRecordMiss(L.brand,L.line,"","picker","","");el.innerHTML="<div class='small'>No priced cigar is recorded for this line yet.</div>"}
- entries.forEach(function(en){var b=document.createElement("button");b.className="secondary";var suf="";var ep=en.rec?(en.rec.trust_prices||en.rec.prices):null;if(!ep||!ep.length)suf=" — no price on record";else if(!ep.some(tcIsVerified))suf=" — no verified price";b.textContent=dispName(en.label)+suf;b.addEventListener("click",function(){showVerdict(L,en.vitola,en.rec)});el.appendChild(b)});
+ entries.forEach(function(en){var b=document.createElement("button");b.className="secondary";var suf="";var ep=en.rec?(en.rec.trust_prices||en.rec.prices):null;if(!ep||!ep.length)suf=" — no price on record";else if(!ep.some(tcIsVerified))suf=" — no verified price; last seen prices on record";b.textContent=dispName(en.label)+suf;b.addEventListener("click",function(){showVerdict(L,en.vitola,en.rec)});el.appendChild(b)});
  card.scrollIntoView({behavior:"smooth"});
 }
 function tcPingHit(brand,line,vitola,priced){
