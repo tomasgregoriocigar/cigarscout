@@ -9,6 +9,7 @@
 
 <link rel="stylesheet" href="../styles.css">
 <script src="../feed-photos.js"></script>
+<script src="../verified-expiry.js"></script>
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#2b1d10">
 <style>
@@ -26,9 +27,8 @@
     <div class="brand"><div class="mark">✓</div><div class="name">Trusted<b>Cigar</b></div></div>
     <nav class="main">
       <a href="../index.html">Home</a>
-      <a href="../standard.html">The Standard</a><a href="../scan.html">Scan a cigar</a>
-      <a href="../the-charge.html">The $14.95 charge</a>
-    </nav>
+      <a href="../scan.html">Scan a cigar</a>
+          </nav>
   </div>
 </header>
 
@@ -40,14 +40,15 @@
     <p class="msrp-line">MSRP not yet verified</p>
     <p class="sub">TrustedCigar has checked this cigar's per-stick price at 1 retailer, but no price for it has been checked in the last 14 days. Prices below are the most recent checked price per stick at each retailer, each reading Last seen with its check date — no estimates, no scraped list prices.</p>
 
-    <table class="index" style="margin-top:22px">
+    <table class="index" style="margin-top:22px" data-expiry="1" data-headline="priced">
       <thead>
         <tr><th>Retailer</th><th>Per-stick price</th><th>Checked</th><th></th></tr>
       </thead>
       <tbody>
-        <tr><td>Neptune Cigar</td><td class="price">$11.95<span class="per">per stick · Box of 12</span></td><td>Last seen Oct 30, 2026</td><td><a href="https://www.neptunecigar.com/cigars/crowned-heads-blood-medicine-limited-edition-2024-toro" rel="nofollow">See it at Neptune Cigar</a></td></tr>
+        <tr data-checked="2026-10-30" data-tier="held" data-ps="11.95"><td>Neptune Cigar</td><td class="price">$11.95<span class="per">per stick · Box of 12</span></td><td>Last seen Oct 30, 2026</td><td><a href="https://www.neptunecigar.com/cigars/crowned-heads-blood-medicine-limited-edition-2024-toro" rel="nofollow">See it at Neptune Cigar</a></td></tr>
       </tbody>
     </table>
+<p class="commission-line">We may earn a commission. It never changes which prices show or their order.</p>
     <p class="ev" style="margin-top:10px">Every price was read on the retailer's own product page. Most recent check: October 30, 2026. Prices are never removed for age: a price checked in the last 14 days reads Verified; an older price reads Last seen, with the date it was checked.</p>
 
     <div class="note" style="margin-top:26px">
@@ -55,7 +56,7 @@
       retailer's own per-stick price, checked on its product page. What you actually pay
       per stick also includes shipping and any checkout fees, divided by the sticks in
       the pack — and some checkouts add charges that have nothing to do with cigars.
-      Before you buy, read <a href="../the-charge.html">the $14.95 charge</a>.
+      Before you buy, read .
     </div>
 
     <p style="margin-top:26px"><a href="../index.html">Back to TrustedCigar home</a></p>
@@ -65,7 +66,7 @@
 
 <footer class="site"><div class="wrap">
   <p>TrustedCigar does not sell cigars. TrustedCigar may earn a commission when you buy through a retailer link. A commission never changes which prices we show or their order. Adults 21+.</p>
-</div></footer>
+</div><p><a href="/terms.html">Terms of use</a></p></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1a0436df2f214d81b4258178c56bba9b"}'></script><!-- End Cloudflare Web Analytics -->
 <script type="text/javascript" src="https://cdn.ywxi.net/js/1.js" async></script>
 </body>
