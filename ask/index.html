@@ -237,6 +237,7 @@ if("serviceWorker" in navigator){
     return dbLoading;
   }
   function matchCigar(qt){
+    return null;
     if(!DB||!DB.length) return null;
     var qset={}; qt.forEach(function(w){qset[w]=1;});
     var best=null,bs=0;
