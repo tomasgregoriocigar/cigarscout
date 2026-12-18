@@ -660,7 +660,7 @@ function matchCigar(qt,qraw){
             var rec2=mres2?(mres2.kind==='direct'?mres2.rec:(mres2.list&&mres2.list[0])):null;
             var tp2=rec2?(rec2.prices||rec2.trust_prices||[]):[];
             if(rec2&&tp2.length){
-              thinking.firstChild.innerHTML='That answer was held back because it quoted a price we don't have on record. Your question is banked for his review. The prices for <strong>'+esc(rec2._name)+'</strong> are on its catalogue page:';
+              thinking.firstChild.innerHTML='That answer was held back because it quoted a price we don\'t have on record. Your question is banked for his review. The prices for <strong>'+esc(rec2._name)+'</strong> are on its catalogue page:';
               addCatalogueLink(thinking,rec2);
             } else {
               thinking.firstChild.innerHTML=BANKED;
