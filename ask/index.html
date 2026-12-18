@@ -13,10 +13,10 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ask Cubichi: cigar questions answered from verified prices | TrustedCigar</title>
-<meta name="description" content="Ask Cubichi any cigar question. Every answer is checked against verified per-stick prices before it posts.">
-<meta property="og:title" content="Ask Cubichi: cigar questions answered from verified prices">
-<meta property="og:description" content="Ask Cubichi any cigar question. Every answer is checked against verified per-stick prices before it posts.">
+<title>Ask Cubichi: cigar questions answered with dated retailer prices</title>
+<meta name="description" content="Ask Cubichi any cigar question. Every price in an answer comes from a retailer and shows the date it was checked.">
+<meta property="og:title" content="Ask Cubichi: cigar questions answered with dated retailer prices">
+<meta property="og:description" content="Ask Cubichi any cigar question. Every price in an answer comes from a retailer and shows the date it was checked.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://trustedcigar.com/ask/">
 <link rel="stylesheet" href="/styles.css">
@@ -72,7 +72,7 @@ article.qa .a p:last-child{margin-bottom:0}
       <div class="txt">
         <h1 style="font-size:38px">Ask Cubichi</h1>
         <p class="sub" style="font-size:19px;color:var(--ink)">Any cigar question. A price you want checked, a cigar you keep hearing about, what to smoke next.</p>
-        <p class="sub">Cubichi checks every answer against the verified prices before it posts here. If the data does not cover something yet, the answer says so plainly instead of guessing. Right beats fast.</p>
+        <p class="sub">Cubichi answers from the prices on record, each shown with the date it was checked. If the data does not cover something yet, the answer says so plainly. Right beats fast.</p>
         <p class="sub">Ask right here in the box below, or on the <a href="https://facebook.com/61596374159941/posts/pfbid02H5eacyEvMfeb4rncm5PVhtCzVoieA4bPqUodJXTamoaax2wRsqyqj6mDo3ZjKuXXl/">TrustedCigar Facebook page</a>. Answers collect on this page, newest first.</p>
       </div>
     </div>
@@ -85,7 +85,7 @@ article.qa .a p:last-child{margin-bottom:0}
     <h2 class="sec" style="margin-top:6px">Ask Cubichi</h2>
     <div id="askLog" aria-live="polite" style="min-height:60px">
       <div style="display:flex;justify-content:flex-start;margin:10px 0">
-        <div style="background:#fbf6ea;border:1px solid #e5d9bd;border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:88%;font-size:16px;line-height:1.5;color:var(--ink)">Ask me anything about cigars and tobacco. Prices come straight from the verified database, in seconds. Anything I cannot verify, I take myself and answer on this page.</div>
+        <div style="background:#fbf6ea;border:1px solid #e5d9bd;border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:88%;font-size:16px;line-height:1.5;color:var(--ink)">Ask me anything about cigars and tobacco. Prices come straight from our price records, in seconds, each with its date. Anything I cannot verify, I take myself and answer on this page.</div>
       </div>
     </div>
     <form id="askForm">
@@ -119,7 +119,7 @@ article.qa .a p:last-child{margin-bottom:0}
       <h3 class="q">&ldquo;What can you tell me about this cigar&rdquo;</h3>
       <div class="a">
         <p>That is an <strong>Alec Bradley Double Broadleaf</strong>, from the Experimental Series. Both bands in your photo give it away: the Alec Bradley crest on top, and DOUBLE BROADLEAF on the band below it. The line is built on a Connecticut broadleaf wrapper, which is where the name and the dark, earthy weight come from.</p>
-        <p><strong>Verified prices</strong>, per stick: Cigar Page sells the Toro in a 5-pack and Neptune Cigar sells it as a single. Prices here are for the Toro, the size tracked closest for this line — <a href="/cigars/alec-bradley-double-broadleaf-toro.html">see current verified prices</a>. Cigar Page and Neptune Cigar are both retailers we track.</p>
+        <p><strong>Prices</strong>, per stick: Cigar Page sells the Toro in a 5-pack and Neptune Cigar sells it as a single. Prices here are for the Toro, the size tracked closest for this line — <a href="/cigars/alec-bradley-double-broadleaf-toro.html">see current prices</a>. Cigar Page and Neptune Cigar are both retailers we track.</p>
       </div>
     </article>
     <p class="ev">* = pack or box price shown per stick: this retailer sells multipacks and boxes only, not single cigars.</p>
@@ -130,7 +130,7 @@ article.qa .a p:last-child{margin-bottom:0}
 <section>
 <div class="wrap">
 <h2 class="sec">The questions smokers ask Google, answered</h2>
-<p class="sub">Complete answers on their own pages, every price verified against the catalogue. Start with the one you came for:</p>
+<p class="sub">Complete answers on their own pages, every price shown with its date. Start with the one you came for:</p>
 <a href="/ask/what-nicaraguan-maduro-in-the-12-range-is-a-good-entry-into-maduro-cigars/" style="display:block;background:#fff;border:1px solid #e5d9bd;border-radius:14px;padding:16px 20px;margin:0 0 12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:18px">What Nicaraguan maduro in the $12 range is a good entry into maduro cigars?</a>
 <a href="/ask/how-humid-is-too-humid-for-a-humidor/" style="display:block;background:#fff;border:1px solid #e5d9bd;border-radius:14px;padding:16px 20px;margin:0 0 12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:18px">How humid is too humid for a humidor?</a>
 <a href="/ask/how-much-does-a-padron-1964-anniversary-torpedo-cost/" style="display:block;background:#fff;border:1px solid #e5d9bd;border-radius:14px;padding:16px 20px;margin:0 0 12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:18px">How much does a Padrón 1964 Anniversary Torpedo cost?</a>
@@ -514,7 +514,7 @@ function matchCigar(qt,qraw){
   function money(n){ return '$'+Number(n).toFixed(2); }
   function priceHTML(rec){
     var tp=rec.prices||rec.trust_prices||[];
-    if(!tp.length) return '<p style="margin:6px 0 0">No verified price on file for this one yet. That is a not verified yet.</p>';
+    if(!tp.length) return '<p style="margin:6px 0 0">No price on record for this one yet.</p>';
     var rows=tp.slice().sort(function(a,b){return a.per_stick-b.per_stick;}).map(function(p){
       var star=(p.vendor==='Cigar Page')?'*':'';
       var when=String(p.checked_at||'').slice(0,10);
@@ -550,7 +550,7 @@ function matchCigar(qt,qraw){
       if(!r.ok) return;
       var p=document.createElement('p');
       p.style.cssText='margin:8px 0 0';
-      p.innerHTML='<a href="'+url+'" style="color:var(--cigar);font-weight:700">See every verified price for this cigar</a>';
+      p.innerHTML='<a href="'+url+'" style="color:var(--cigar);font-weight:700">See every price for this cigar</a>';
       thinking.firstChild.appendChild(p);
       log.scrollTop=log.scrollHeight;
     }).catch(function(){});
@@ -617,7 +617,7 @@ function matchCigar(qt,qraw){
     var priceIntent=/\b(price|prices|priced|pricing|cost|costs|how much|cheapest|cheap|deals?|expensive|buy|order|shop|store)\b/.test(low)||/\$\s?\d/.test(low)||/\b\d+\s*(dollars|bucks)\b/.test(low);
     var troubleIntent=/\b(why|draw|hard|tight|plugged|plug|burn|burns|burning|canoe|canoeing|tunnel|tunneling|tunnels|bitter|harsh|unravel|unraveling|unravelling|unwind|unwinding|ash|relight|stays lit|stay lit|going out|goes out|keeps going)\b/.test(low)||/\btastes?\b[^.?!]{0,30}\b(bitter|harsh|bad|awful|terrible|sour|metallic|off|weird|burnt|burned|nasty)\b/.test(low);
     var experienceOnly=troubleIntent&&!priceIntent;
-    var thinking=addTito('Cubichi is checking the verified prices and the answered questions...');
+    var thinking=addTito('Cubichi is checking the prices on record and the answered questions...');
     loadDB().then(function(){
       var qa=qaMatch(qt);
       if(qa){
@@ -660,7 +660,7 @@ function matchCigar(qt,qraw){
             var rec2=mres2?(mres2.kind==='direct'?mres2.rec:(mres2.list&&mres2.list[0])):null;
             var tp2=rec2?(rec2.prices||rec2.trust_prices||[]):[];
             if(rec2&&tp2.length){
-              thinking.firstChild.innerHTML='That answer was held back: Cubichi, only the verified ones. Your question is banked for his review. The verified prices for <strong>'+esc(rec2._name)+'</strong> are on its catalogue page:';
+              thinking.firstChild.innerHTML='That answer was held back because it quoted a price we don't have on record. Your question is banked for his review. The prices for <strong>'+esc(rec2._name)+'</strong> are on its catalogue page:';
               addCatalogueLink(thinking,rec2);
             } else {
               thinking.firstChild.innerHTML=BANKED;
