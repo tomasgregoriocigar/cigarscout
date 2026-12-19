@@ -1369,8 +1369,8 @@ function renderBandGoodRead(id){
   if(bits)profHtml="<div style='margin-top:8px'>The profile we have for this line: "+esc(bits)+".</div>";
   if(prof.notes)profHtml+="<div style='margin-top:4px'>Tasting notes: "+esc(prof.notes)+"</div>";
  }
- $("bLines").innerHTML="That cigar is not yet in our price index. We have logged this scan, and we are hunting its price — it will show here the day we find one."+profHtml+
-  "<div style='margin-top:8px'>You can also type the brand or line in the search on this page — the prices are the same.</div>";
+ $("bLines").innerHTML="That cigar is not in our price index yet. We have logged this scan and are hunting for its price."+profHtml+
+  "<div style='margin-top:8px'>You can also search this brand on this page to see its other lines and their prices.</div>";
  $("bBtns").style.display="none";
  $("bMoreRow").style.display="block";
  showBandCard();
