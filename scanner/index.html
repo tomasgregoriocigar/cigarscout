@@ -1025,11 +1025,11 @@ function renderBandCandidate(){
  showBandCard();
 }
 function renderBandNoMatch(){
- reportMiss("band","",bandText,"",""); tcRecordMiss("","","","band",bandText,"");
+ reportMiss("band","",bandText,"","",0,tcTop3Scored(bandOcrTexts.length?bandOcrTexts:[bandText])); tcRecordMiss("","","","band",bandText,"");
  $("bName").textContent="We couldn't place that band";
  $("bMeta").textContent="No catalogue match from that photo.";
  $("bPill").style.display="none";
- $("bLines").innerHTML="A straight-on shot that fills the frame with the band, out of direct glare, reads best."+
+ $("bLines").innerHTML="A straight-on shot that fills the frame with the band, out of direct glare, reads best. Tilt the cigar to cut cello glare."+
   "<div style='margin-top:8px'>You can also type the brand or line in the search on this page — the prices are the same.</div>";
  $("bBtns").style.display="none";
  $("bMoreRow").style.display="block";
@@ -1170,9 +1170,17 @@ function finishBand(texts){
  var best="";
  texts.forEach(function(tx){if(bandTokens(tx).length>bandTokens(best).length)best=tx});
  bandText=String(best||"").replace(/\s+/g," ").trim();
- bandCands=tcFinishLayer(matchBand(texts));
+ var famN=tcFamilyNamed("",bandText);
+ if(famN&&!tcCatalogueHas(famN.brand,famN.line)){
+  var gidF=tcGoodReadIdentityFromText(bandText);
+  if(gidF){renderBandGoodRead(gidF);return}
+ }
+ bandCands=tcFamilyGuard(tcFinishLayer(matchBand(texts)),"",bandText);
  bandIdx=0;
- if(bandCands.length)renderBandCandidate();else renderBandNoMatch();
+ if(bandCands.length){renderBandCandidate();return}
+ var gid=tcGoodReadIdentityFromText(bandText);
+ if(gid){renderBandGoodRead(gid);return}
+ renderBandNoMatch();
 }
 function finishBandPooled(texts){
  texts.forEach(function(t){bandOcrTexts.push(t)});
@@ -1197,12 +1205,183 @@ var VISION_ENDPOINT="https://trustedcigar-band-vision.gregoriodigital.workers.de
    this same route with matched=1 and the cigar's identity, so the
    daily catcher can promote it to the front of the re-check queue
    (recheck_priority.txt) instead of treating it as an unknown miss. */
-function reportMiss(mode,brand,line,vitola,code,matched){
+
+/* Scanner-miss build (Tomás, Dec 18, 2026, 9:25 PM ET, Cigars chat;
+   Claude build terms Dec 18, 7:55 PM ET): a good read with no catalogue
+   match is no longer a terminal miss. When the read names a brand we
+   carry plus readable line text, and no catalogue entry matches that
+   brand+line, the scanner shows the identity it read, the profile we
+   have for that line family, and a plain note that the cigar is not yet
+   in our price index. Garbled reads keep the old behaviour: a miss with
+   the reshoot prompt. Every miss report now carries the top 3
+   candidates and their scores. MAXX Connecticut catalogue data is NOT
+   in this build: it rides the first clean rebuild. */
+function tcTop3Clean(top3){
+ var out=[];
+ (top3||[]).slice(0,3).forEach(function(c){
+  if(!c)return;
+  out.push({brand:String(c.brand||"").slice(0,80),line:String(c.line||"").slice(0,120),score:(typeof c.score==="number"&&isFinite(c.score))?Math.round(c.score*1000)/1000:null});
+ });
+ return out;
+}
+function tcTop3FromCands(cands){
+ return tcTop3Clean((cands||[]).map(function(c){
+  var sc=(typeof c.vconf==="number")?c.vconf:(typeof c.ratio==="number"?c.ratio:null);
+  return {brand:c.entry?c.entry.brand:"",line:c.entry?c.entry.line:"",score:sc};
+ }));
+}
+function tcTop3FromVision(resp){
+ return tcTop3Clean(((resp&&resp.candidates)||[]).map(function(vc){
+  return {brand:vc?vc.brand:"",line:vc?vc.line:"",score:(vc&&typeof vc.confidence==="number")?vc.confidence:null};
+ }));
+}
+function tcTop3Scored(texts){
+ /* Near candidates for the miss log, scored even when none is accepted:
+    the same token evidence matchBand grades, reported as the share of
+    the entry's name tokens the read covered. */
+ if(typeof texts==="string")texts=[texts];
+ var ocrSet={},allToks=[];
+ texts.forEach(function(tx){bandTokens(tx).forEach(function(t){if(!ocrSet[t]){ocrSet[t]=1;allToks.push(t)}})});
+ var scored=[];
+ NAME_INDEX.forEach(function(e){
+  if(e.line&&TC_PACK_LINE.test(norm(e.line)))return;
+  var hit=0;
+  e.tokens.forEach(function(t){if(t.length>=4&&ocrSet[t])hit++});
+  if(hit>0)scored.push({brand:e.brand,line:e.line,score:e.tokens.length?Math.round((hit/e.tokens.length)*1000)/1000:0,hit:hit});
+ });
+ scored.sort(function(a,b){return (b.score-a.score)||(b.hit-a.hit)});
+ return tcTop3Clean(scored);
+}
+/* Shared-design families (acceptance case C): lines that share one band
+   design and differ by a word or two. A read that names one member may
+   never resolve to another member. */
+var TC_SHARED_DESIGN_FAMILIES=[
+ {brand:"alec bradley",lines:["maxx","maxx connecticut"],disp:{"maxx":"MAXX","maxx connecticut":"MAXX Connecticut"}},
+ {brand:"foundry",lines:["chillin moose","chillin moose too","bull moose","shady moose"],disp:{"chillin moose":"Chillin' Moose","chillin moose too":"Chillin' Moose Too","bull moose":"Bull Moose","shady moose":"Shady Moose"}}
+];
+function tcLineKey(x){return norm(x||"").replace(/['’]/g,"")}
+function tcFamilyNamed(brand,text){
+ var nb=norm(brand||""),nt=" "+tcLineKey(text||"")+" ",found=null;
+ TC_SHARED_DESIGN_FAMILIES.forEach(function(f){
+  if(nb&&f.brand!==nb)return;
+  f.lines.forEach(function(l){if(nt.indexOf(" "+l+" ")>=0&&(!found||l.length>found.line.length))found={brand:f.brand,line:l,disp:(f.disp&&f.disp[l])||l}});
+ });
+ return found;
+}
+function tcFamilyGuard(cands,brand,text){
+ var named=tcFamilyNamed(brand,text);
+ if(!named)return cands;
+ return (cands||[]).filter(function(c){
+  var cl=tcLineKey(c.entry?c.entry.line:"");
+  if(!cl)return true;
+  var inFam=TC_SHARED_DESIGN_FAMILIES.some(function(f){return f.brand===named.brand&&f.lines.indexOf(cl)>=0});
+  if(!inFam)return true;
+  return cl===named.line;
+ });
+}
+function tcCatalogueHas(nb,nl){
+ for(var i=0;i<NAME_INDEX.length;i++){if(norm(NAME_INDEX[i].brand)===nb&&tcLineKey(NAME_INDEX[i].line)===tcLineKey(nl))return true}
+ return false;
+}
+function tcBrandCarried(nb){
+ for(var i=0;i<NAME_INDEX.length;i++){if(norm(NAME_INDEX[i].brand)===nb)return NAME_INDEX[i].brand}
+ return "";
+}
+function tcProfileForFamily(brand,line){
+ /* The profile we have: a record of the same brand whose line shares
+    the named line's first word (the family stem), if one is on record. */
+ var stem=norm(line||"").split(" ")[0];
+ if(!stem)return null;
+ for(var i=0;i<DATA.length;i++){
+  var c=DATA[i];
+  if(norm(c.brand)!==norm(brand))continue;
+  if(norm(c.line||"").split(" ")[0]!==stem)continue;
+  if(c.strength||c.wrapper||c.origin||c.notes)return c;
+ }
+ return null;
+}
+function tcGoodReadIdentity(resp){
+ /* Vision path: brand we carry + readable line text + no exact
+    catalogue match for that brand+line = a good read, no match. */
+ if(!resp)return null;
+ var text=String(resp.readable_text||"");
+ var textBrands=visTextBrands(text);
+ var candList=(resp.candidates||[]).filter(function(vc){return vc&&vc.brand});
+ for(var i=0;i<candList.length;i++){
+  var vc=candList[i];
+  var dispBrand=visClean(vc.brand);
+  var nb=norm(dispBrand),nl=norm(visClean(vc.line||""));
+  var carried=tcBrandCarried(nb);
+  if(!carried)continue;
+  var famT=tcFamilyNamed(nb,text);
+  var lineDisp=visClean(vc.line||"");
+  if(famT&&(famT.line!==nl||!nl)){nl=famT.line;lineDisp=famT.disp}
+  if(!nl)continue;
+  if(tcCatalogueHas(nb,nl))return null;
+  if(!lineDisp)lineDisp=nl;
+  return {brand:carried,line:lineDisp,top3:tcTop3FromVision(resp)};
+ }
+ /* No structured candidate: the readable text alone can still carry a
+    shared-design family line of a brand we carry. */
+ var fams=Object.keys(textBrands);
+ for(var j=0;j<fams.length;j++){
+  var fam2=tcFamilyNamed(fams[j],text);
+  if(fam2&&!tcCatalogueHas(fams[j],fam2.line))return {brand:tcBrandCarried(fams[j]),line:fam2.disp||fam2.line,top3:tcTop3FromVision(resp)};
+ }
+ return null;
+}
+function tcGoodReadIdentityFromText(text){
+ /* On-device (OCR) path: the pooled band text names a carried brand
+    and a line phrase we do not carry for that brand. */
+ var toks=bandTokens(text||"");
+ if(toks.length<3)return null;
+ var best=null;
+ NAME_INDEX.forEach(function(e){
+  var bt=Object.keys(e.brandToks||{});
+  var hit=bt.filter(function(t){return toks.indexOf(t)>=0}).length;
+  if(bt.length&&hit===bt.length&&(!best||bt.length>best.bt.length))best={brand:e.brand,bt:bt};
+ });
+ if(!best)return null;
+ var rest=toks.filter(function(t){return best.bt.indexOf(t)<0&&!BAND_GENERIC[t]});
+ if(rest.length<1)return null;
+ var nb=norm(best.brand);
+ var fam=tcFamilyNamed(nb,text);
+ if(fam){
+  if(tcCatalogueHas(nb,fam.line))return null;
+  return {brand:best.brand,line:fam.disp||fam.line,top3:tcTop3Scored([text])};
+ }
+ var lineGuess=rest.join(" ");
+ if(tcCatalogueHas(nb,lineGuess))return null;
+ var knownLine=NAME_INDEX.some(function(e){return norm(e.brand)===nb&&norm(e.line)===lineGuess});
+ if(knownLine)return null;
+ return {brand:best.brand,line:lineGuess,top3:tcTop3Scored([text])};
+}
+function renderBandGoodRead(id){
+ reportMiss("band",id.brand,id.line,"","",0,id.top3);
+ tcRecordMiss(id.brand,id.line,"","band","","");
+ $("bName").textContent="We read that band: "+dispName(id.brand)+(id.line?" — "+dispName(id.line):"");
+ $("bMeta").textContent="Read from your band photo.";
+ $("bPill").style.display="none";
+ var prof=tcProfileForFamily(id.brand,id.line);
+ var profHtml="";
+ if(prof){
+  var bits=[prof.strength?("Strength: "+prof.strength):"",prof.wrapper?("Wrapper: "+prof.wrapper):"",prof.origin?("Origin: "+prof.origin):""].filter(Boolean).join(" · ");
+  if(bits)profHtml="<div style='margin-top:8px'>The profile we have for this line: "+esc(bits)+".</div>";
+  if(prof.notes)profHtml+="<div style='margin-top:4px'>Tasting notes: "+esc(prof.notes)+"</div>";
+ }
+ $("bLines").innerHTML="That cigar is not yet in our price index. We have logged this scan, and we are hunting its price — it will show here the day we find one."+profHtml+
+  "<div style='margin-top:8px'>You can also type the brand or line in the search on this page — the prices are the same.</div>";
+ $("bBtns").style.display="none";
+ $("bMoreRow").style.display="block";
+ showBandCard();
+}
+
+function reportMiss(mode,brand,line,vitola,code,matched,top3){
  if(!brand&&!line&&!vitola&&!code)return;
  try{
-  window.__tcLastMiss={mode:mode,brand:String(brand||"").slice(0,80),line:String(line||"").slice(0,120),vitola:String(vitola||"").slice(0,60),code:String(code||"").slice(0,24),matched:matched?1:0};
+  window.__tcLastMiss={mode:mode,brand:String(brand||"").slice(0,80),line:String(line||"").slice(0,120),vitola:String(vitola||"").slice(0,60),code:String(code||"").slice(0,24),matched:matched?1:0,top3:tcTop3Clean(top3)};
   var member=""; try{member=localStorage.getItem("tc_member_email")||""}catch(e){}
-  fetch(VISION_ENDPOINT.replace(/\/identify$/,"/miss"),{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({brand:window.__tcLastMiss.brand,line:window.__tcLastMiss.line,vitola:window.__tcLastMiss.vitola,code:window.__tcLastMiss.code,member:member,mode:mode,matched:window.__tcLastMiss.matched,build:"2026-12-04.1"})}).catch(function(){});
+  fetch(VISION_ENDPOINT.replace(/\/identify$/,"/miss"),{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({brand:window.__tcLastMiss.brand,line:window.__tcLastMiss.line,vitola:window.__tcLastMiss.vitola,code:window.__tcLastMiss.code,member:member,mode:mode,matched:window.__tcLastMiss.matched,top3:window.__tcLastMiss.top3,build:"2026-12-18.1"})}).catch(function(){});
   setTimeout(maybeMissPrompt,400);
  }catch(e){}
 }
@@ -1240,7 +1419,7 @@ function missPromptSubmit(){
   try{localStorage.setItem("tc_member_email",email);localStorage.setItem("tc_subscribed","1")}catch(e){}
   var lm=window.__tcLastMiss;
   if(lm){
-   fetch(VISION_ENDPOINT.replace(/\/identify$/,"/miss"),{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({brand:lm.brand,line:lm.line,vitola:lm.vitola,code:lm.code,member:email,mode:lm.mode,matched:lm.matched||0,build:"2026-12-04.1"})}).catch(function(){});
+   fetch(VISION_ENDPOINT.replace(/\/identify$/,"/miss"),{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({brand:lm.brand,line:lm.line,vitola:lm.vitola,code:lm.code,member:email,mode:lm.mode,matched:lm.matched||0,top3:lm.top3||[],build:"2026-12-18.1"})}).catch(function(){});
   }
   var body=document.getElementById("missPromptBody");
   if(body)body.innerHTML="<div style='font-weight:700;font-size:19px;margin-bottom:8px'>You're in.</div><div class='small' style='font-size:15px;line-height:1.5'>We will email you the price as soon as we find it. It will be in your History box too.</div><div style='margin-top:14px'><button class='btn' type='button' onclick='missPromptClose()'>Done</button></div>";
@@ -1461,7 +1640,16 @@ function tryVisionBand(file,done){
       done(true);return;
      }
      if(res.status===200&&res.j&&res.j.candidates&&res.j.candidates.length){
-      var mapped=visionCandidates(res.j);
+      var mapped=tcFamilyGuard(visionCandidates(res.j),"",String(res.j.readable_text||""));
+      var famV=tcFamilyNamed("",String(res.j.readable_text||""));
+      if(famV&&!tcCatalogueHas(famV.brand,famV.line)){
+       var gid3=tcGoodReadIdentity(res.j);
+       if(gid3){bandText=String(res.j.readable_text||"").replace(/\s+/g," ").trim();renderBandGoodRead(gid3);done(true);return}
+      }
+      if(!mapped.length){
+       var gid2=tcGoodReadIdentity(res.j);
+       if(gid2){bandText=String(res.j.readable_text||"").replace(/\s+/g," ").trim();renderBandGoodRead(gid2);done(true);return}
+      }
       if(mapped.length){
        var rt=String(res.j.readable_text||"").replace(/\s+/g," ").trim();
        bandPool=mergeVision(bandPool,mapped);
