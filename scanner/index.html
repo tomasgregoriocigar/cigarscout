@@ -661,7 +661,8 @@ function showVerdict(L,vitola,c){
       verified come from verified rows alone; Last seen rows sit below
       them in the table and never count toward either figure. */
    var lo=ver[0].per_stick, hi=ver[ver.length-1].per_stick;
-   var head=ver.length===1?("<p><b>One verified price: $"+lo.toFixed(2)+" per stick</b>.</p>"):("<p><b>Verified range: $"+lo.toFixed(2)+" – $"+hi.toFixed(2)+" per stick</b> across "+ver.length+" retailer"+(ver.length>1?"s":"")+". Best verified: $"+lo.toFixed(2)+".</p>");
+   var _retSeen={},_retN=0;ver.forEach(function(p,i){var k=String(p.vendor||"").trim().toLowerCase()||("__row"+i);if(!_retSeen[k]){_retSeen[k]=1;_retN++;}});
+   var head=ver.length===1?("<p><b>One verified price: $"+lo.toFixed(2)+" per stick</b>. "+ver.length+" verified price from "+_retN+" retailer.</p>"):("<p><b>Verified range: $"+lo.toFixed(2)+" – $"+hi.toFixed(2)+" per stick</b>. "+ver.length+" verified prices from "+_retN+" retailer"+(_retN>1?"s":"")+". Best verified: $"+lo.toFixed(2)+".</p>");
    var rows=ver.map(function(p){return tcPriceRow(p,true)}).join("")+old.map(function(p){return tcPriceRow(p,false)}).join("");
    v.innerHTML=nameHtml+
    "<div class='meta'>"+[c.length_in?c.length_in+" in":"",(c.length_in&&c.ring_gauge)?"× "+c.ring_gauge+" ring":"",c.strength||"",c.origin||"",c.wrapper?c.wrapper+" wrapper":""].filter(Boolean).join(" · ")+(c.rating?" · Rating "+c.rating+(c.rating_source?" ("+esc(c.rating_source)+")":""):"")+"</div>"+
