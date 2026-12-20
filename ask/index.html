@@ -90,7 +90,7 @@ article.qa .a p:last-child{margin-bottom:0}
     </div>
     <form id="askForm">
       <div style="display:flex;gap:10px;align-items:center;background:#fbf6ea;border:2px solid #d8c49a;border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 4px 18px rgba(43,29,16,.10)">
-        <input id="askQ" type="text" required maxlength="1000" autocomplete="off" placeholder="Ask Cubichi anything about cigars and tobacco" aria-label="Your question" style="flex:1;border:0;background:transparent;font-size:18px;color:var(--ink);padding:12px 0;outline:none;font-family:inherit;min-width:0">
+        <textarea id="askQ" required maxlength="4000" rows="1" autocomplete="off" placeholder="Ask Cubichi anything about cigars — or paste a listing or its link" aria-label="Your question" style="flex:1;border:0;background:transparent;font-size:18px;color:var(--ink);padding:12px 0;outline:none;font-family:inherit;min-width:0;resize:none;line-height:1.35"></textarea>
         <button id="askBtn" type="submit" style="background:var(--cigar);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">Ask Cubichi</button>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;padding:0 14px">
@@ -508,6 +508,239 @@ function matchCigar(qt,qraw){
 }
 /*__ASK_MATCHER_END__*/
 
+/*__ASK_PASTE_CLEANER_BEGIN__*/
+/* Paste-a-listing cleaner (Tomás, Dec 20, 2026). A shopper can paste
+   a retailer's listing text or its link into the Ask box. The cleaner
+   sits IN FRONT of the existing matcher and changes nothing about it:
+   the cigar's name is read off the TOP LINE of the paste (Tomás'
+   top-line rule), the size and the pack count found there are set
+   aside and used only to work out the pasted per-stick price, retail
+   furniture is stripped, and the cleaned name goes to matchCigar
+   untouched — the confidence gate decides direct vs candidate list
+   exactly as it does for a typed question, so a cleaned paste can
+   never earn a direct answer the bare name would not. A pasted link
+   is read from its own words (the URL slug); the retailer's page is
+   NEVER fetched. */
+var PASTE_FURNITURE_RE=/\b(add to cart|add to wishlist|special price|our price|sale price|msrp|retail price|list price|you save|savings?|free shipping|free bonus|in stock|out of stock|subscribe (and|&) save|sale ends|reviews?|ratings?)\b/i;
+function tcPastePack(text){
+  var pats=[
+    {re:/\bbox[-\s]*(?:of|-)[-\s]*(\d+)(?:[-\s]*total)?(?:[-\s]*cigars?)?(?!\w)/i,lab:function(n){return 'a box of '+n;}},
+    {re:/\(\s*box\s*\/\s*(\d+)\s*\)/i,lab:function(n){return 'a box of '+n;}},
+    {re:/\bpack[-\s]*of[-\s]*(\d+)\b/i,lab:function(n){return 'a pack of '+n;}},
+    {re:/\bcase[-\s]*of[-\s]*(\d+)\b/i,lab:function(n){return 'a case of '+n;}},
+    {re:/\b(\d+)[-\s]*pack\b/i,lab:function(n){return 'a '+n+'-pack';}},
+    {re:/\b(\d+)pk\b/i,lab:function(n){return 'a '+n+'-pack';}},
+    {re:/\b(\d+)[-\s]*total[-\s]*cigars?\b/i,lab:function(n){return n+' cigars';}}
+  ];
+  var byNum={};
+  pats.forEach(function(p){
+    var g=new RegExp(p.re.source,'gi'), m;
+    while((m=g.exec(String(text)))!==null){
+      var n=parseInt(m[1],10);
+      if(n>0&&!byNum[n]) byNum[n]=p.lab(n);
+    }
+  });
+  var keys=Object.keys(byNum);
+  if(keys.length===1){ var only=parseInt(keys[0],10); return {pack:only,label:byNum[keys[0]]}; }
+  return null; /* no pack read, or two different counts — never guess */
+}
+function tcPastePrice(text){
+  var t=String(text);
+  if(/\$\s?\d[\d,]*\.\d{2}\s*[-–]\s*\$\s?\d/.test(t)) return null; /* a range is not a price */
+  var lab=t.match(/(?:special price|our price|sale price)\s*:?\s*\$\s?([\d,]+\.\d{2})/i);
+  if(lab) return parseFloat(lab[1].replace(/,/g,''));
+  var vals={};
+  t.split(/\r?\n/).forEach(function(line){
+    if(/msrp|retail|list price|you save|savings?|bonus|valued|shipping/i.test(line)) return;
+    var ms=line.match(/\$\s?([\d,]+\.\d{2})/g);
+    if(ms) ms.forEach(function(v){ vals[parseFloat(v.replace(/[$,]/g,''))]=1; });
+  });
+  var keys=Object.keys(vals);
+  if(keys.length===1) return parseFloat(keys[0]);
+  return null;
+}
+function tcCleanNameLine(line){
+  var s=String(line||'');
+  /* A trailing store suffix on a page title ("- Neptune Cigar",
+     "| Famous Cigars") is the shop's name, not the cigar's. */
+  s=s.replace(/\s*[-|–—]\s*(neptune cigar|famous cigars?|famous smoke shop|cigar page|best cigar prices|thompson cigar|cigars international|smoke inn|gotham cigars)\b.*$/i,'');
+  s=s.replace(/\s*\|\s*[^|]*$/,'');
+  /* Set the size aside: 5x52, 5" * 52, 4x49. It never reaches the
+     matcher; the vitola word carries the size identity. */
+  s=s.replace(/\b\d+(?:\.\d+)?\s*["″]?\s*(?:x|\*|×)\s*\d+\b/gi,' ');
+  /* Set the pack count aside the same way: (Box/20), Box of 20,
+     Pack of 5, 5pk, 10-pack, 20 Total Cigars. */
+  s=s.replace(/\(\s*box\s*\/\s*\d+\s*\)/gi,' ');
+  s=s.replace(/\bbox[-\s]*(?:of|-)[-\s]*\d+(?:[-\s]*total)?(?:[-\s]*cigars?)?(?!\w)/gi,' ');
+  s=s.replace(/\bpack[-\s]*of[-\s]*\d+\b/gi,' ');
+  s=s.replace(/\b\d+[-\s]*pack\b/gi,' ');
+  s=s.replace(/\b\d+pk\b/gi,' ');
+  s=s.replace(/\b\d+[-\s]*total[-\s]*cigars?\b/gi,' ');
+  s=s.replace(/\s+(pack|packs|box)$/i,' '); /* a lone trailing pack word, its count already set aside */
+  /* Prices, SKUs and retail furniture words. */
+  s=s.replace(/\$\s?\d[\d,]*\.?\d*/g,' ');
+  s=s.replace(/\bsku\s*:?\s*\S+/gi,' ');
+  s=s.replace(/\bitem\s*#?\s*:?\s*\S+/gi,' ');
+  s=s.replace(new RegExp(PASTE_FURNITURE_RE.source,'gi'),' ');
+  /* "Anniversary Series" files as "Anniversary" — the word Series is
+     retailer decoration on a name, never a distinguishing token. */
+  s=s.replace(/\bseries\b/gi,' ');
+  s=s.replace(/\(\s*\)/g,' '); /* the husk of a set-aside size: (5"x52) leaves ( ) */
+  return s.replace(/\s+/g,' ').replace(/[\s\-|–—]+$/,'').trim();
+}
+/* Whole-page pastes (Tomás, Dec 20, 2026): a shopper may paste a
+   whole page, not one listing. Each listing on the page starts with
+   a name line carrying its size or its pack ("ADVentura Barbarroja's
+   Invasion Robusto (5"x52) - Box of 20"). A line counts as a listing
+   start only when it is short, carries no price of its own, is not a
+   spec or sentence line (those carry ':' or '·' or end in '.'), and
+   still names something after cleaning. */
+var PASTE_SPEC_WORDS={long:1,ring:1,thick:1,packaging:1,length:1,gauge:1,diameter:1,inches:1,inch:1,origin:1,strength:1,shape:1};
+function tcListingStart(line){
+  var s=String(line||'').trim();
+  if(!s||s.length>100) return false;
+  if(/\$\s?\d/.test(s)) return false;
+  if(/[·•:]/.test(s)||/\.$/.test(s)) return false;
+  var hasSize=/\d+(?:\.\d+)?\s*["″]?\s*(?:x|\*|×)\s*\d+/.test(s);
+  var hasPack=/(box|pack|case)[-\s]*(of|-)?[-\s]*\d+|\d+\s*-?\s*pack\b|\d+pk\b/i.test(s);
+  if(!hasSize&&!hasPack) return false;
+  var cleaned=tcCleanNameLine(s);
+  if(!cleaned) return false;
+  var tk=cleaned.toLowerCase().split(/\s+/);
+  if(tk.length<2) return false;
+  if(tk.every(function(w){return PASTE_SPEC_WORDS[w];})) return false;
+  return true;
+}
+function tcSplitListings(lines){
+  var starts=[];
+  lines.forEach(function(line,i){ if(tcListingStart(line)) starts.push(i); });
+  if(!starts.length) return null;
+  var out=starts.map(function(si,k){
+    var end=(k+1<starts.length)?starts[k+1]:lines.length;
+    var block=lines.slice(si,end).join('\n');
+    var price=tcPastePrice(block);
+    var pk=tcPastePack(block);
+    var pack=pk?pk.pack:null, label=pk?pk.label:null;
+    if(pack===null&&price!==null&&/\bsingle\b/i.test(block)){ pack=1; label='a single cigar'; }
+    return {name:tcCleanNameLine(lines[si]),pack:pack,packLabel:label,price:price,
+      perStick:(price!==null&&pack)?(price/pack):null,isLink:false,url:null};
+  }).filter(function(x){return x.name;});
+  return out.length?out:null;
+}
+function tcNameFromSlug(url){
+  var path=String(url);
+  try{ path=new URL(url).pathname; }catch(e){ path=path.replace(/^https?:\/\/[^\/]+/i,''); }
+  var segs=path.split('/').filter(function(x){return x;});
+  if(!segs.length) return '';
+  var last=segs[segs.length-1].replace(/\.[a-z0-9]+$/i,'');
+  var tk=last.split(/[-_]+/).filter(function(x){return x;});
+  /* A last segment with no real word in it is a product code
+     (AMA-PM-1035): the name lives in the segment before it. */
+  if(!tk.some(function(w){return /^[a-z]{4,}$/i.test(w);})&&segs.length>1){
+    last=segs[segs.length-2];
+    tk=last.split(/[-_]+/).filter(function(x){return x;});
+  }
+  /* Famous-style template "<name>-cigars-<wrapper>-<pack>": the
+     cigar's name ends at the "cigars" marker when everything after
+     it is wrapper or pack words. */
+  var ci=tk.indexOf('cigars'); if(ci<0) ci=tk.indexOf('cigar');
+  if(ci>=0){
+    var tail=tk.slice(ci+1);
+    var tailOk=tail.length&&tail.every(function(w){return WRAPPER_TOKENS[w.toLowerCase()]||/^(box|pack|case|of|pk|\d+)$/i.test(w);});
+    if(tailOk) tk=tk.slice(0,ci);
+  }
+  var out=[];
+  for(var i=0;i<tk.length;i++){
+    var w=tk[i];
+    if(/^\d+$/.test(w)){
+      if(w.length>=3){ if(!(i===tk.length-1&&tk.length>3)) out.push(w); continue; }
+      if(tk[i-1]==='no'){ out.push(w); }
+      continue; /* small stray digits are size remnants (6--54) or codes */
+    }
+    out.push(w);
+  }
+  return tcCleanNameLine(out.join(' '));
+}
+function tcCleanPaste(raw){
+  var text=String(raw||'');
+  var trimmed=text.trim();
+  if(!trimmed) return null;
+  if(/\?/.test(trimmed)) return null; /* a question, not a listing */
+  var lines=trimmed.split(/\r?\n/).map(function(s){return s.trim();}).filter(function(s){return s;});
+  var urlM=trimmed.match(/https?:\/\/[^\s]+/i);
+  if(urlM&&lines.length===1&&trimmed.replace(urlM[0],'').trim().length===0){
+    var url=urlM[0];
+    var pkL=tcPastePack(url);
+    var nmL=tcNameFromSlug(url);
+    if(!nmL) return null;
+    return {name:nmL,pack:pkL?pkL.pack:null,packLabel:pkL?pkL.label:null,price:null,perStick:null,isLink:true,url:url};
+  }
+  /* Whole-page paste: two or more listings ride back as a list and
+     the shopper picks one — no listing is answered before the tap.
+     Exactly one listing found is answered as a single paste. */
+  var listings=tcSplitListings(lines);
+  if(listings&&listings.length>=2) return {multi:listings};
+  if(listings&&listings.length===1) return listings[0];
+  var price=tcPastePrice(text);
+  var pk=tcPastePack(text);
+  var looksListing=(lines.length>=2&&(price!==null||pk||PASTE_FURNITURE_RE.test(text)))
+    ||(lines.length===1&&price!==null&&!!pk);
+  if(!looksListing) return null;
+  var name=tcCleanNameLine(lines[0]); /* the top line is the name */
+  if(!name) return null;
+  var pack=pk?pk.pack:null, label=pk?pk.label:null;
+  if(pack===null&&price!==null&&/\bsingle\b/i.test(text)){ pack=1; label='a single cigar'; }
+  return {name:name,pack:pack,packLabel:label,price:price,
+    perStick:(price!==null&&pack)?(price/pack):null,isLink:false,url:null};
+}
+/*__ASK_PASTE_CLEANER_END__*/
+  function pastedLine(p){
+    if(p.price!==null&&p.pack){
+      return '<p style="margin:6px 0 0">Your pasted listing: <strong>'+money(p.price)+'</strong> for '+esc(p.packLabel||(p.pack+' cigars'))+' — <strong>'+money(p.perStick)+'</strong> per stick.</p>';
+    }
+    if(p.price!==null) return '<p style="margin:6px 0 0">Your pasted listing: <strong>'+money(p.price)+'</strong> (no pack size read from it, so no per-stick price).</p>';
+    if(p.pack) return '<p style="margin:6px 0 0">Your pasted listing is for '+esc(p.packLabel||(p.pack+' cigars'))+'; no price was read from it.</p>';
+    return '';
+  }
+  /* A pasted cigar we do not carry is logged like a scanner miss:
+     the same Worker /miss store the scanner reports to, in the same
+     field shape it already stores (brand, line, vitola, code, member,
+     mode, matched, build). No Worker change: the store keeps exactly
+     those fields, so the pasted price itself cannot ride along — it
+     stays in the question bank through logToInbox, which fires on
+     every submit. */
+  function tcLogPasteMiss(p){
+    try{
+      var tk=p.name.split(/\s+/).filter(function(x){return x;});
+      var vitola='';
+      if(tk.length>1&&isSizeToken(tk[tk.length-1].toLowerCase())) vitola=tk.pop();
+      var brand=tk.length?tk[0]:'';
+      var line=tk.slice(1).join(' ');
+      var email=(document.getElementById('askEmail').value||'').trim();
+      fetch('https://trustedcigar-band-vision.gregoriodigital.workers.dev/miss',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({brand:brand,line:line,vitola:vitola,code:'',member:email,mode:'paste',matched:0,build:'2026-12-20-ask-paste'})}).catch(function(){});
+    }catch(e){}
+  }
+  /* One cleaned listing through the normal flow: the same confidence
+     gate a typed question faces, our dated prices beside the pasted
+     per-stick. Used by the single-paste path and by each button of a
+     whole-page paste. */
+  function runPasteListing(p){
+    var pThink=addTito('Cubichi is checking that listing against the prices on record...');
+    loadDB().then(function(){
+      var pm=matchCigar(toks(p.name),p.name);
+      if(pm&&pm.kind==='direct'){
+        pThink.firstChild.innerHTML=cigarAnswer(pm.rec,p.name,pastedLine(p));
+        addCatalogueLink(pThink,pm.rec);
+      } else if(pm&&pm.kind==='candidates'){
+        pThink.firstChild.innerHTML=pastedLine(p)+candidateAnswer(pm.list);
+      } else {
+        tcLogPasteMiss(p);
+        pThink.firstChild.innerHTML='That cigar is not in our price index yet. Your listing is logged, and we are hunting for its price.'+pastedLine(p);
+      }
+      log.scrollTop=log.scrollHeight;
+    });
+  }
+
   function tcVerDate(ts){var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];var p=String(ts||"").slice(0,10).split("-");if(p.length!==3)return esc(String(ts||"").slice(0,10));return m[parseInt(p[1],10)-1]+" "+parseInt(p[2],10)+", "+p[0]}
   function tcAgeDays(ts){var p=String(ts||"").slice(0,10).split("-");if(p.length!==3)return 99999;var d=Date.UTC(+p[0],+p[1]-1,+p[2]);var q=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("/");var now=Date.UTC(+q[2],+q[0]-1,+q[1]);return Math.round((now-d)/86400000)}
   function tcIsVerified(p){return !!(p&&(p.tier==="verified"||p.verified===true)&&tcAgeDays(p.checked_at)<=14)}
@@ -562,7 +795,7 @@ function matchCigar(qt,qraw){
     }).join('');
     return 'Cubichi found a few that fit \u2014 pick yours:'+items;
   }
-  function cigarAnswer(rec,qraw){
+  function cigarAnswer(rec,qraw,midHTML){
     var name='<strong>'+esc(rec._name)+'</strong>';
     var bits=[];
     if(rec.rating) bits.push('Rated <strong>'+esc(String(rec.rating))+'</strong>'+(rec.rating_source?' by '+esc(rec.rating_source):''));
@@ -573,7 +806,7 @@ function matchCigar(qt,qraw){
     var body=bits.length?'<p style="margin:6px 0 0">'+bits.join('. ')+'.</p>':'';
     var notes='';
     if(rec.notes&&/\b(taste|flavor|notes|like)\b/i.test(qraw)) notes='<p style="margin:6px 0 0">'+esc(rec.notes)+'</p>';
-    return head+body+notes+priceHTML(rec);
+    return head+body+notes+(midHTML||'')+priceHTML(rec);
   }
   function logToInbox(q){
     try{
@@ -590,6 +823,11 @@ function matchCigar(qt,qraw){
   if(window.requestIdleCallback){ requestIdleCallback(function(){ loadDB(); },{timeout:4000}); }
   else { setTimeout(function(){ loadDB(); },1800); }
   var lastLog=0;
+  /* The box is a textarea so a pasted listing keeps its lines (the
+     cleaner's top-line rule needs them); Enter still submits. */
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); if(form.requestSubmit) form.requestSubmit(); }
+  });
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     var q=input.value.trim();
@@ -608,6 +846,30 @@ function matchCigar(qt,qraw){
     if(!/\b(cigar|tobacco|humidor|smoke|smoking|leaf|wrapper|maduro|connecticut|robusto|toro|churchill|corona|lancero|torpedo|gordo|nicaragua|honduras|dominican|habano|broadleaf|oscuro|vitola|band|ash|draw|burn|aging|age|cellar|factory|brand|roll|blend|strength|flavor|taste|price|rating|rated)\b/.test(low)&&/\b(homework|essay|code|coding|python|javascript|weather|stock market|election|recipe|math|translate|poem|song lyrics)\b/.test(low)){
       addTito(esc(DECLINE)); return;
     }
+    /* Paste-a-listing path (Dec 20, 2026): a pasted listing or link
+       is cleaned and matched by name; the gate is the same one a
+       typed question faces. A paste that matches nothing is logged
+       like a scanner miss and answered here — it never goes to the
+       model path carrying a retailer's price. */
+    var paste=tcCleanPaste(q);
+    if(paste&&paste.multi){
+      /* Whole-page paste: a "Which cigar?" list, one button per
+         listing, each carrying its cleaned name and pasted per-stick
+         price. Nothing is answered until the shopper taps. */
+      var mThink=addTito('That paste holds more than one listing. Which cigar?');
+      var mBox=mThink.firstChild;
+      paste.multi.forEach(function(item){
+        var b=document.createElement('button');
+        b.type='button';
+        b.style.cssText='display:block;width:100%;text-align:left;margin:8px 0 0;background:#fff;border:1px solid #d8a94e;border-radius:12px;padding:10px 14px;font-size:16px;font-family:inherit;color:var(--ink);cursor:pointer';
+        b.textContent=item.name+(item.perStick!==null?' — your listing: '+money(item.perStick)+' per stick':'');
+        b.addEventListener('click',function(){ runPasteListing(item); });
+        mBox.appendChild(b);
+      });
+      log.scrollTop=log.scrollHeight;
+      return;
+    }
+    if(paste){ runPasteListing(paste); return; }
     var qt=toks(q);
     /* Intent gate (Nov 16, 2026): a troubleshooting or experience question about a
        named cigar is a smoking question, not a price lookup. When the question
