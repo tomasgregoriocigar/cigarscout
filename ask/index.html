@@ -568,6 +568,13 @@ function matchCigar(qt,qraw){
    is read from its own words (the URL slug); the retailer's page is
    NEVER fetched. */
 var PASTE_FURNITURE_RE=/\b(add to cart|add to wishlist|special price|our price|sale price|msrp|retail price|list price|you save|savings?|free shipping|free bonus|in stock|out of stock|subscribe (and|&) save|sale ends|reviews?|ratings?)\b/i;
+/* Size forms a shop prints (FIX 3): plain (5x52, 5" * 52, 5.0" x 52)
+   and the fraction forms Neptune uses — 6"1/2 * 58, 5"3/4 * 47,
+   6 5/8 x 48. The fraction forms must be consumed whole: a pattern
+   that stops at the whole number leaves "6"1/" standing in the name
+   and the cigar matches nothing. */
+var PASTE_SIZE_RE=/(?<![A-Za-z])(?:\d+(?:\.\d+)?\s*["″]\s*\d+\s*\/\s*\d+\s*(?:x|\*|×)\s*\d+|\d+\s+\d+\s*\/\s*\d+\s*(?:x|\*|×)\s*\d+|\d+(?:\.\d+)?\s*["″]?\s*(?:x|\*|×)\s*\d+)/gi;
+var PASTE_SIZE_TEST=new RegExp(PASTE_SIZE_RE.source);
 function tcPastePack(text){
   var pats=[
     {re:/\bbox[-\s]*(?:of|-)[-\s]*(\d+)(?:[-\s]*total)?(?:[-\s]*cigars?)?(?!\w)/i,lab:function(n){return 'a box of '+n;}},
@@ -575,6 +582,7 @@ function tcPastePack(text){
     {re:/\bpack[-\s]*of[-\s]*(\d+)\b/i,lab:function(n){return 'a pack of '+n;}},
     {re:/\bcase[-\s]*of[-\s]*(\d+)\b/i,lab:function(n){return 'a case of '+n;}},
     {re:/\b(\d+)[-\s]*pack\b/i,lab:function(n){return 'a '+n+'-pack';}},
+    {re:/\b(\d+)\s*ct\b/i,lab:function(n){return 'a box of '+n;}},
     {re:/\b(\d+)pk\b/i,lab:function(n){return 'a '+n+'-pack';}},
     {re:/\b(\d+)[-\s]*total[-\s]*cigars?\b/i,lab:function(n){return n+' cigars';}}
   ];
@@ -590,16 +598,32 @@ function tcPastePack(text){
   if(keys.length===1){ var only=parseInt(keys[0],10); return {pack:only,label:byNum[keys[0]]}; }
   return null; /* no pack read, or two different counts — never guess */
 }
+/* One line, one candidate price (FIX 1): when a price line carries
+   two prices, one is the sale price and the other is the struck-out
+   original, and a text copy loses the strike-through. The struck
+   price is always the higher one, so the LOWER of the two is the
+   price. Neptune prints the struck price first on the box line and
+   second on the single line, so neither "first" nor "last" is safe
+   — only the lower is. A wrong pasted price is a wrong answer. */
+function tcLinePrice(line){
+  var ms=String(line).match(/\$\s?([\d,]+\.\d{2})/g);
+  if(!ms) return null;
+  var vals=ms.map(function(v){ return parseFloat(v.replace(/[$,]/g,'')); });
+  return Math.min.apply(null,vals);
+}
 function tcPastePrice(text){
   var t=String(text);
   if(/\$\s?\d[\d,]*\.\d{2}\s*[-–]\s*\$\s?\d/.test(t)) return null; /* a range is not a price */
-  var lab=t.match(/(?:special price|our price|sale price)\s*:?\s*\$\s?([\d,]+\.\d{2})/i);
-  if(lab) return parseFloat(lab[1].replace(/,/g,''));
+  var lab=t.match(/(?:special price|our price|sale price)\s*:?\s*((?:\$\s?[\d,]+\.\d{2}\s*){1,2})/i);
+  if(lab){
+    var lv=lab[1].match(/\$\s?([\d,]+\.\d{2})/g).map(function(v){ return parseFloat(v.replace(/[$,]/g,'')); });
+    return Math.min.apply(null,lv);
+  }
   var vals={};
   t.split(/\r?\n/).forEach(function(line){
     if(/msrp|retail|list price|you save|savings?|bonus|valued|shipping/i.test(line)) return;
-    var ms=line.match(/\$\s?([\d,]+\.\d{2})/g);
-    if(ms) ms.forEach(function(v){ vals[parseFloat(v.replace(/[$,]/g,''))]=1; });
+    var v=tcLinePrice(line);
+    if(v!==null) vals[v]=1;
   });
   var keys=Object.keys(vals);
   if(keys.length===1) return parseFloat(keys[0]);
@@ -611,9 +635,10 @@ function tcCleanNameLine(line){
      "| Famous Cigars") is the shop's name, not the cigar's. */
   s=s.replace(/\s*[-|–—]\s*(neptune cigar|famous cigars?|famous smoke shop|cigar page|best cigar prices|thompson cigar|cigars international|smoke inn|gotham cigars)\b.*$/i,'');
   s=s.replace(/\s*\|\s*[^|]*$/,'');
-  /* Set the size aside: 5x52, 5" * 52, 4x49. It never reaches the
-     matcher; the vitola word carries the size identity. */
-  s=s.replace(/\b\d+(?:\.\d+)?\s*["″]?\s*(?:x|\*|×)\s*\d+\b/gi,' ');
+  /* Set the size aside: 5x52, 5" * 52, 4x49, and the fraction
+     forms (FIX 3). It never reaches the matcher; the vitola word
+     carries the size identity. */
+  s=s.replace(PASTE_SIZE_RE,' ');
   /* Set the pack count aside the same way: (Box/20), Box of 20,
      Pack of 5, 5pk, 10-pack, 20 Total Cigars. */
   s=s.replace(/\(\s*box\s*\/\s*\d+\s*\)/gi,' ');
@@ -621,6 +646,7 @@ function tcCleanNameLine(line){
   s=s.replace(/\bpack[-\s]*of[-\s]*\d+\b/gi,' ');
   s=s.replace(/\b\d+[-\s]*pack\b/gi,' ');
   s=s.replace(/\b\d+pk\b/gi,' ');
+  s=s.replace(/\b\d+\s*ct\b/gi,' ');
   s=s.replace(/\b\d+[-\s]*total[-\s]*cigars?\b/gi,' ');
   s=s.replace(/\s+(pack|packs|box)$/i,' '); /* a lone trailing pack word, its count already set aside */
   /* Prices, SKUs and retail furniture words. */
@@ -647,7 +673,7 @@ function tcListingStart(line){
   if(!s||s.length>100) return false;
   if(/\$\s?\d/.test(s)) return false;
   if(/[·•:]/.test(s)||/\.$/.test(s)) return false;
-  var hasSize=/\d+(?:\.\d+)?\s*["″]?\s*(?:x|\*|×)\s*\d+/.test(s);
+  var hasSize=PASTE_SIZE_TEST.test(s);
   var hasPack=/(box|pack|case)[-\s]*(of|-)?[-\s]*\d+|\d+\s*-?\s*pack\b|\d+pk\b/i.test(s);
   if(!hasSize&&!hasPack) return false;
   var cleaned=tcCleanNameLine(s);
@@ -702,9 +728,16 @@ function tcNameFromSlug(url){
   for(var i=0;i<tk.length;i++){
     var w=tk[i];
     if(/^\d+$/.test(w)){
-      if(w.length>=3){ if(!(i===tk.length-1&&tk.length>3)) out.push(w); continue; }
-      if(tk[i-1]==='no'){ out.push(w); }
-      continue; /* small stray digits are size remnants (6--54) or codes */
+      /* A number that sits INSIDE the name is part of the cigar
+         (FIX 5): "ashton-esg-24-year-salute" is the 24 Year Salute,
+         and dropping the 24 leads the list with the 20 Year Salute,
+         a different cigar. Drop only trailing numbers: a size pair
+         at the end (…-6-54) and a lone trailing size remnant or
+         product code. A "no <number>" pair keeps its number. */
+      if(tk[i-1]==='no'){ out.push(w); continue; }
+      if(i===tk.length-1) continue; /* trailing: size remnant or product code */
+      if(/^\d+$/.test(tk[i+1]||'')) continue; /* first half of a trailing size pair */
+      out.push(w); continue; /* inside the name: it stays */
     }
     out.push(w);
   }
@@ -717,17 +750,61 @@ function tcNameFromSlug(url){
    price range, unequal counts, a repeated pack) returns null and
    the listing falls back to the single read, which itself refuses
    to guess between two counts. */
+/* Pack sections: Neptune lays a product page out as one section
+   per pack ("BOX OF 45" ... "PACK OF 5"), each with its own price
+   line — and a sold-out section carries no price at all. Pair each
+   section's price with its own pack; a section with no price
+   simply does not pair. Returns null when the page is not laid
+   out in sections, so the flat pairing below gets its turn. */
+function tcSectionPairs(t){
+  var lines=String(t).split(/\r?\n/);
+  var secs=[], cur=null;
+  lines.forEach(function(l){
+    var s=l.trim();
+    var pm=s.match(/^(?:box|pack|case)\s+(?:of\s+)?(\d+)\b/i)||s.match(/^(\d+)\s*ct\b/i)||s.match(/^(\d+)\s*pack\b/i);
+    var isSingle=/^single\b/i.test(s);
+    if(pm||isSingle){ cur={pack:pm?parseInt(pm[1],10):1,price:null}; secs.push(cur); }
+    if(cur&&cur.price===null){
+      if(/msrp|retail|list price|you save|savings?|bonus|valued/i.test(s)) return;
+      var v=tcLinePrice(s);
+      if(v!==null) cur.price=v;
+    }
+  });
+  if(secs.length<2) return null;
+  var seen={}, priced=[];
+  for(var i=0;i<secs.length;i++){
+    if(!(secs[i].pack>0)||seen[secs[i].pack]) return null;
+    seen[secs[i].pack]=1;
+    if(secs[i].price!==null) priced.push({pack:secs[i].pack,price:secs[i].price,perStick:secs[i].price/secs[i].pack});
+  }
+  return priced.length?priced:null;
+}
 function tcPastePairs(block){
   var t=String(block);
   if(/\$\s?\d[\d,]*\.\d{2}\s*[-\u2013]\s*\$\s?\d/.test(t)) return null; /* a range pairs with nothing */
+  var secPairs=tcSectionPairs(t);
+  if(secPairs) return secPairs;
   var packs=[], prices=[], m;
-  var packRe=/\b(?:box|pack|case)[-\s]*(?:of|-)[-\s]*(\d+)\b|\b(\d+)[-\s]*pack\b|\b(\d+)pk\b|\(\s*box\s*\/\s*(\d+)\s*\)/gi;
-  while((m=packRe.exec(t))!==null){ var n=parseInt(m[1]||m[2]||m[3]||m[4],10); if(n>0) packs.push(n); }
+  /* Pack forms (FIX 6): "Box of 20", "8ct Box", "25ct Box", "5 Pack",
+     "10pk", "(Box/20)" — and a "Single" option is a pack of 1, so a
+     page offering box / pack / single pairs all three. */
+  var packRe=/\b(?:box|pack|case)[-\s]*(?:of|-)[-\s]*(\d+)\b|\b(\d+)\s*ct\b|\b(\d+)[-\s]*pack\b|\b(\d+)pk\b|\(\s*box\s*\/\s*(\d+)\s*\)|\bsingle\b/gi;
+  while((m=packRe.exec(t))!==null){
+    if(/^single$/i.test(m[0])){ packs.push(1); continue; }
+    var n=parseInt(m[1]||m[2]||m[3]||m[4]||m[5],10); if(n>0) packs.push(n);
+  }
   var priceRe=/\$\s?([\d,]+\.\d{2})/g;
   while((m=priceRe.exec(t))!==null){
     var ls=t.lastIndexOf('\n',m.index)+1, le=t.indexOf('\n',m.index); if(le<0) le=t.length;
-    if(/msrp|retail|list price|you save|savings?|bonus|valued/i.test(t.slice(ls,le))) continue;
-    prices.push(parseFloat(m[1].replace(/,/g,'')));
+    var lineText=t.slice(ls,le);
+    if(/msrp|retail|list price|you save|savings?|bonus|valued/i.test(lineText)) continue;
+    /* FIX 1: a line carrying two prices is a struck original beside
+       the sale price; the lower is the line's one candidate price,
+       and the rest of the line is consumed so the struck price can
+       never pair with another pack. */
+    var lv=tcLinePrice(lineText);
+    if(lv!==null) prices.push(lv);
+    priceRe.lastIndex=le;
   }
   if(packs.length<2||packs.length!==prices.length) return null;
   var seen={}, out=[];
@@ -754,7 +831,7 @@ function tcPasteFlags(block){
    shops the catalogue carries prices for; any other named shop is
    shown as the shopper's own price source and logged (tcLogRetailer). */
 var PASTE_TRACKED_RETAILERS={'cigar page':1,'neptune cigar':1,'famous smoke shop':1,'best cigar prices':1,'thompson cigar':1,'cigars international':1,'smoke inn':1,'gotham cigars':1,'bnb tobacco':1,'gt cigars':1,'i heart cigars':1,'the cigar store':1};
-var PASTE_HOST_RETAILERS={'cigarpage.com':'Cigar Page','neptunecigar.com':'Neptune Cigar','famous-smoke.com':'Famous Smoke Shop','bestcigarprices.com':'Best Cigar Prices','thompsoncigar.com':'Thompson Cigar','cigarsinternational.com':'Cigars International','smokeinn.com':'Smoke Inn','gothamcigars.com':'Gotham Cigars'};
+var PASTE_HOST_RETAILERS={'cigarpage.com':'Cigar Page','neptunecigar.com':'Neptune Cigar','famous-smoke.com':'Famous Smoke Shop','bestcigarprices.com':'Best Cigar Prices','thompsoncigar.com':'Thompson Cigar','cigarsinternational.com':'Cigars International','smokeinn.com':'Smoke Inn','gothamcigars.com':'Gotham Cigars','foxcigar.com':'Fox Cigar'};
 function tcPasteRetailer(text,url){
   if(url){
     var host='';
@@ -782,26 +859,130 @@ function tcApplyFlags(item,block,retailer){
   if(retailer){ item.retailer=retailer; if(!PASTE_TRACKED_RETAILERS[retailer.toLowerCase()]) item.retailerUntracked=true; }
   return item;
 }
+/* A sampler contents line, cleaned for the matcher (FIX 2): the
+   leading quantity ("5 - ") and the trailing rating ("- 96-rated")
+   are the shop's furniture, not the cigar's name. Left in, they
+   made carried cigars answer "not in our price index yet" — a
+   wrong answer. The size in parentheses is set aside by the name
+   cleaner, as always. */
+function tcCleanComponentName(line){
+  var s=String(line||'');
+  s=s.replace(/^\s*\d+\s*[-–—]\s*/,'');
+  s=s.replace(/\s*[-–—]\s*\d+\s*-\s*rated\s*$/i,'');
+  s=s.replace(/\s+[-–—]\s*\d+\s*rated\s*$/i,'');
+  return tcCleanNameLine(s);
+}
+/* A sampler paste (FIX 2): the paste names a sampler and lists what
+   it includes. The sampler's own price is never compared — the
+   answer is its cigars, cleaned, as a pick list. */
+function tcSamplerItem(lines){
+  var incIdx=-1, titleIdx=-1;
+  lines.forEach(function(l,i){
+    if(incIdx<0&&/\bincludes\s*:/i.test(l)) incIdx=i;
+    if(titleIdx<0&&/\bsampler\b/i.test(l)&&!/\bincludes\s*:/i.test(l)) titleIdx=i;
+  });
+  if(incIdx<0||titleIdx<0) return null;
+  var comps=[];
+  for(var i=incIdx+1;i<lines.length;i++){
+    if(/^\s*\d+\s*[-–—]\s*\S/.test(lines[i])){
+      var c=tcCleanComponentName(lines[i]);
+      if(c) comps.push(c);
+    }
+  }
+  if(!comps.length) return null;
+  var item={name:tcCleanNameLine(lines[titleIdx])||'Sampler',pack:null,packLabel:null,price:null,perStick:null,isLink:false,url:null,sampler:true,components:comps};
+  return tcApplyFlags(item,lines.join('\n'),tcPasteRetailer(lines.join('\n'),null));
+}
+/* A shop's list page pastes as cards (FIX 6): a bare name line with
+   no size and no pack, followed by its price or price range. The
+   listing splitter cannot see such cards; two or more of them are
+   a "Which cigar?" list. A card's range is not a pack price — the
+   last range on the card is the live one (an earlier range is the
+   struck pre-sale range, which a text copy keeps). */
+function tcCardListings(lines){
+  var starts=[];
+  lines.forEach(function(line,i){
+    var s=line.trim();
+    if(!s||s.length>100) return;
+    if(/\$\s?\d/.test(s)) return;
+    if(/[:·•]/.test(s)||/\.$/.test(s)) return;
+    if(/^(showing|sort by|filters?|results|best sellers)\b/i.test(s)) return;
+    var cleaned=tcCleanNameLine(s);
+    if(!cleaned) return;
+    var tk=cleaned.toLowerCase().split(/\s+/);
+    if(tk.length<2) return;
+    if(tk.every(function(w){return PASTE_SPEC_WORDS[w];})) return;
+    var nxt=lines[i+1]||'';
+    if(!/\$\s?\d/.test(nxt)) return;
+    starts.push(i);
+  });
+  if(!starts.length) return null;
+  var out=starts.map(function(si,k){
+    var end=(k+1<starts.length)?starts[k+1]:lines.length;
+    var block=lines.slice(si,end).join('\n');
+    var item={name:tcCleanNameLine(lines[si]),pack:null,packLabel:null,price:null,perStick:null,isLink:false,url:null};
+    var ranges=[], m;
+    var rRe=/\$\s?([\d,]+\.\d{2})\s*[-–—]\s*\$\s?([\d,]+\.\d{2})/g;
+    while((m=rRe.exec(block))!==null){ ranges.push([parseFloat(m[1].replace(/,/g,'')),parseFloat(m[2].replace(/,/g,''))]); }
+    var pairs=tcPastePairs(block);
+    if(pairs){ item.variants=pairs; }
+    else if(ranges.length){ var r=ranges[ranges.length-1]; item.priceRange=r; }
+    else { var v=tcPastePrice(block); if(v!==null) item.price=v; }
+    return tcApplyFlags(item,block,tcPasteRetailer(block,null));
+  }).filter(function(x){return x.name&&(x.price!==null||x.priceRange||(x.variants&&x.variants.length));});
+  return out.length?out:null;
+}
+/* Redirect wrappers (FIX 4): a link shared from a phone often
+   arrives wrapped — google.com/url?q=<the real link>&source=... —
+   and the real link rides in a query parameter, sometimes itself
+   carrying a query. Unwrap to the target before anything reads
+   the slug or the host. */
+function tcUnwrapUrl(u){
+  var url=String(u||'');
+  for(var hop=0;hop<3;hop++){
+    var m=url.match(/[?&](?:q|url|u|target|dest)=([^&]+)/i);
+    if(!m) break;
+    var dec=m[1];
+    try{ dec=decodeURIComponent(dec); }catch(e){}
+    if(!/^https?:\/\//i.test(dec)) break;
+    url=dec;
+  }
+  return url;
+}
 function tcCleanPaste(raw){
   var text=String(raw||'');
   var trimmed=text.trim();
   if(!trimmed) return null;
-  if(/\?/.test(trimmed)) return null; /* a question, not a listing */
   var lines=trimmed.split(/\r?\n/).map(function(s){return s.trim();}).filter(function(s){return s;});
+  /* Link check FIRST (FIX 4): a shared link often carries a query
+     string, and the "?" question check used to reject it as a
+     question before the link check ever ran. A paste that is only
+     a link is a listing link, query or not. */
   var urlM=trimmed.match(/https?:\/\/[^\s]+/i);
-  if(urlM&&lines.length===1&&trimmed.replace(urlM[0],'').trim().length===0){
-    var url=urlM[0];
+  if(urlM&&trimmed.replace(urlM[0],'').trim().length===0){
+    var url=tcUnwrapUrl(urlM[0]);
     var pkL=tcPastePack(url);
     var nmL=tcNameFromSlug(url);
     if(!nmL) return null;
     return tcApplyFlags({name:nmL,pack:pkL?pkL.pack:null,packLabel:pkL?pkL.label:null,price:null,perStick:null,isLink:true,url:url},'',tcPasteRetailer('',url));
   }
+  if(/\?/.test(trimmed)) return null; /* a question, not a listing */
+  /* Sampler paste (FIX 2): its cigars are offered, its price is
+     never compared. */
+  var samp=tcSamplerItem(lines);
+  if(samp) return samp;
   /* Whole-page paste: two or more listings ride back as a list and
      the shopper picks one — no listing is answered before the tap.
      Exactly one listing found is answered as a single paste. */
   var listings=tcSplitListings(lines);
   if(listings&&listings.length>=2) return {multi:listings};
   if(listings&&listings.length===1) return listings[0];
+  /* Card-list page (FIX 6): bare name cards with prices or ranges.
+     Two or more cards only — a single card-shaped paste is one
+     product page, and the single read below (with its pack
+     sections) owns it. */
+  var cards=tcCardListings(lines);
+  if(cards&&cards.length>=2) return {multi:cards};
   var price=tcPastePrice(text);
   var pk=tcPastePack(text);
   var looksListing=(lines.length>=2&&(price!==null||pk||PASTE_FURNITURE_RE.test(text)))
@@ -849,7 +1030,7 @@ function tcListingFromRead(l,retailer){
   if(l.as_low_as){ item.asLowAs=true; item.perStick=null; item.variants=null; }
   if(l.sampler){
     item.sampler=true; item.price=null; item.perStick=null; item.variants=null;
-    item.components=(Array.isArray(l.components)?l.components:[]).filter(function(c){return typeof c==='string'&&c.trim();}).map(function(c){return tcCleanNameLine(c)||c;});
+    item.components=(Array.isArray(l.components)?l.components:[]).filter(function(c){return typeof c==='string'&&c.trim();}).map(function(c){return tcCleanComponentName(c)||c;});
   }
   if(retailer){ item.retailer=retailer; if(!PASTE_TRACKED_RETAILERS[String(retailer).toLowerCase()]) item.retailerUntracked=true; }
   return item;
