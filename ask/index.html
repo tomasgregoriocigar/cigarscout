@@ -295,11 +295,12 @@ function isSizeToken(w){ return !!SIZE_TOKENS[w]||/^\d{3,}$/.test(w); }
      condition still has to hold for a direct answer. */
 var ROMAN_NUM={ii:'2',iii:'3',iv:'4',vi:'6',vii:'7',viii:'8',ix:'9',xi:'11',xii:'12',xiii:'13',xiv:'14',xv:'15',xvi:'16',xvii:'17',xviii:'18',xix:'19',xx:'20'};
 function canonTok(w){ if(ROMAN_NUM[w]) return ROMAN_NUM[w]; if(w==='doble') return 'double'; return w; }
-/* "doble" was already a size token in this matcher (the Doble
-   Corona); its canonical form keeps that status, or filings like
-   the Preferido lose the size signal their own name used to give
-   the confidence gate. */
-SIZE_TOKENS['double']=1;
+/* "doble" and "double" are the same word for matching, but neither
+   one pins a size: "Double" inside a line name (Double Broadleaf,
+   Double Connecticut, Double Ligero) is part of the line's name,
+   not a vitola, and counting it as a size token let a bare line
+   name through the confidence gate to one specific cigar
+   (Claude's check of head 5359f5ce, Dec 20, 2026). */
 function canonToks(arr){ return dedupeTokens(arr.map(canonTok)); }
 var TOKEN_INDEX={};
 var BRAND_OWNERS={};
