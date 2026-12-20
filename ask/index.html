@@ -91,6 +91,8 @@ article.qa .a p:last-child{margin-bottom:0}
     <form id="askForm">
       <div style="display:flex;gap:10px;align-items:center;background:#fbf6ea;border:2px solid #d8c49a;border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 4px 18px rgba(43,29,16,.10)">
         <textarea id="askQ" required maxlength="4000" rows="1" autocomplete="off" placeholder="Ask Cubichi anything about cigars — or paste a listing or its link" aria-label="Your question" style="flex:1;border:0;background:transparent;font-size:18px;color:var(--ink);padding:12px 0;outline:none;font-family:inherit;min-width:0;resize:none;line-height:1.35"></textarea>
+        <button id="askShotBtn" type="button" title="Send a screenshot of a listing" style="background:transparent;color:var(--cigar);border:1px solid var(--cigar);border-radius:999px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">Screenshot</button>
+        <input id="askShot" type="file" accept="image/*" style="display:none">
         <button id="askBtn" type="submit" style="background:var(--cigar);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">Ask Cubichi</button>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;padding:0 14px">
@@ -178,6 +180,22 @@ if("serviceWorker" in navigator){
 (function(){
   var log=document.getElementById('askLog');
   var form=document.getElementById('askForm');
+  /* Screenshot intake wiring (Dec 20, 2026): the button opens the
+     photo picker; an image pasted into the box is read the same way. */
+  var shotBtn=document.getElementById('askShotBtn');
+  var shotInput=document.getElementById('askShot');
+  if(shotBtn&&shotInput){
+    shotBtn.addEventListener('click',function(){ shotInput.click(); });
+    shotInput.addEventListener('change',function(){
+      if(shotInput.files&&shotInput.files[0]) tcReadScreenshot(shotInput.files[0]);
+      shotInput.value='';
+    });
+  }
+  var askQEl=document.getElementById('askQ');
+  if(askQEl) askQEl.addEventListener('paste',function(ev){
+    var files=ev.clipboardData&&ev.clipboardData.files;
+    if(files&&files.length&&/^image\//.test(files[0].type||'')){ ev.preventDefault(); tcReadScreenshot(files[0]); }
+  });
   if(!log||!form) return;
   var input=document.getElementById('askQ');
   var btn=document.getElementById('askBtn');
@@ -256,6 +274,33 @@ var PACKAGING_TOKENS={tubo:1,tubos:1,tin:1,tins:1,jar:1};
    size token, as is a "no <number>" pair. */
 var SIZE_TOKENS={robusto:1,toro:1,torpedo:1,churchill:1,corona:1,lancero:1,gordo:1,belicoso:1,perfecto:1,gran:1,grande:1,petite:1,petit:1,doble:1,flying:1,pig:1,short:1,story:1,hyde:1,park:1,nobles:1,duque:1,supremo:1,magnum:1,exclusivo:1,superior:1,gol:1,bully:1,seller:1,masterpiece:1,work:1,art:1,extra:1,diplomatico:1,presidente:1,gigante:1,emperador:1,sorcerer:1,wizard:1,coronets:1,panetela:1,panatela:1,cristal:1,churchill:1};
 function isSizeToken(w){ return !!SIZE_TOKENS[w]||/^\d{3,}$/.test(w); }
+/* Numeral and word-equivalence canonicalization (Dec 20, 2026,
+   Tomás' phone test). Applied to BOTH the question tokens (top of
+   matchCigar) and every record's tokens (prepRecord), so the two
+   sides always meet in the same form:
+   - Roman numerals II..XX map to their Arabic values. The catalogue
+     files the same cigar both ways ("Warhead 12" on one filing,
+     "Warhead Xii" on another), and the fuzzy rule cannot bridge the
+     forms (it refuses digit tokens) while it CAN bridge xii->xi at
+     edit distance 1 — which offered Warhead XI, a different cigar,
+     for a Warhead XII paste. Mapped to digits, XI (11) and XII (12)
+     are exact, distinct, and unfuzzyable: they can never cross.
+     Single letters are NOT mapped: X, V and I are name letters in
+     this catalogue (Opus X, Serie V, Warhead X), not numerals.
+   - "doble" maps to "double": the same word in Spanish dress (La
+     Aurora files "Preferido Doble Figurado"; shops print "Double
+     Figurado"). Today the pair only meets through the fuzzy rule,
+     which caps the answer at the candidate list. Mapped on both
+     sides it is an exact token, nothing more: every other gate
+     condition still has to hold for a direct answer. */
+var ROMAN_NUM={ii:'2',iii:'3',iv:'4',vi:'6',vii:'7',viii:'8',ix:'9',xi:'11',xii:'12',xiii:'13',xiv:'14',xv:'15',xvi:'16',xvii:'17',xviii:'18',xix:'19',xx:'20'};
+function canonTok(w){ if(ROMAN_NUM[w]) return ROMAN_NUM[w]; if(w==='doble') return 'double'; return w; }
+/* "doble" was already a size token in this matcher (the Doble
+   Corona); its canonical form keeps that status, or filings like
+   the Preferido lose the size signal their own name used to give
+   the confidence gate. */
+SIZE_TOKENS['double']=1;
+function canonToks(arr){ return dedupeTokens(arr.map(canonTok)); }
 var TOKEN_INDEX={};
 var BRAND_OWNERS={};
 var BRAND_FREQ={};
@@ -317,11 +362,11 @@ function isPackRecord(rec){
 }
 function prepRecord(rec){
   rec._name=buildName(rec.brand,rec.line,rec.vitola);
-  rec._brandTk=dedupeTokens(toks(rec.brand||''));
-  rec._lineTk=dedupeTokens(toks(rec.line||''));
-  rec._vitTk=dedupeTokens(toks(rec.vitola||''));
-  rec._tk=dedupeTokens(toks(rec._name));
-  rec._wrapTk=dedupeTokens(toks(rec.wrapper||''));
+  rec._brandTk=canonToks(toks(rec.brand||''));
+  rec._lineTk=canonToks(toks(rec.line||''));
+  rec._vitTk=canonToks(toks(rec.vitola||''));
+  rec._tk=canonToks(toks(rec._name));
+  rec._wrapTk=canonToks(toks(rec.wrapper||''));
   rec._pack=isPackRecord(rec);
   return rec;
 }
@@ -339,6 +384,7 @@ function buildMatcherIndexes(){
 }
 function matchCigar(qt,qraw){
   if(!DB||!DB.length) return null;
+  qt=canonToks(qt); /* Dec 20, 2026: numeral/equivalence canonical form, see canonTok */
   var raw=String(qraw||'').toLowerCase();
   /* Recommendation / advice intent never earns a direct answer. */
   var recIntent=/\b(something|similar|recommend\w*|suggest\w*|beginner|starter|what should|what to smoke)\b/.test(raw);
@@ -622,8 +668,11 @@ function tcSplitListings(lines){
     var pk=tcPastePack(block);
     var pack=pk?pk.pack:null, label=pk?pk.label:null;
     if(pack===null&&price!==null&&/\bsingle\b/i.test(block)){ pack=1; label='a single cigar'; }
-    return {name:tcCleanNameLine(lines[si]),pack:pack,packLabel:label,price:price,
+    var item={name:tcCleanNameLine(lines[si]),pack:pack,packLabel:label,price:price,
       perStick:(price!==null&&pack)?(price/pack):null,isLink:false,url:null};
+    var pairs=tcPastePairs(block);
+    if(pairs){ item.variants=pairs; item.pack=null; item.packLabel=null; item.price=null; item.perStick=null; }
+    return tcApplyFlags(item,block,null);
   }).filter(function(x){return x.name;});
   return out.length?out:null;
 }
@@ -661,6 +710,78 @@ function tcNameFromSlug(url){
   }
   return tcCleanNameLine(out.join(' '));
 }
+/* Several pack sizes on one page (Dec 20, 2026 phone test): when a
+   single listing's block carries two or more pack counts AND the
+   same number of prices, pair them in order and keep every pair —
+   the per-stick is computed for EACH pack size. Any ambiguity (a
+   price range, unequal counts, a repeated pack) returns null and
+   the listing falls back to the single read, which itself refuses
+   to guess between two counts. */
+function tcPastePairs(block){
+  var t=String(block);
+  if(/\$\s?\d[\d,]*\.\d{2}\s*[-\u2013]\s*\$\s?\d/.test(t)) return null; /* a range pairs with nothing */
+  var packs=[], prices=[], m;
+  var packRe=/\b(?:box|pack|case)[-\s]*(?:of|-)[-\s]*(\d+)\b|\b(\d+)[-\s]*pack\b|\b(\d+)pk\b|\(\s*box\s*\/\s*(\d+)\s*\)/gi;
+  while((m=packRe.exec(t))!==null){ var n=parseInt(m[1]||m[2]||m[3]||m[4],10); if(n>0) packs.push(n); }
+  var priceRe=/\$\s?([\d,]+\.\d{2})/g;
+  while((m=priceRe.exec(t))!==null){
+    var ls=t.lastIndexOf('\n',m.index)+1, le=t.indexOf('\n',m.index); if(le<0) le=t.length;
+    if(/msrp|retail|list price|you save|savings?|bonus|valued/i.test(t.slice(ls,le))) continue;
+    prices.push(parseFloat(m[1].replace(/,/g,'')));
+  }
+  if(packs.length<2||packs.length!==prices.length) return null;
+  var seen={}, out=[];
+  for(var i=0;i<packs.length;i++){
+    if(seen[packs[i]]) return null;
+    seen[packs[i]]=1;
+    out.push({pack:packs[i],price:prices[i],perStick:prices[i]/packs[i]});
+  }
+  return out;
+}
+/* Listing flags from the block text (Dec 20, 2026 phone test):
+   sold out still compares; "as low as" is a floor, never a pack
+   price; a sampler is never price-compared at all. */
+function tcPasteFlags(block){
+  var t=String(block);
+  return {
+    soldOut:/\b(sold out|out of stock)\b/i.test(t),
+    asLowAs:/\bas low as\b/i.test(t),
+    sampler:/\b(sampler|assortment|tasting pack|variety pack|gift set)\b/i.test(t)
+  };
+}
+/* The shop a paste came from, when it names one: a pasted link's
+   host, or the store suffix on a page title. TRACKED is the set of
+   shops the catalogue carries prices for; any other named shop is
+   shown as the shopper's own price source and logged (tcLogRetailer). */
+var PASTE_TRACKED_RETAILERS={'cigar page':1,'neptune cigar':1,'famous smoke shop':1,'best cigar prices':1,'thompson cigar':1,'cigars international':1,'smoke inn':1,'gotham cigars':1,'bnb tobacco':1,'gt cigars':1,'i heart cigars':1,'the cigar store':1};
+var PASTE_HOST_RETAILERS={'cigarpage.com':'Cigar Page','neptunecigar.com':'Neptune Cigar','famous-smoke.com':'Famous Smoke Shop','bestcigarprices.com':'Best Cigar Prices','thompsoncigar.com':'Thompson Cigar','cigarsinternational.com':'Cigars International','smokeinn.com':'Smoke Inn','gothamcigars.com':'Gotham Cigars'};
+function tcPasteRetailer(text,url){
+  if(url){
+    var host='';
+    try{ host=new URL(url).hostname.replace(/^www\./,''); }catch(e){}
+    if(host){
+      if(PASTE_HOST_RETAILERS[host]) return PASTE_HOST_RETAILERS[host];
+      var lab=host.split('.')[0].replace(/[-_]+/g,' ').trim();
+      if(lab) return lab.replace(/\b\w/g,function(c){return c.toUpperCase();});
+    }
+  }
+  var m=String(text).match(/[-|\u2013\u2014]\s*(Neptune Cigar|Famous Smoke Shop|Famous Cigars|Cigar Page|Best Cigar Prices|Thompson Cigar|Cigars International|Smoke Inn|Gotham Cigars|Fox Cigar)\b/i);
+  if(m) return m[1].replace(/Famous Cigars/i,'Famous Smoke Shop');
+  return null;
+}
+function tcApplyFlags(item,block,retailer){
+  var f=tcPasteFlags(block);
+  item.soldOut=f.soldOut; item.asLowAs=f.asLowAs;
+  if(f.asLowAs) item.perStick=null; /* a floor price earns no per-stick math */
+  if(f.sampler){
+    /* A sampler's price is never compared: the sampler itself is
+       not a cigar in the index. Its cigars are offered instead. */
+    item.sampler=true; item.price=null; item.perStick=null; item.variants=null;
+    if(!item.components) item.components=[];
+  }
+  if(retailer){ item.retailer=retailer; if(!PASTE_TRACKED_RETAILERS[retailer.toLowerCase()]) item.retailerUntracked=true; }
+  return item;
+}
 function tcCleanPaste(raw){
   var text=String(raw||'');
   var trimmed=text.trim();
@@ -673,7 +794,7 @@ function tcCleanPaste(raw){
     var pkL=tcPastePack(url);
     var nmL=tcNameFromSlug(url);
     if(!nmL) return null;
-    return {name:nmL,pack:pkL?pkL.pack:null,packLabel:pkL?pkL.label:null,price:null,perStick:null,isLink:true,url:url};
+    return tcApplyFlags({name:nmL,pack:pkL?pkL.pack:null,packLabel:pkL?pkL.label:null,price:null,perStick:null,isLink:true,url:url},'',tcPasteRetailer('',url));
   }
   /* Whole-page paste: two or more listings ride back as a list and
      the shopper picks one — no listing is answered before the tap.
@@ -690,25 +811,90 @@ function tcCleanPaste(raw){
   if(!name) return null;
   var pack=pk?pk.pack:null, label=pk?pk.label:null;
   if(pack===null&&price!==null&&/\bsingle\b/i.test(text)){ pack=1; label='a single cigar'; }
-  return {name:name,pack:pack,packLabel:label,price:price,
+  var single={name:name,pack:pack,packLabel:label,price:price,
     perStick:(price!==null&&pack)?(price/pack):null,isLink:false,url:null};
+  var pairs1=tcPastePairs(text);
+  if(pairs1){ single.variants=pairs1; single.pack=null; single.packLabel=null; single.price=null; single.perStick=null; }
+  return tcApplyFlags(single,text,tcPasteRetailer(text,null));
+}
+/* The screenshot reader's answer, mapped to the same listing
+   object the text cleaner returns (Dec 20, 2026: screenshots are
+   the primary input; the reader lives in the band-vision Worker,
+   POST /listing — built in this change, deployed only after
+   Claude's check and Tomás' go). The reader returns structure,
+   never a verdict: the name still faces the same matcher gate,
+   several packs still earn a per-stick each, a sampler's price is
+   still never compared, and "as low as" still earns no math. */
+function tcListingFromRead(l,retailer){
+  if(!l||typeof l.name!=='string') return null;
+  var name=tcCleanNameLine(l.name);
+  if(!name) return null;
+  var item={name:name,pack:null,packLabel:null,price:null,perStick:null,isLink:false,url:null};
+  var packs=(Array.isArray(l.packs)?l.packs:[]).filter(function(x){return x&&+x.pack>0;});
+  var priced=packs.filter(function(x){return typeof x.price==='number'&&x.price>0;});
+  if(priced.length>1){
+    item.variants=priced.map(function(x){return {pack:+x.pack,price:x.price,perStick:x.price/+x.pack};});
+  } else if(priced.length===1){
+    item.pack=+priced[0].pack; item.price=priced[0].price; item.perStick=priced[0].price/+priced[0].pack;
+  } else if(packs.length===1){
+    item.pack=+packs[0].pack;
+  }
+  if(typeof l.price==='number'&&l.price>0&&item.price===null&&!item.variants) item.price=l.price;
+  if(Array.isArray(l.price_range)&&l.price_range.length===2&&l.price_range[0]>0&&l.price_range[1]>=l.price_range[0]){
+    /* A list-page range (single to box) is not a pack price: no
+       per-stick math, the range is shown as the shop printed it. */
+    item.priceRange=[l.price_range[0],l.price_range[1]]; item.price=null; item.perStick=null; item.variants=null;
+  }
+  if(l.sold_out||packs.some(function(x){return x&&x.sold_out;})) item.soldOut=true;
+  if(l.as_low_as){ item.asLowAs=true; item.perStick=null; item.variants=null; }
+  if(l.sampler){
+    item.sampler=true; item.price=null; item.perStick=null; item.variants=null;
+    item.components=(Array.isArray(l.components)?l.components:[]).filter(function(c){return typeof c==='string'&&c.trim();}).map(function(c){return tcCleanNameLine(c)||c;});
+  }
+  if(retailer){ item.retailer=retailer; if(!PASTE_TRACKED_RETAILERS[String(retailer).toLowerCase()]) item.retailerUntracked=true; }
+  return item;
+}
+function tcListingsFromRead(data){
+  if(!data||data.error) return {error:true};
+  if(data.no_cigar||!Array.isArray(data.listings)||!data.listings.length) return {none:true};
+  var items=data.listings.map(function(l){return tcListingFromRead(l,data.retailer||null);}).filter(function(x){return !!x;});
+  if(!items.length) return {none:true};
+  return {items:items};
 }
 /*__ASK_PASTE_CLEANER_END__*/
   function pastedLine(p){
-    if(p.price!==null&&p.pack){
-      return '<p style="margin:6px 0 0">Your pasted listing: <strong>'+money(p.price)+'</strong> for '+esc(p.packLabel||(p.pack+' cigars'))+' — <strong>'+money(p.perStick)+'</strong> per stick.</p>';
+    var at=p.retailerUntracked?(' at '+esc(p.retailer)+' — a shop we do not track yet'):'';
+    var outNote=p.soldOut?' It is shown as sold out there; the comparison still runs.':'';
+    if(p.variants&&p.variants.length){
+      var vs=p.variants.map(function(v){return (v.pack===1?'a single cigar':v.pack+' cigars')+' — <strong>'+money(v.price)+'</strong> (<strong>'+money(v.perStick)+'</strong> per stick)';}).join('; ');
+      return '<p style="margin:6px 0 0">Your listing'+at+': '+vs+'.'+outNote+'</p>';
     }
-    if(p.price!==null) return '<p style="margin:6px 0 0">Your pasted listing: <strong>'+money(p.price)+'</strong> (no pack size read from it, so no per-stick price).</p>';
-    if(p.pack) return '<p style="margin:6px 0 0">Your pasted listing is for '+esc(p.packLabel||(p.pack+' cigars'))+'; no price was read from it.</p>';
+    if(p.priceRange){
+      return '<p style="margin:6px 0 0">Your listing'+at+' runs <strong>'+money(p.priceRange[0])+' to '+money(p.priceRange[1])+'</strong> depending on the pack, so no single per-stick price. Our prices are below.'+outNote+'</p>';
+    }
+    if(p.asLowAs&&p.price!==null){
+      return '<p style="margin:6px 0 0">Your listing'+at+' says <strong>as low as '+money(p.price)+'</strong>, with no pack size we can trust — so no per-stick price from it. Our prices are below.'+outNote+'</p>';
+    }
+    if(p.price!==null&&p.pack){
+      return '<p style="margin:6px 0 0">Your pasted listing'+at+': <strong>'+money(p.price)+'</strong> for '+esc(p.packLabel||(p.pack+' cigars'))+' — <strong>'+money(p.perStick)+'</strong> per stick.'+outNote+'</p>';
+    }
+    if(p.price!==null) return '<p style="margin:6px 0 0">Your pasted listing'+at+': <strong>'+money(p.price)+'</strong> (no pack size read from it, so no per-stick price).'+outNote+'</p>';
+    if(p.pack) return '<p style="margin:6px 0 0">Your pasted listing is for '+esc(p.packLabel||(p.pack+' cigars'))+'; no price was read from it.'+outNote+'</p>';
+    if(p.soldOut) return '<p style="margin:6px 0 0">Your listing is shown as sold out there; the comparison still runs.</p>';
     return '';
   }
   /* A pasted cigar we do not carry is logged like a scanner miss:
      the same Worker /miss store the scanner reports to, in the same
      field shape it already stores (brand, line, vitola, code, member,
-     mode, matched, build). No Worker change: the store keeps exactly
-     those fields, so the pasted price itself cannot ride along — it
-     stays in the question bank through logToInbox, which fires on
-     every submit. */
+     mode, matched, build). The store keeps exactly those fields, so
+     the pasted price itself cannot ride along — it stays in the
+     question bank through logToInbox, which fires on every submit.
+     Mode note (Dec 20, 2026): the live Worker's mode whitelist does
+     not yet know 'paste' and coerces it to 'verdict' in the store;
+     the Worker change built with this page adds 'paste' to the
+     whitelist. It is undeployed, awaiting Claude's check, so until
+     it deploys, paste misses land under mode 'verdict' with build
+     '2026-12-20-ask-paste' marking them. */
   function tcLogPasteMiss(p){
     try{
       var tk=p.name.split(/\s+/).filter(function(x){return x;});
@@ -720,11 +906,52 @@ function tcCleanPaste(raw){
       fetch('https://trustedcigar-band-vision.gregoriodigital.workers.dev/miss',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({brand:brand,line:line,vitola:vitola,code:'',member:email,mode:'paste',matched:0,build:'2026-12-20-ask-paste'})}).catch(function(){});
     }catch(e){}
   }
+  /* A shop we do not track is logged with the same discipline as a
+     miss (Dec 20, 2026 phone test): the shop's name rides the /miss
+     store's line field, mode 'paste', build marked '-retailer'. */
+  function tcLogRetailer(p){
+    try{
+      var email=(document.getElementById('askEmail').value||'').trim();
+      fetch('https://trustedcigar-band-vision.gregoriodigital.workers.dev/miss',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({brand:'',line:p.retailer,vitola:'',code:'',member:email,mode:'paste',matched:0,build:'2026-12-20-ask-paste-retailer'})}).catch(function(){});
+    }catch(e){}
+  }
+  /* The "Which cigar?" list: one button per listing, each carrying
+     its cleaned name and pasted per-stick; a tap runs that listing
+     through the normal flow. Shared by whole-page pastes, multi-
+     listing screenshots and sampler contents. */
+  function showWhichCigar(items,intro){
+    var mThink=addTito(intro);
+    var mBox=mThink.firstChild;
+    items.forEach(function(item){
+      var b=document.createElement('button');
+      b.type='button';
+      b.style.cssText='display:block;width:100%;text-align:left;margin:8px 0 0;background:#fff;border:1px solid #d8a94e;border-radius:12px;padding:10px 14px;font-size:16px;font-family:inherit;color:var(--ink);cursor:pointer';
+      var lbl=item.name;
+      if(item.variants&&item.variants.length) lbl+=' — your listing: '+item.variants.map(function(v){return money(v.perStick)+' per stick ('+v.pack+')';}).join(', ');
+      else if(item.perStick!==null&&item.perStick!==undefined) lbl+=' — your listing: '+money(item.perStick)+' per stick';
+      b.textContent=lbl;
+      b.addEventListener('click',function(){ runPasteListing(item); });
+      mBox.appendChild(b);
+    });
+    log.scrollTop=log.scrollHeight;
+  }
   /* One cleaned listing through the normal flow: the same confidence
      gate a typed question faces, our dated prices beside the pasted
      per-stick. Used by the single-paste path and by each button of a
      whole-page paste. */
   function runPasteListing(p){
+    if(p.retailerUntracked&&!p._retailerLogged){ p._retailerLogged=1; tcLogRetailer(p); }
+    if(p.sampler){
+      /* A sampler is never price-compared (Dec 20, 2026 phone test):
+         the sampler itself is not one cigar. Offer its cigars. */
+      var comps=(p.components||[]).map(function(c){return {name:c,pack:null,packLabel:null,price:null,perStick:null,isLink:false,url:null};});
+      if(comps.length){
+        showWhichCigar(comps,'That listing is a sampler, and a sampler\'s price is never compared — the sampler itself is not one cigar. Its cigars are priced one by one. Which cigar?');
+      } else {
+        addTito('That listing is a sampler, and a sampler\'s price is never compared — the sampler itself is not one cigar. Ask me about any one cigar in it by name, and I will price that cigar.');
+      }
+      return;
+    }
     var pThink=addTito('Cubichi is checking that listing against the prices on record...');
     loadDB().then(function(){
       var pm=matchCigar(toks(p.name),p.name);
@@ -739,6 +966,45 @@ function tcCleanPaste(raw){
       }
       log.scrollTop=log.scrollHeight;
     });
+  }
+
+  /* A screenshot read comes back from the Worker and lands in the
+     same flow as a paste. No cigar in the frame is said plainly. */
+  function handleListingRead(data){
+    var r=tcListingsFromRead(data);
+    if(r.error){ addTito('Cubichi could not read that screenshot. Paste the listing text or its link instead, and he will price it from that.'); return; }
+    if(r.none){ addTito('No cigar listing found in that screenshot. If it shows a cigar for sale, paste the listing text or its link and Cubichi will price it from that.'); return; }
+    if(r.items.length===1){ runPasteListing(r.items[0]); return; }
+    showWhichCigar(r.items,'That screenshot holds more than one listing. Which cigar?');
+  }
+  /* Screenshot intake (Dec 20, 2026): the photo is downscaled on the
+     device and sent to the band-vision Worker's /listing read — the
+     same service the scanner uses, extended for listings in the
+     Worker change built with this page. The endpoint answers only
+     once that change is deployed (Claude's check, then Tomás' go);
+     until then every read lands on the fallback line below. The
+     feature never fetches a retailer page. */
+  function tcReadScreenshot(file){
+    if(!file||!/^image\//.test(file.type||'')) return;
+    var think=addTito('Cubichi is reading that screenshot...');
+    function fail(){ try{think.remove();}catch(e){} addTito('Cubichi could not read that screenshot. Paste the listing text or its link instead, and he will price it from that.'); }
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var max=1568, sc=Math.min(1,max/Math.max(img.width,img.height));
+        var cv=document.createElement('canvas');
+        cv.width=Math.max(1,Math.round(img.width*sc)); cv.height=Math.max(1,Math.round(img.height*sc));
+        cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+        URL.revokeObjectURL(url);
+        fetch('https://trustedcigar-band-vision.gregoriodigital.workers.dev/listing',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:cv.toDataURL('image/jpeg',0.85)})})
+          .then(function(r){return r.json();})
+          .then(function(j){ try{think.remove();}catch(e){} handleListingRead(j); })
+          .catch(fail);
+      }catch(e){ fail(); }
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); fail(); };
+    img.src=url;
   }
 
   function tcVerDate(ts){var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];var p=String(ts||"").slice(0,10).split("-");if(p.length!==3)return esc(String(ts||"").slice(0,10));return m[parseInt(p[1],10)-1]+" "+parseInt(p[2],10)+", "+p[0]}
@@ -856,17 +1122,7 @@ function tcCleanPaste(raw){
       /* Whole-page paste: a "Which cigar?" list, one button per
          listing, each carrying its cleaned name and pasted per-stick
          price. Nothing is answered until the shopper taps. */
-      var mThink=addTito('That paste holds more than one listing. Which cigar?');
-      var mBox=mThink.firstChild;
-      paste.multi.forEach(function(item){
-        var b=document.createElement('button');
-        b.type='button';
-        b.style.cssText='display:block;width:100%;text-align:left;margin:8px 0 0;background:#fff;border:1px solid #d8a94e;border-radius:12px;padding:10px 14px;font-size:16px;font-family:inherit;color:var(--ink);cursor:pointer';
-        b.textContent=item.name+(item.perStick!==null?' — your listing: '+money(item.perStick)+' per stick':'');
-        b.addEventListener('click',function(){ runPasteListing(item); });
-        mBox.appendChild(b);
-      });
-      log.scrollTop=log.scrollHeight;
+      showWhichCigar(paste.multi,'That paste holds more than one listing. Which cigar?');
       return;
     }
     if(paste){ runPasteListing(paste); return; }
