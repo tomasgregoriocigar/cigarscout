@@ -111,3 +111,51 @@ section[style*="background:#fbf6ea"]{background:#f5f6f7 !important}
 section[style*="background:#f3e9d4"]{background:#f5f6f7 !important}
 /* (d) Chart badge: gold #d9a441 with brown text to the design A accent with white text. */
 span.weekbadge{background:var(--amber);color:#ffffff}
+
+/* === Desktop pass (Dec 22, 2026) — branch desktop-pass-dec22, stacked on
+   redesign-step1-styles-dec21 (912a3fd8) ===
+   Go: Tomas' instruction, CJ Sites chat, Dec 22, 2026, 1:39-1:44 PM ET: "the site
+   looks very unprofessional on a computer" / "make it better now". One content
+   width system on desktop, one footer alignment, no page regenerated. */
+/* (1) Footer "Terms of use": on the home page, the app page and every generated
+   cigar page the Terms paragraph sits OUTSIDE the .wrap column, as a direct
+   child of footer.site, so it renders at the left edge of the screen (x=0)
+   while the disclosure text above it sits in the centred 1060px column. Give
+   that stray paragraph the same column: same max-width, centred, same side
+   padding as .wrap. One rule repairs every page that links this stylesheet,
+   generated pages included, with no regeneration. */
+footer.site>p{max-width:1060px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+/* (2) Cigar price tables: the feed photo. Page-level styles set
+   img.tc-feed-photo at 44px tall, auto width, only in rows the generator gave
+   a photo (Famous rows); every other row has no image and its retailer name
+   starts at the cell edge, so the retailer column zig-zags. Reserve one
+   image slot in the first cell of every price row: the cell gains left
+   padding for a 60px slot and the photo is pulled back into that slot with a
+   negative margin, so retailer names align on one axis whether or not the
+   row carries a photo, and the empty slot is the placeholder on rows
+   without one. The photo itself gets a legible fixed box (60x54,
+   object-fit:contain keeps the feed image unaltered inside it). Scoped to
+   table.index[data-expiry], the generated price tables, so no other table
+   on the site is touched. Specificity (0,3,2) beats the page-level
+   .tc-feed-photo rule (0,1,0); no !important. feed-photos.js still decides
+   whether photos display at all (its display rule is !important and wins);
+   with photos off, the reserved slot simply stays empty on every row. */
+table.index[data-expiry] td:first-child{padding-left:84px}
+table.index[data-expiry] img.tc-feed-photo{height:54px;width:60px;max-width:60px;margin-left:-70px;margin-right:10px}
+@media (min-width:821px){
+  /* (3) TrustedSite badge clearance on desktop. The badge is injected by
+     https://cdn.ywxi.net/js/1.js as a position:fixed element with inline
+     !important styles; no stylesheet rule can reposition it (see the
+     Nov 28, 2026 note above, which reserves foot space on phone widths
+     only). Extend the same clearance to desktop widths: the last content
+     of every page can always be scrolled fully clear of the badge, and at
+     the foot of the page the badge rests over empty background below the
+     footer instead of over the Terms line. */
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  /* (4) App page action buttons: the History and found-it-alerts buttons
+     carry inline width:100%, so inside the 1060px column they stretch the
+     full ~1020px on desktop. Cap them at content width on desktop. The
+     inline width can only be beaten with !important; it is used here for
+     that reason and no other. Mobile keeps the full-width tap targets. */
+  #appHistBtn,#appAlertsBtn,#appAlertsSave{width:auto !important;min-width:280px}
+}

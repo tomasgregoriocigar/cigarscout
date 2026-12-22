@@ -32,6 +32,7 @@ article.qa .qmeta{font-size:13px;letter-spacing:.4px;text-transform:uppercase;co
 article.qa h3.q{margin:0 0 12px;font-size:22px}
 article.qa .a p{margin:0 0 10px}
 article.qa .a p:last-child{margin-bottom:0}
+#askForm,#askLog{max-width:820px;margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
@@ -54,13 +55,9 @@ article.qa .a p:last-child{margin-bottom:0}
       <div class="name">Trusted<b>Cigar</b></div>
     </div>
     <nav class="main">
-      
-      <a href="/prices.html">Price checks</a>
-      
-      <a href="/chart/">The weekly chart</a>
-      <a href="/ask/">Ask Cubichi</a>
+      <a href="/">Home</a>
       <a href="/scanner/">Scan a cigar</a>
-      
+      <a href="/ask/">Ask Cubichi</a>
     </nav>
   </div>
 </header>
@@ -81,8 +78,7 @@ article.qa .a p:last-child{margin-bottom:0}
 
 
 <section id="ask-tito-form" aria-label="Ask Cubichi a question" style="background:#fff">
-  <div class="wrap" style="max-width:820px;padding-top:8px">
-    <h2 class="sec" style="margin-top:6px">Ask Cubichi</h2>
+  <div class="wrap" style="padding-top:8px">
     <div id="askLog" aria-live="polite" style="min-height:60px">
       <div style="display:flex;justify-content:flex-start;margin:10px 0">
         <div style="background:#fbf6ea;border:1px solid #e5d9bd;border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:88%;font-size:16px;line-height:1.5;color:var(--ink)">Ask me anything about cigars and tobacco. Prices come straight from our price records, in seconds, each with its date. Anything I cannot verify, I take myself and answer on this page.</div>
@@ -91,11 +87,11 @@ article.qa .a p:last-child{margin-bottom:0}
     <form id="askForm">
       <div style="display:flex;gap:10px;align-items:center;background:#fbf6ea;border:2px solid #d8c49a;border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 4px 18px rgba(43,29,16,.10)">
         <input id="askQ" type="text" required maxlength="1000" autocomplete="off" placeholder="Ask Cubichi anything about cigars and tobacco" aria-label="Your question" style="flex:1;border:0;background:transparent;font-size:18px;color:var(--ink);padding:12px 0;outline:none;font-family:inherit;min-width:0">
-        <button id="askBtn" type="submit" style="background:var(--cigar);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">Ask Cubichi</button>
+        <button id="askBtn" type="submit" style="background:var(--amber);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">Ask Cubichi</button>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;padding:0 14px">
         <input id="askName" type="text" maxlength="60" autocomplete="name" placeholder="Your name (optional)" aria-label="Your name, optional" style="flex:1;min-width:170px;border:1px solid #e5d9bd;border-radius:10px;padding:9px 13px;font-size:14px;color:var(--ink);background:#fff;font-family:inherit">
-        <input id="askEmail" type="email" maxlength="120" autocomplete="email" placeholder="Your email, if you want the answer emailed (optional)" aria-label="Your email, optional" style="flex:2;min-width:230px;border:1px solid #e5d9bd;border-radius:10px;padding:9px 13px;font-size:14px;color:var(--ink);background:#fff;font-family:inherit">
+        <input id="askEmail" type="email" maxlength="120" autocomplete="email" placeholder="Your email, if you want the answer emailed (optional)" aria-label="Your email, optional" style="flex:1;min-width:230px;border:1px solid #e5d9bd;border-radius:10px;padding:9px 13px;font-size:14px;color:var(--ink);background:#fff;font-family:inherit">
       </div>
       <p class="ev" style="margin:12px 14px 0">Cigar and tobacco questions only, the whole tobacco world: a cigar identified, a price checked, what to smoke next, storage, leaf, regions, factories, brands, rolling, history. Your email is only used to send your answer. It is never published.</p>
     </form>
