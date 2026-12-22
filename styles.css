@@ -139,9 +139,14 @@ footer.site>p{max-width:1060px;margin-left:auto;margin-right:auto;padding-left:2
    on the site is touched. Specificity (0,3,2) beats the page-level
    .tc-feed-photo rule (0,1,0); no !important. feed-photos.js still decides
    whether photos display at all (its display rule is !important and wins);
-   with photos off, the reserved slot simply stays empty on every row. */
-table.index[data-expiry] td:first-child{padding-left:84px}
-table.index[data-expiry] img.tc-feed-photo{height:54px;width:60px;max-width:60px;margin-left:-70px;margin-right:10px}
+   with photos off, the reserved slot simply stays empty on every row.
+   Desktop widths only (Claude's check, Dec 22, 2026): below 821px the slot
+   would eat a third of a phone-width table, so phones keep today's table
+   layout exactly and both rules sit inside the media query. */
+@media (min-width:821px){
+  table.index[data-expiry] td:first-child{padding-left:84px}
+  table.index[data-expiry] img.tc-feed-photo{height:54px;width:60px;max-width:60px;margin-left:-70px;margin-right:10px}
+}
 @media (min-width:821px){
   /* (3) TrustedSite badge clearance on desktop. The badge is injected by
      https://cdn.ywxi.net/js/1.js as a position:fixed element with inline

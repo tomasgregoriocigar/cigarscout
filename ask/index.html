@@ -149,7 +149,7 @@ article.qa .a p:last-child{margin-bottom:0}
     <p><strong>Disclosures.</strong> TrustedCigar does not sell cigars. TrustedCigar may earn a commission when you buy through a retailer link. A commission never changes which prices we show or their order. Tobacco products are for adults 21+. Please smoke responsibly.</p>
     <p>© 2026 TrustedCigar.</p>
   </div>
-</footer>
+<p><a href="/chart/">The weekly chart</a> · <a href="/cubichi/">Cubichi</a></p></footer>
 
 <script>
   var gate=document.getElementById('agegate');
@@ -185,7 +185,7 @@ if("serviceWorker" in navigator){
   function addUser(text){
     var d=document.createElement('div');
     d.style.cssText='display:flex;justify-content:flex-end;margin:10px 0';
-    d.innerHTML='<div style="background:var(--cigar);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:82%;font-size:16px;line-height:1.45">'+esc(text)+'</div>';
+    d.innerHTML='<div style="background:var(--amber);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:82%;font-size:16px;line-height:1.45">'+esc(text)+'</div>';
     log.appendChild(d); log.scrollTop=log.scrollHeight; return d;
   }
   function addTito(html){
@@ -514,7 +514,7 @@ function matchCigar(qt,qraw){
     var rows=tp.slice().sort(function(a,b){return a.per_stick-b.per_stick;}).map(function(p){
       var star=(p.vendor==='Cigar Page')?'*':'';
       var when=String(p.checked_at||'').slice(0,10);
-      return '<div style="margin:3px 0"><a href="'+p.url+'" target="_blank" rel="noopener" style="color:var(--cigar);font-weight:700">'+esc(p.vendor)+'</a>: <strong>'+money(p.per_stick)+star+'</strong> per stick'+(when?', '+(tcIsVerified(p)?'Verified ':'Last seen ')+tcVerDate(p.checked_at):'')+'</div>';
+      return '<div style="margin:3px 0"><a href="'+p.url+'" target="_blank" rel="noopener" style="color:var(--amber);font-weight:700">'+esc(p.vendor)+'</a>: <strong>'+money(p.per_stick)+star+'</strong> per stick'+(when?', '+(tcIsVerified(p)?'Verified ':'Last seen ')+tcVerDate(p.checked_at):'')+'</div>';
     }).join('');
     var foot=tp.some(function(p){return p.vendor==='Cigar Page';})?'<p style="margin:6px 0 0;font-size:13px;color:#6b543a">* = pack or box price shown per stick: this retailer sells multipacks and boxes only, not single cigars.</p>':'';
     return '<div style="margin-top:6px">'+rows+'</div>'+foot;
@@ -546,14 +546,14 @@ function matchCigar(qt,qraw){
       if(!r.ok) return;
       var p=document.createElement('p');
       p.style.cssText='margin:8px 0 0';
-      p.innerHTML='<a href="'+url+'" style="color:var(--cigar);font-weight:700">See every price for this cigar</a>';
+      p.innerHTML='<a href="'+url+'" style="color:var(--amber);font-weight:700">See every price for this cigar</a>';
       thinking.firstChild.appendChild(p);
       log.scrollTop=log.scrollHeight;
     }).catch(function(){});
   }
   function candidateAnswer(list){
     var items=list.map(function(rec){
-      var link=rec.page?' <a href="'+esc(rec.page)+'" style="color:var(--cigar);font-weight:700">See its prices</a>':'';
+      var link=rec.page?' <a href="'+esc(rec.page)+'" style="color:var(--amber);font-weight:700">See its prices</a>':'';
       return '<div style="margin:6px 0"><strong>'+esc(rec._name)+'</strong>'+link+priceHTML(rec)+'</div>';
     }).join('');
     return 'Cubichi found a few that fit \u2014 pick yours:'+items;
@@ -617,7 +617,7 @@ function matchCigar(qt,qraw){
     loadDB().then(function(){
       var qa=qaMatch(qt);
       if(qa){
-        thinking.firstChild.innerHTML=qa.html+'<p style="margin:8px 0 0;font-size:14px">Already answered on this page: <a href="#'+qa.id+'" style="color:var(--cigar);font-weight:700">see it in Questions and answers</a>.</p>';
+        thinking.firstChild.innerHTML=qa.html+'<p style="margin:8px 0 0;font-size:14px">Already answered on this page: <a href="#'+qa.id+'" style="color:var(--amber);font-weight:700">see it in Questions and answers</a>.</p>';
         log.scrollTop=log.scrollHeight; return;
       }
       var mres=experienceOnly?null:matchCigar(qt,q);
