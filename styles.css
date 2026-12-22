@@ -80,3 +80,34 @@ footer.site{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--mut
 @media (max-width:820px){
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+
+/* === Step 1 extension (Dec 22, 2026) — overrides for leftovers written into page markup ===
+   Go: Tomas' ruling, Cigars chat, Dec 22, 2026, 11:47 AM ET: "Extend step 1 on the same branch
+   with an override block in styles.css that also restyles the leftovers written into page
+   markup: the Georgia price headline (.price-range), the Back bar (#tcBackBar and its
+   button), the Ask section background and the chart badge. Update the colors in
+   manifest.json. No page is regenerated and no template changes."
+   Why each rule wins: the .price-range and .weekbadge rules live in page-level <style>
+   blocks, so these rules use a more specific selector (element + class beats class alone)
+   and need no !important. The Back bar and the Ask sections carry their colors in inline
+   style attributes, which only an !important declaration can beat; each !important below
+   exists for that reason and no other. */
+/* (a) Price headline on cigar pages: Georgia serif and the old accent-dark out,
+   design A system type and accent-hover in. */
+p.price-range{font-family:var(--font);color:var(--amber-dark)}
+/* (b) Back bar: near-black bar to white ground with a design A line under it;
+   its gold-on-brown button to the design A accent; the bar's Home link (cream text
+   written for the dark bar) to ink with a design A border, or it would be unreadable
+   on the white bar. All three colors sit in inline style attributes: !important. */
+#tcBackBar{background:#ffffff !important;border-bottom:1px solid var(--line) !important}
+#tcBackBar button{background:var(--amber) !important;color:#ffffff !important;border-color:var(--amber-dark) !important}
+#tcBackBar a{color:var(--ink) !important;border-color:var(--line) !important}
+/* (c) Ask page section backgrounds: the cream "Questions and answers" section
+   (#fbf6ea) and the tan bottom band (#f3e9d4, the same shared band the chart page
+   carries) to the design A panel. Both backgrounds sit in inline style attributes
+   on <section> elements with no class or id, so the attribute selector is the only
+   handle and !important is required. */
+section[style*="background:#fbf6ea"]{background:#f5f6f7 !important}
+section[style*="background:#f3e9d4"]{background:#f5f6f7 !important}
+/* (d) Chart badge: gold #d9a441 with brown text to the design A accent with white text. */
+span.weekbadge{background:var(--amber);color:#ffffff}
