@@ -100,7 +100,12 @@ p.price-range{font-family:var(--font);color:var(--amber-dark)}
    written for the dark bar) to ink with a design A border, or it would be unreadable
    on the white bar. All three colors sit in inline style attributes: !important. */
 #tcBackBar{background:#ffffff !important;border-bottom:1px solid var(--line) !important}
-#tcBackBar button{background:var(--amber) !important;color:#ffffff !important;border-color:var(--amber-dark) !important}
+/* Fixed colors, not var(--amber) (Dec 23, 2026): the survey page carries its
+   own :root{--amber:#d8a94e} (the legacy gold), so the variable made this
+   button render white on gold there. The literals below are the design A
+   accent and accent-dark values, so the button is the same green on every
+   page whatever a page does to the variable. */
+#tcBackBar button{background:#0b6b3a !important;color:#ffffff !important;border-color:#084f2b !important}
 #tcBackBar a{color:var(--ink) !important;border-color:var(--line) !important}
 /* (c) Ask page section backgrounds: the cream "Questions and answers" section
    (#fbf6ea) and the tan bottom band (#f3e9d4, the same shared band the chart page
@@ -164,3 +169,36 @@ footer.site>p{max-width:1060px;margin-left:auto;margin-right:auto;padding-left:2
      that reason and no other. Mobile keeps the full-width tap targets. */
   #appHistBtn,#appAlertsBtn,#appAlertsSave{width:auto !important;min-width:280px}
 }
+
+/* === Styles fix (Dec 23, 2026) — branch styles-fix-dec23 ===
+   Go: Tomas' instruction, Cigars chat, Dec 23, 2026, 1:02 PM ET: two live
+   defects found today, styles.css only. Render gate run at phone (390px)
+   and desktop (1280px) on all eight page types before the card. */
+/* (1) App page (/app/): the page's own style block sets the header inside
+   .wallwrap transparent over the cigar-box photo wall, but the shared
+   header rules colour the wordmark and nav links in ink, and the shared
+   .hero p.lede rule colours the intro line muted grey — dark text on the
+   dark photo, unreadable on desktop and phone (measured before the fix:
+   header text rgb(17,19,21), lede rgb(74,79,85), header background
+   transparent). Give the header a dark band in the page's own back-bar
+   colour (#171310, border #3a322a) with light text, the wordmark's bold
+   half in the cream the page's dark elements already use (#ffe1a1), and
+   the intro line white. Why each rule wins: the page block's
+   .wallwrap>header.site rule is (0,2,1) and sits later in the document
+   than this stylesheet, so the header rule adds the div element
+   (0,2,2); the nav rule adds the header element to the shared
+   nav.main a rule; the wordmark and lede rules each add one class to
+   the rules they replace. No !important anywhere in this fix. */
+div.wallwrap>header.site{background:#171310;color:#ffffff;border-bottom:1px solid #3a322a}
+div.wallwrap>header.site nav.main a{color:#ffffff}
+.wallwrap .brand .name b{color:#ffe1a1}
+div.wallwrap .hero p.lede{color:#ffffff}
+/* (2) Ask page: the line above each answer. Each Q&A card (article.qa)
+   carries the legacy cream border #e5d9bd from its page-level style
+   block; on the design A panel (#f5f6f7) that border reads as a faint
+   washed-out line above every answer, off-palette. Restyle the card
+   border to the design A line colour and give the top edge a proper
+   visible divider in the design A accent. The selector adds the section
+   element to the page block's article.qa rule (0,1,1) to win at (0,1,2);
+   no !important. */
+section article.qa{border:1px solid var(--line);border-top:3px solid var(--amber)}
