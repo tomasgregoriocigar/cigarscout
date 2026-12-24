@@ -494,9 +494,9 @@ function matchCigar(qt,qraw){
 }
 /*__ASK_MATCHER_END__*/
 
-  function tcVerDate(ts){var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];var p=String(ts||"").slice(0,10).split("-");if(p.length!==3)return esc(String(ts||"").slice(0,10));return m[parseInt(p[1],10)-1]+" "+parseInt(p[2],10)+", "+p[0]}
+  function tcVerDate(ts){if(window.tcDay)return tcDay(ts);var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];var p=String(ts||"").slice(0,10).split("-");if(p.length!==3)return esc(String(ts||"").slice(0,10));return m[parseInt(p[1],10)-1]+" "+parseInt(p[2],10)+", "+p[0]}
   function tcAgeDays(ts){var p=String(ts||"").slice(0,10).split("-");if(p.length!==3)return 99999;var d=Date.UTC(+p[0],+p[1]-1,+p[2]);var q=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("/");var now=Date.UTC(+q[2],+q[0]-1,+q[1]);return Math.round((now-d)/86400000)}
-  function tcIsVerified(p){return !!(p&&(p.tier==="verified"||p.verified===true)&&tcAgeDays(p.checked_at)<=14)}
+  function tcIsVerified(p){return !!(p&&(p.tier==="verified"||p.verified===true)&&tcAgeDays(p.checked_at)<14)}
   function money(n){ return '$'+Number(n).toFixed(2); }
   function priceHTML(rec){
     var tp=rec.prices||rec.trust_prices||[];
@@ -504,7 +504,7 @@ function matchCigar(qt,qraw){
     var rows=tp.slice().sort(function(a,b){return a.per_stick-b.per_stick;}).map(function(p){
       var star=(p.vendor==='Cigar Page')?'*':'';
       var when=String(p.checked_at||'').slice(0,10);
-      return '<div style="margin:3px 0"><a href="'+(window.tcTrack?window.tcTrack(p.url):p.url)+'" target="_blank" rel="nofollow sponsored noopener" style="color:var(--amber);font-weight:700">'+esc(p.vendor)+'</a>: <strong>'+money(p.per_stick)+star+'</strong> per stick'+(window.tcPack&&window.tcPack(p)?' ('+esc(window.tcPack(p))+')':'')+(when?', '+(tcIsVerified(p)?'Verified ':'Last seen ')+tcVerDate(p.checked_at):'')+'</div>';
+      return '<div style="margin:3px 0"><a href="'+(window.tcTrack?window.tcTrack(p.url):p.url)+'" target="_blank" rel="nofollow sponsored noopener" style="color:var(--amber);font-weight:700">'+esc(p.vendor)+'</a>: <strong>'+money(p.per_stick)+star+'</strong> per stick'+(window.tcPack&&window.tcPack(p)?' ('+esc(window.tcPack(p))+')':'')+(when?', '+tcVerDate(p.checked_at):'')+'</div>';
     }).join('');
     var foot=tp.some(function(p){return p.vendor==='Cigar Page';})?'<p style="margin:6px 0 0;font-size:13px;color:#4a4f55">* = pack or box price shown per stick: this retailer sells multipacks and boxes only, not single cigars.</p>':'';
     return '<div style="margin-top:6px">'+rows+'</div>'+foot;

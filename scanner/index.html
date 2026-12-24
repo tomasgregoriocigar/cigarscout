@@ -102,7 +102,7 @@ label[for=q]{display:block;font-size:17px}input[type=text]{min-height:50px}
 <script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
 <header class="site"><div class="wrap"><button class="bk" type="button" aria-label="Back" onclick="tcGoBack()"></button><a class="name" href="/">TrustedCigar</a><nav class="main" aria-label="Main"><a href="/scanner/" aria-current="page">Scan</a><a href="/ask/">Ask</a><a href="/chart/">Chart</a></nav></div></header>
 <header class="ttl"><h1>Scan a cigar</h1>
-<div class="sub">Photograph the band and see every verified price per stick, with its date.</div></header>
+<div class="sub">Photograph the band and see every price per stick, with its date.</div></header>
 
 <div id="scanAgainBar" style="display:none"><button id="btnScanAgain">Scan another cigar</button></div>
 <div id="scanEfforts">
@@ -176,7 +176,7 @@ label[for=q]{display:block;font-size:17px}input[type=text]{min-height:50px}
 </div>
 </div>
 </div>
-<details class="how"><summary>How it works, and what happens to your photo</summary><div class="sub">Check a cigar before you buy it. Start with the band: photograph it and see every verified price per stick across the retailers we track, each read from the retailer itself. Two bands on the stick? Photograph each one — every band adds evidence. A band photo is sent to our vision reader for the read and is never kept by us — a small copy stays on your phone only, for your own scan history. No account. We count successful scans in aggregate, no name attached, to learn which cigars smokers reach for and price those first.</div></details>
+<details class="how"><summary>How it works, and what happens to your photo</summary><div class="sub">Check a cigar before you buy it. Start with the band: photograph it and see every price per stick across the retailers we track, each read from the retailer itself. Two bands on the stick? Photograph each one — every band adds evidence. A band photo is sent to our vision reader for the read and is never kept by us — a small copy stays on your phone only, for your own scan history. No account. We count successful scans in aggregate, no name attached, to learn which cigars smokers reach for and price those first.</div></details>
 <div class="card build"><div style="font-weight:700">The catalogue behind this scanner</div><!-- TrustedCigar scanner, build 2026-12-04.1 -->
 <div class="small" id="buildstamp">Scanner build: 2026-12-04.1</div></div>
 <div class="card" id="tcAppCard"><div style="font-weight:700">Put TrustedCigar on your phone</div>
@@ -196,7 +196,7 @@ var HIDDEN_COST={}; // No trust-cleared retailer carries a documented hidden che
 var DATA=[],VIT={},META=null,UPCODES={},DATA_BY_ID={},NAME_INDEX=[];
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim()}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function tcVerDate(ts){var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];var p=String(ts||"").slice(0,10).split("-");if(p.length!==3)return esc(String(ts||"").slice(0,10));return m[parseInt(p[1],10)-1]+" "+parseInt(p[2],10)+", "+p[0]}
+function tcVerDate(ts){if(window.tcDay)return tcDay(ts);var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];var p=String(ts||"").slice(0,10).split("-");if(p.length!==3)return esc(String(ts||"").slice(0,10));return m[parseInt(p[1],10)-1]+" "+parseInt(p[2],10)+", "+p[0]}
 function idKey(b,l,v){return norm(b)+"|"+norm(l)+"|"+norm(v)}
 function dispName(s){return String(s==null?"":s).replace(/(\d+)(ST|ND|RD|TH)\b/gi,function(m,d,suf){return d+suf.toLowerCase()})}
 /* Price age (Release 1, Dec 4, 2026): the scanner data now carries the
@@ -208,7 +208,7 @@ function tcAgeDays(ts){var p=String(ts||"").slice(0,10).split("-");if(p.length!=
    sold-out observation — sold-out observations never count as Verified
    prices). Honor the stamp when present; fall back to the 14-day age
    label for any entry that carries none. */
-function tcIsVerified(p){return !!(p&&(p.tier==="verified"||p.verified===true)&&tcAgeDays(p.checked_at)<=14)}
+function tcIsVerified(p){return !!(p&&(p.tier==="verified"||p.verified===true)&&tcAgeDays(p.checked_at)<14)}
 var tcSizeHint="";
 var TC_VITOLA_WORDS={"toro":1,"robusto":1,"churchill":1,"gordo":1,"corona":1,"torpedo":1,"belicoso":1,"lancero":1,"perfecto":1,"lonsdale":1,"rothschild":1,"figurado":1,"gigante":1,"magnum":1,"epicure":1,"tubo":1,"tubos":1,"sixty":1,"salomon":1,"piramide":1,"diadema":1,"presidente":1,"chisel":1,"hermoso":1,"dalia":1,"cervantes":1,"panetela":1,"petit":1,"petite":1,"doble":1,"grande":1,"especial":1,"no":1};
 function tcVitolaHint(raw){var toks=norm(raw).split(/[^a-z0-9]+/).filter(function(w){return w});for(var i=0;i<toks.length;i++){if(TC_VITOLA_WORDS[toks[i]]&&toks[i]!=="no")return toks[i]}return ""}
@@ -660,7 +660,7 @@ function pickLine(L){
  }
  var card=document.getElementById("vitolaCard"); card.style.display="block"; var el=document.getElementById("vitolaList"); el.innerHTML="";
  if(!entries.length){reportMiss("picker",L.brand,L.line,"","");tcRecordMiss(L.brand,L.line,"","picker","","");el.innerHTML="<div class='small'>No priced cigar is recorded for this line yet.</div>"}
- entries.forEach(function(en){var b=document.createElement("button");b.className="secondary";var suf="";var ep=en.rec?(en.rec.trust_prices||en.rec.prices):null;if(!ep||!ep.length)suf=" — no price on record";else if(!ep.some(tcIsVerified))suf=" — no verified price; Last seen prices on record";b.textContent=dispName(en.label)+suf;b.addEventListener("click",function(){showVerdict(L,en.vitola,en.rec)});el.appendChild(b)});
+ entries.forEach(function(en){var b=document.createElement("button");b.className="secondary";var suf="";var ep=en.rec?(en.rec.trust_prices||en.rec.prices):null;if(!ep||!ep.length)suf=" — no price on record";else if(!ep.some(tcIsVerified))suf=" — older prices";b.textContent=dispName(en.label)+suf;b.addEventListener("click",function(){showVerdict(L,en.vitola,en.rec)});el.appendChild(b)});
  card.scrollIntoView({behavior:"smooth"});
 }
 function tcPingHit(brand,line,vitola,priced){
@@ -680,7 +680,7 @@ function tcAboutHtml(c){
 }
 function tcPriceRow(p,fresh){
  var ph=(window.TC_FEED_PHOTOS_ENABLED===true&&p.img)?"<img class='tc-feed-photo' src='"+esc(p.img).replace(/'/g,"&#39;")+"' alt='"+esc(p.img_title||"").replace(/'/g,"&#39;")+"' loading='lazy' onerror='this.remove()'>":"";
- return "<tr class='pr"+(fresh?" ok":"")+"'><td>"+ph+esc(p.vendor)+(HIDDEN_COST[p.vendor]?"<br><span class='warn'>⚠ Hidden-cost warning: "+esc(HIDDEN_COST[p.vendor])+"</span>":"")+(window.tcPack&&tcPack(p)?"<span class='pk'>"+esc(tcPack(p))+"</span>":"")+"</td><td>$"+p.per_stick.toFixed(2)+" / stick</td><td class='small'>"+(fresh?"Verified ":"Last seen ")+tcVerDate(p.checked_at)+(p.feed_absent?" — Not in Famous's current feed":"")+"</td></tr>"+tcGoRow(p);
+ return "<tr class='pr"+(fresh?" ok":"")+"'><td>"+ph+esc(p.vendor)+(HIDDEN_COST[p.vendor]?"<br><span class='warn'>⚠ Hidden-cost warning: "+esc(HIDDEN_COST[p.vendor])+"</span>":"")+(window.tcPack&&tcPack(p)?"<span class='pk'>"+esc(tcPack(p))+"</span>":"")+"</td><td>$"+p.per_stick.toFixed(2)+" / stick</td><td class='small'>"+tcVerDate(p.checked_at)+(p.feed_absent?" — Not in Famous's current feed":"")+"</td></tr>"+tcGoRow(p);
 }
 /* Retailer link under each price row (Dec 23, 2026): the link already in the price data, with the
    commission tracking where TrustedCigar has a programme. Opens the retailer's own page. */
@@ -710,15 +710,15 @@ function showVerdict(L,vitola,c){
       price was verified in the last 14 days. Verified range and Best
       verified come from verified rows alone; Last seen rows sit below
       them in the table and never count toward either figure. */
-   var lo=ver[0].per_stick, hi=ver[ver.length-1].per_stick, vs={}; ver.forEach(function(p){vs[p.vendor]=1}); var vn=Object.keys(vs).length;
-   var head=ver.length===1?("<p><b>One verified price: $"+lo.toFixed(2)+" per stick</b>.</p>"):("<p><b>Verified range: $"+lo.toFixed(2)+" – $"+hi.toFixed(2)+" per stick</b> across "+vn+" retailer"+(vn>1?"s":"")+". Best verified: $"+lo.toFixed(2)+".</p>");
+   var lo=ver[0].per_stick, hi=ver[ver.length-1].per_stick; 
+   var head="<p><b>Recent price"+(ver.length>1?"s":"")+": $"+lo.toFixed(2)+(hi>lo?" to $"+hi.toFixed(2):"")+" per stick</b></p>";
    var rows=ver.map(function(p){return tcPriceRow(p,true)}).join("")+old.map(function(p){return tcPriceRow(p,false)}).join("");
    v.innerHTML=nameHtml+
    "<div class='meta'>"+[c.length_in?c.length_in+" in":"",(c.length_in&&c.ring_gauge)?"× "+c.ring_gauge+" ring":"",c.strength||"",c.origin||"",c.wrapper?c.wrapper+" wrapper":""].filter(Boolean).join(" · ")+(c.rating?" · Rating "+c.rating+(c.rating_source?" ("+esc(c.rating_source)+")":""):"")+"</div>"+
    head+
    (c.msrp?"<p class='small'>MSRP: $"+Number(c.msrp).toFixed(2)+" per stick</p>":"")+
    (c.notes?"<p class='small'>Tasting notes: "+esc(c.notes)+(c.profile_source?" ("+esc(c.profile_source)+")":"")+"</p>":"")+
-   "<table><tr><th>Retailer</th><th>Per-stick</th><th>Freshness</th></tr>"+rows+"</table>"+
+   "<table><tr><th>Retailer</th><th>Per-stick</th><th>Date</th></tr>"+rows+"</table>"+
    "<p class='small'><a href='/about-privacy.html' style='color:inherit'>We may earn a commission. It never changes which prices show or their order</a></p>"+
    /* Shipping disclaimer — approved Nov 26, 2026. */
    "<p class='small'>Shipping rules differ by retailer and by state, and some retailers cannot ship to every state — check the retailer's shipping page before you order.</p>";
@@ -737,10 +737,9 @@ function showVerdict(L,vitola,c){
   var recent=(_liveOld.length?_liveOld:old).slice().sort(function(a,b){return String(b.checked_at).localeCompare(String(a.checked_at))})[0];
   var rows2=old.map(function(p){return tcPriceRow(p,false)}).join("");
   v.innerHTML=nameHtml+"<div class='meta'>Prices</div>"+
-  "<p><b>Last seen $"+recent.per_stick.toFixed(2)+" per stick at "+esc(recent.vendor)+" — "+tcVerDate(recent.checked_at)+(recent.feed_absent?" — Not in Famous's current feed":"")+".</b></p>"+
-  "<p>No price for this cigar has been checked in the last 14 days.</p>"+
-  "<table><tr><th>Retailer</th><th>Per-stick</th><th>Freshness</th></tr>"+rows2+"</table>"+
-    "<p class='small'>Want the price the moment it is verified again? Leave your email when the prompt appears and we will email it to you — it will be in your History box too.</p>"+
+  "<p><b>$"+recent.per_stick.toFixed(2)+" per stick at "+esc(recent.vendor)+", "+tcVerDate(recent.checked_at)+(recent.feed_absent?" — Not in Famous's current feed":"")+".</b></p>"+
+  "<table><tr><th>Retailer</th><th>Per-stick</th><th>Date</th></tr>"+rows2+"</table>"+
+    "<p class='small'>Want a newer price? Leave your email when the prompt appears and we will email it to you — it will be in your History box too.</p>"+
   tcAboutHtml(c);
   v.scrollIntoView({behavior:"smooth"});
   if(_pingOk)tcPingHit(c.brand,c.line,c.vitola||vitola,true);
@@ -765,7 +764,7 @@ function showVerdict(L,vitola,c){
    var lo2=best[0].p.per_stick, hi2=best[best.length-1].p.per_stick;
    html+="<p>No price on record for this size.</p>"+
    "<p><b>Other sizes of this line: $"+lo2.toFixed(2)+" to $"+hi2.toFixed(2)+" per stick.</b></p>"+
-   best.map(function(b){return "<p class='small'>"+esc(dispName(b.vit||""))+" — $"+b.p.per_stick.toFixed(2)+" per stick at "+esc(b.p.vendor)+", "+(tcIsVerified(b.p)?"Verified ":"Last seen ")+tcVerDate(b.p.checked_at)+(b.p.feed_absent?" — Not in Famous's current feed":"")+".</p>"}).join("");
+   best.map(function(b){return "<p class='small'>"+esc(dispName(b.vit||""))+" — $"+b.p.per_stick.toFixed(2)+" per stick at "+esc(b.p.vendor)+", "+tcVerDate(b.p.checked_at)+(b.p.feed_absent?" — Not in Famous's current feed":"")+".</p>"}).join("");
   }else{
    /* Card 5: nothing on record at any level. */
    html+="<p><b>No price on record yet.</b></p>"+
@@ -773,7 +772,7 @@ function showVerdict(L,vitola,c){
       combo, set or assortment line never carries the prompt —
       the gate is isPackLine, the same class test as the
       direct-answer demotion. */
-   ((TS3&&TS3.isPackLine&&TS3.isPackLine(c.line||L.line||""))?"":"<p class='small'>Email me the price. No price is on record for this cigar yet. Leave your email and we will email you the price when it is verified. One email, about this cigar only.</p>");
+   ((TS3&&TS3.isPackLine&&TS3.isPackLine(c.line||L.line||""))?"":"<p class='small'>Email me the price. No price is on record for this cigar yet. Leave your email and we will email you the price when we have one. One email, about this cigar only.</p>");
   }
   html+=tcAboutHtml(c);
   v.innerHTML=html; v.scrollIntoView({behavior:"smooth"});
@@ -848,7 +847,7 @@ function resolveCode(rawCode,how){
    reportMiss("barcode",entry.db_brand,entry.db_line,"",hitCode); tcRecordMiss(entry.db_brand,entry.db_line,"","barcode","",hitCode);
    showScanCard(entry.name,"UPC "+hitCode+" · in the catalogue",
      "known","✓ In the catalogue",
-     "That exact vitola has no verified price at a retailer we track yet, so there is no price to show. The line's other vitolas are one tap away.",
+     "That exact vitola has no price at a retailer we track yet, so there is no price to show. The line's other vitolas are one tap away.",
      {brand:entry.db_brand,line:entry.db_line});
    collapseEfforts();
    setStatus("<b>Matched.</b> "+esc(entry.name)+".");
@@ -1874,7 +1873,7 @@ function tcRenderHistory(){
   var nm=en.brand?esc(en.brand)+" "+esc(en.line||""):(en.mode==="barcode"?"Barcode "+esc(en.code||""):(en.text?"Band read: "+esc(String(en.text).slice(0,44)):"Unidentified band"));
   var status;
   if(en.found)status="<div class='small'><b>Found since your scan</b> · "+pr+"</div>";
-  else if(en.miss&&en.prof)status="<div class='small'>"+esc([en.prof.strength,en.prof.wrapper,en.prof.origin].filter(Boolean).join(" · "))+(en.prof.notes?" — "+esc(en.prof.notes):"")+"</div><div class='small'>Still hunting a verified price.</div>";
+  else if(en.miss&&en.prof)status="<div class='small'>"+esc([en.prof.strength,en.prof.wrapper,en.prof.origin].filter(Boolean).join(" · "))+(en.prof.notes?" — "+esc(en.prof.notes):"")+"</div><div class='small'>Still hunting a price.</div>";
   else if(en.miss)status="<div class='small'>Not priced yet — we're hunting it. It lands here the day we find it.</div>";
   else status="<div class='small'>"+pr+"</div>";
   return "<div class='histrow' data-i='"+i+"' style='display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #c9ced4;cursor:pointer'>"+
@@ -1992,12 +1991,12 @@ function tcShowSnapshot(en){
   var lo=Math.min.apply(null,en.prices.map(function(p){return p.per_stick})), hi=Math.max.apply(null,en.prices.map(function(p){return p.per_stick})), vs={}; en.prices.forEach(function(p){vs[p.vendor]=1}); var vn=Object.keys(vs).length;
   var rows=en.prices.map(function(p){var k=window.tcPack?tcPack(p):"";return "<tr><td>"+esc(p.vendor)+(k?"<span class='pk'>"+esc(k)+"</span>":"")+"</td><td>$"+Number(p.per_stick).toFixed(2)+" / stick</td><td class='small'>Scanned "+tcFmtDate(en.ts)+"</td></tr>"}).join("");
   html+="<p><b>"+(en.found?"Found since your scan: ":"Prices when you scanned: ")+"$"+lo.toFixed(2)+" – $"+hi.toFixed(2)+" per stick</b> across "+vn+" retailer"+(vn>1?"s":"")+".</p>"+
-  "<table><tr><th>Retailer</th><th>Per-stick</th><th>Freshness</th></tr>"+rows+"</table>";
+  "<table><tr><th>Retailer</th><th>Per-stick</th><th>Date</th></tr>"+rows+"</table>";
  } else if(en.miss&&en.prof){
   html+="<p>"+esc([en.prof.strength,en.prof.wrapper,en.prof.origin].filter(Boolean).join(" · "))+(en.prof.notes?" — "+esc(en.prof.notes):"")+"</p>"+
-  "<p><b>Still hunting.</b> No verified price yet for that cigar — it's on our list, and this history entry fills in the day we land one.</p>";
+  "<p><b>Still hunting.</b> No price yet for that cigar — it's on our list, and this history entry fills in the day we land one.</p>";
  } else {
-  html+="<p><b>Still hunting.</b> No verified price yet for that cigar — it's on our list, and this history entry fills in the day we land one.</p>";
+  html+="<p><b>Still hunting.</b> No price yet for that cigar — it's on our list, and this history entry fills in the day we land one.</p>";
  }
  if(scans.length>1){
   html+="<div style='margin-top:14px'><b>Your scans of this cigar ("+scans.length+")</b>"+
@@ -2019,7 +2018,7 @@ function tcShowSnapshot(en){
  document.getElementById("btnHistNow").addEventListener("click",function(){
   var rec=null;
   for(var i=0;i<DATA.length;i++){var c=DATA[i]; if(norm(c.brand)===norm(en.brand)&&norm(c.line)===norm(en.line)&&norm(c.vitola||"")===norm(en.vitola||"")){rec=c;break}}
-  if(rec){window.__tcNoPing=true;showVerdict({brand:en.brand,line:en.line},en.vitola,rec)} else if(en.brand){pickLine({brand:en.brand,line:en.line}); if(en.miss)setStatus("<b>Still hunting.</b> No verified price yet for that cigar — it's on our list, and this history entry fills in the day we land one.")} else {setStatus("<b>Still hunting.</b> That scan is on our list; the day we can price or place it, this entry fills in.")}
+  if(rec){window.__tcNoPing=true;showVerdict({brand:en.brand,line:en.line},en.vitola,rec)} else if(en.brand){pickLine({brand:en.brand,line:en.line}); if(en.miss)setStatus("<b>Still hunting.</b> No price yet for that cigar — it's on our list, and this history entry fills in the day we land one.")} else {setStatus("<b>Still hunting.</b> That scan is on our list; the day we can price or place it, this entry fills in.")}
  });
 }
 (function(){
