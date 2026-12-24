@@ -91,6 +91,37 @@
     .dgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
     .facts strong{font-size:27px}
   }
+  /* === Centered home (Dec 24, 2026): name, search, Cubichi in one centered column; deal boxes across the bottom === */
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  header.site.home-h{border-bottom:0}
+  header.site.home-h .wrap{max-width:none;justify-content:flex-end}
+  main.home{display:block;max-width:640px;margin:0 auto;padding:44px 20px 0;text-align:center}
+  .home .logo{margin:0;font-size:44px;line-height:1.1;letter-spacing:-1.6px;font-weight:700;color:var(--ink)}
+  .home .logo b{color:var(--amber);font-weight:700}
+  main.home h1{font-size:18px;line-height:1.4;letter-spacing:0;font-weight:400;color:var(--muted);margin:8px 0 0}
+  .home .find{margin-top:26px;text-align:left}
+  .home .sb{height:56px;border:1px solid #aeb4bb;border-radius:999px;padding:4px 4px 4px 22px;box-shadow:0 1px 5px rgba(17,19,21,.09)}
+  .home .sb:hover{box-shadow:0 2px 9px rgba(17,19,21,.15)}
+  .home .sb:focus-within{border-color:var(--amber);box-shadow:0 0 0 3px #cfe6d8}
+  .home .cam{width:46px;height:46px;border-radius:50%}
+  .home .hint{text-align:center;margin-top:10px}
+  .home .ask{margin:20px 0 0;padding:14px 16px 16px;text-align:left;border-radius:20px}
+  .home .ask label{font-size:16px;margin-bottom:8px}
+  .aline{display:flex;gap:8px;align-items:flex-end}
+  .home .ask textarea{flex:1;min-width:0;height:48px;max-height:140px}
+  .home .ask button{width:auto;flex:none;margin:0;padding:0 22px}
+  .deals h2,.deals>p{text-align:center}
+  .dgrid .row.low b::after{content:none}
+  .dgrid .row.low>div:first-child small::after{content:"Lowest";display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--amber);color:#fff;font-size:12px;font-weight:700;line-height:1.4}
+  .factline{max-width:1060px;margin:26px auto 0;padding:0 20px;text-align:center;font-size:14.5px;line-height:1.6;color:var(--muted)}
+  .factline b{color:var(--ink)} .factline i::before{content:"\00b7";margin:0 8px;font-style:normal}
+  @media (min-width:960px){
+    main.home{padding-top:74px}
+    .home .logo{font-size:68px;letter-spacing:-2.8px}
+    main.home h1{font-size:20px;margin-top:10px}
+    .home .find{margin-top:32px}
+    .deals{padding-top:64px}.deals h2{font-size:26px}
+  }
 </style>
 </head>
 <body>
@@ -105,15 +136,15 @@
   </div>
 </div>
 
-<header class="site"><div class="wrap"><a class="name" href="/">TrustedCigar</a><nav class="main" aria-label="Main"><a href="/scanner/">Scan</a><a href="/ask/">Ask</a><a href="/chart/">Chart</a></nav></div></header>
+<header class="site home-h"><div class="wrap"><nav class="main" aria-label="Main"><a href="/scanner/">Scan</a><a href="/ask/">Ask</a><a href="/chart/">Chart</a></nav></div></header>
 
 <main class="home">
   <div>
+    <p class="logo">Trusted<b>Cigar</b></p>
     <h1>Find the fair price for any cigar.</h1>
-    <p class="lede">We check 10 retailers and put a date on every price. We do not sell cigars.</p>
 
     <form class="find" id="find" role="search" autocomplete="off">
-      <label for="q">Search by cigar, brand or size</label>
+      <label class="vh" for="q">Search by cigar, brand or size</label>
       <div class="sb">
         <input id="q" type="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Padron 1964, Hemingway…" aria-describedby="hint">
         <a class="cam" href="/scanner/" aria-label="Scan a cigar band"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></a>
@@ -127,9 +158,7 @@
   <div>
     <form class="ask" id="ask">
       <label for="aq">Ask Cubichi</label>
-      <p>Any cigar question.</p>
-      <textarea id="aq" maxlength="1000" placeholder="What is this cigar, and what should I pay?"></textarea>
-      <button type="submit">Ask</button>
+      <div class="aline"><textarea id="aq" rows="1" maxlength="1000" placeholder="Any cigar question"></textarea><button type="submit">Ask</button></div>
     </form>
   </div>
 </main>
@@ -140,13 +169,7 @@
   <div class="dgrid" id="dgrid"></div>
   <p class="cm">We may earn a commission when you buy through a retailer link. It never changes which deals we show or their order.</p>
 </section>
-<div class="deals">
-    <div class="facts">
-      <div><strong>12,572</strong>cigars with a price</div>
-      <div><strong>10</strong>retailers checked</div>
-      <div><strong>Every</strong>price shows its date</div>
-    </div>
-</div>
+<p class="factline"><b>12,572</b> cigars with a price<i></i><b>10</b> retailers checked<i></i>every price shows its date</p>
 
 <footer class="site">
   <div class="wrap">
@@ -230,6 +253,9 @@
   document.getElementById('find').addEventListener('submit',function(e){ e.preventDefault(); draw(); q.blur(); });
   if(q.value) draw();
 })();
+
+/* The Ask box grows with the question. */
+document.getElementById('aq').addEventListener('input',function(){ this.style.height='48px'; this.style.height=Math.min(this.scrollHeight+2,140)+'px'; });
 
 /* Ask: the question travels to the Ask page in this browser tab only, never in the address. */
 document.getElementById('ask').addEventListener('submit',function(e){

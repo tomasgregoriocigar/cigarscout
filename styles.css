@@ -212,3 +212,17 @@ table.index tr.low td:first-child::after{content:"Lowest";display:inline-block;m
 
 /* Older prices, plain dates (Dec 23, 2026) */
 table.index tr.old td:nth-child(2),table.index tr.old td:nth-child(3){color:var(--muted)}
+
+/* === Centered column (Dec 24, 2026) ===
+   One centered column on every page at computer width. Headings are centered; paragraphs stay left. Phones are unchanged. */
+@media (min-width:821px){
+  section>.wrap{max-width:720px}
+  section>.wrap:has(>table.index){max-width:900px}
+  section>.wrap>h1,section>.wrap>p.ev:first-child,section>.wrap>p.price-range,section>.wrap>p.msrp-line,section>.wrap>p.lede{text-align:center;margin-left:auto;margin-right:auto}
+  section>.wrap>p.sub{max-width:44em;margin-left:auto;margin-right:auto}
+  section>.wrap>span.weekbadge{display:table;margin:0 auto 10px}
+  .askhero{justify-content:center}
+  .hero>.wrap,body>.wrap{max-width:720px}
+  .hero>.wrap>h1,.hero>.wrap>p.lede{text-align:center;margin-left:auto;margin-right:auto}
+  .hero .scanbox .cta{margin-left:auto;margin-right:auto}
+}

@@ -87,6 +87,13 @@ label[for=q]{display:block;font-size:17px}input[type=text]{min-height:50px}
 #verdict tr.pr:not(:has(+tr.go)){padding-bottom:12px}
 #verdict .pk{display:block;font-size:14px;font-weight:400;color:var(--muted)}
 #verdict tr:has(th)+tr.pr.ok td:nth-child(1){position:relative}
+
+/* Centered column (Dec 24, 2026), computer width only */
+@media (min-width:821px){
+  body{max-width:640px}
+  header.ttl{text-align:center}
+  #scanEfforts button,#btnScanAgain{width:100%;max-width:none;min-width:0}
+}
 </style>
 <script src="/feed-photos.js"></script></head><body>
 <div id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
