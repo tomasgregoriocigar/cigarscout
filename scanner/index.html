@@ -85,6 +85,8 @@ label[for=q]{display:block;font-size:17px}input[type=text]{min-height:50px}
 #verdict tr.pr.ok:first-child,#verdict tr:has(th)+tr.pr.ok,#verdict tr:has(th)+tr.pr.ok+tr.go{background:#f1f8f3}
 #verdict tr:has(th)+tr.pr.ok td:nth-child(1)::after{content:"Lowest";display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;vertical-align:1px}
 #verdict tr.pr:not(:has(+tr.go)){padding-bottom:12px}
+#verdict .pk{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+#verdict tr:has(th)+tr.pr.ok td:nth-child(1){position:relative}
 </style>
 <script src="/feed-photos.js"></script></head><body>
 <div id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
@@ -678,7 +680,7 @@ function tcAboutHtml(c){
 }
 function tcPriceRow(p,fresh){
  var ph=(window.TC_FEED_PHOTOS_ENABLED===true&&p.img)?"<img class='tc-feed-photo' src='"+esc(p.img).replace(/'/g,"&#39;")+"' alt='"+esc(p.img_title||"").replace(/'/g,"&#39;")+"' loading='lazy' onerror='this.remove()'>":"";
- return "<tr class='pr"+(fresh?" ok":"")+"'><td>"+ph+esc(p.vendor)+(HIDDEN_COST[p.vendor]?"<br><span class='warn'>⚠ Hidden-cost warning: "+esc(HIDDEN_COST[p.vendor])+"</span>":"")+"</td><td>$"+p.per_stick.toFixed(2)+" / stick</td><td class='small'>"+(fresh?"Verified ":"Last seen ")+tcVerDate(p.checked_at)+(p.feed_absent?" — Not in Famous's current feed":"")+"</td></tr>"+tcGoRow(p);
+ return "<tr class='pr"+(fresh?" ok":"")+"'><td>"+ph+esc(p.vendor)+(HIDDEN_COST[p.vendor]?"<br><span class='warn'>⚠ Hidden-cost warning: "+esc(HIDDEN_COST[p.vendor])+"</span>":"")+(window.tcPack&&tcPack(p)?"<span class='pk'>"+esc(tcPack(p))+"</span>":"")+"</td><td>$"+p.per_stick.toFixed(2)+" / stick</td><td class='small'>"+(fresh?"Verified ":"Last seen ")+tcVerDate(p.checked_at)+(p.feed_absent?" — Not in Famous's current feed":"")+"</td></tr>"+tcGoRow(p);
 }
 /* Retailer link under each price row (Dec 23, 2026): the link already in the price data, with the
    commission tracking where TrustedCigar has a programme. Opens the retailer's own page. */
@@ -708,8 +710,8 @@ function showVerdict(L,vitola,c){
       price was verified in the last 14 days. Verified range and Best
       verified come from verified rows alone; Last seen rows sit below
       them in the table and never count toward either figure. */
-   var lo=ver[0].per_stick, hi=ver[ver.length-1].per_stick;
-   var head=ver.length===1?("<p><b>One verified price: $"+lo.toFixed(2)+" per stick</b>.</p>"):("<p><b>Verified range: $"+lo.toFixed(2)+" – $"+hi.toFixed(2)+" per stick</b> across "+ver.length+" retailer"+(ver.length>1?"s":"")+". Best verified: $"+lo.toFixed(2)+".</p>");
+   var lo=ver[0].per_stick, hi=ver[ver.length-1].per_stick, vs={}; ver.forEach(function(p){vs[p.vendor]=1}); var vn=Object.keys(vs).length;
+   var head=ver.length===1?("<p><b>One verified price: $"+lo.toFixed(2)+" per stick</b>.</p>"):("<p><b>Verified range: $"+lo.toFixed(2)+" – $"+hi.toFixed(2)+" per stick</b> across "+vn+" retailer"+(vn>1?"s":"")+". Best verified: $"+lo.toFixed(2)+".</p>");
    var rows=ver.map(function(p){return tcPriceRow(p,true)}).join("")+old.map(function(p){return tcPriceRow(p,false)}).join("");
    v.innerHTML=nameHtml+
    "<div class='meta'>"+[c.length_in?c.length_in+" in":"",(c.length_in&&c.ring_gauge)?"× "+c.ring_gauge+" ring":"",c.strength||"",c.origin||"",c.wrapper?c.wrapper+" wrapper":""].filter(Boolean).join(" · ")+(c.rating?" · Rating "+c.rating+(c.rating_source?" ("+esc(c.rating_source)+")":""):"")+"</div>"+

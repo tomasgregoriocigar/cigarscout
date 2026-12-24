@@ -504,7 +504,7 @@ function matchCigar(qt,qraw){
     var rows=tp.slice().sort(function(a,b){return a.per_stick-b.per_stick;}).map(function(p){
       var star=(p.vendor==='Cigar Page')?'*':'';
       var when=String(p.checked_at||'').slice(0,10);
-      return '<div style="margin:3px 0"><a href="'+(window.tcTrack?window.tcTrack(p.url):p.url)+'" target="_blank" rel="nofollow sponsored noopener" style="color:var(--amber);font-weight:700">'+esc(p.vendor)+'</a>: <strong>'+money(p.per_stick)+star+'</strong> per stick'+(when?', '+(tcIsVerified(p)?'Verified ':'Last seen ')+tcVerDate(p.checked_at):'')+'</div>';
+      return '<div style="margin:3px 0"><a href="'+(window.tcTrack?window.tcTrack(p.url):p.url)+'" target="_blank" rel="nofollow sponsored noopener" style="color:var(--amber);font-weight:700">'+esc(p.vendor)+'</a>: <strong>'+money(p.per_stick)+star+'</strong> per stick'+(window.tcPack&&window.tcPack(p)?' ('+esc(window.tcPack(p))+')':'')+(when?', '+(tcIsVerified(p)?'Verified ':'Last seen ')+tcVerDate(p.checked_at):'')+'</div>';
     }).join('');
     var foot=tp.some(function(p){return p.vendor==='Cigar Page';})?'<p style="margin:6px 0 0;font-size:13px;color:#4a4f55">* = pack or box price shown per stick: this retailer sells multipacks and boxes only, not single cigars.</p>':'';
     return '<div style="margin-top:6px">'+rows+'</div>'+foot;

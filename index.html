@@ -17,6 +17,7 @@
 <meta name="description" content="TrustedCigar compares cigar prices per stick across every retailer we track, each read from the retailer and shown with its date.">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="styles.css">
+<script src="/feed-photos.js"></script>
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
@@ -48,8 +49,6 @@
   .ask textarea{display:block;width:100%;height:76px;padding:12px 14px;border:1px solid #aeb4bb;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16.5px;line-height:1.35;resize:none}
   .ask button{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:12px;background:var(--amber);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
   .ask button:hover{background:var(--amber-dark)}
-  .real{margin-top:28px}
-  .real>h2{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 10px}
   .res{border:1px solid var(--line);border-radius:16px;overflow:hidden}
   .res .top{padding:16px}
   .res .top small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
@@ -71,6 +70,17 @@
   .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 8px;padding:0}
   .facts div{font-size:14px;line-height:1.3;color:var(--muted)}
   .facts strong{display:block;font-size:23px;letter-spacing:-.4px;color:var(--ink);line-height:1.3}
+  .deals{max-width:640px;margin:0 auto;padding:32px 20px 0}
+  .deals h2{font-size:26px;letter-spacing:-.5px;margin:0 0 4px}
+  .deals>p{margin:0;font-size:15.5px;line-height:1.45;color:var(--muted)}
+  .deals>p.cm{font-size:14px;margin-top:14px}
+  .dgrid{display:grid;gap:16px;margin-top:16px}
+  .dgrid .res{display:flex;flex-direction:column}
+  .dgrid .save{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:8px;background:#f1f8f3;color:var(--amber-dark);font-size:15px;font-weight:700;line-height:1.35}
+  .dgrid .res>a.row{justify-content:space-between;min-height:62px;font-weight:400;color:var(--ink)}
+  .dgrid .res>a.row:hover{background:#f5f6f7}.dgrid .res>a.row.low{background:#f1f8f3}.dgrid .res>a.row.low:hover{background:#e6f2ea}
+  .dgrid .res>a.see{margin-top:auto}
+  .dgrid a:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
   footer.site{margin-top:24px}
   footer.site a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;font-weight:600}
   @media (min-width:960px){
@@ -78,7 +88,9 @@
     .home h1{font-size:50px;line-height:1.06;letter-spacing:-1.4px}
     .home .lede{font-size:19px;max-width:32em}
     .find{margin-top:28px}
-    .real{margin-top:0}
+    .home .ask{margin-top:6px}.home .ask textarea{height:132px}
+    .deals{max-width:1060px;padding-top:48px}.deals h2{font-size:32px}
+    .dgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
     .facts strong{font-size:27px}
   }
 </style>
@@ -112,6 +124,9 @@
       <ul class="hits" id="hits"></ul>
     </form>
 
+  </div>
+
+  <div>
     <form class="ask" id="ask">
       <label for="aq">Ask Cubichi</label>
       <p>Any cigar question.</p>
@@ -119,29 +134,21 @@
       <button type="submit">Ask</button>
     </form>
   </div>
+</main>
 
-  <div>
-    <section class="real" id="real" style="padding:0">
-      <h2>A real result</h2>
-      <div class="res">
-        <div class="top"><small>Oliva</small><h3>Serie V Melanio Maduro Churchill</h3><p id="sum">5 retailers, each price per stick with its date.</p></div>
-        <div id="rows">
-          <div class="row" data-checked="2026-12-19" data-tier="verified" data-ps="14.786"><div><b>The Cigar Store</b><small>Box of 10</small></div><div><span class="p">$14.79</span><small class="d">Dec 19</small></div></div>
-          <div class="row" data-checked="2026-12-18" data-tier="verified" data-ps="16.299"><div><b>Gotham Cigars</b><small>Box of 10</small></div><div><span class="p">$16.30</span><small class="d">Dec 18</small></div></div>
-          <div class="row" data-checked="2026-12-20" data-tier="verified" data-ps="18.4"><div><b>Neptune Cigar</b><small>Single</small></div><div><span class="p">$18.40</span><small class="d">Dec 20</small></div></div>
-          <div class="row" data-checked="2026-11-29" data-tier="lastseen" data-ps="12.756"><div><b>Cigar Page</b><small>5-pack</small></div><div><span class="p">$12.76</span><small class="d">Last seen Nov 29</small></div></div>
-          <div class="row" data-checked="2026-12-07" data-tier="verified" data-ps="20.408"><div><b>I Heart Cigars</b><small>Box of 10</small></div><div><span class="p">$20.41</span><small class="d">Dec 7</small></div></div>
-        </div>
-        <a id="see" href="/cigars/oliva-serie-v-melanio-maduro-churchill.html">See this cigar</a>
-      </div>
-    </section>
+<section class="deals" id="deals" hidden>
+  <h2>Today’s deals</h2>
+  <p>Widely sold cigars with the biggest gap between retailers. Every price is per stick, with its date.</p>
+  <div class="dgrid" id="dgrid"></div>
+  <p class="cm">We may earn a commission when you buy through a retailer link. It never changes which deals we show or their order.</p>
+</section>
+<div class="deals">
     <div class="facts">
       <div><strong>12,572</strong>cigars with a price</div>
       <div><strong>10</strong>retailers checked</div>
       <div><strong>Every</strong>price shows its date</div>
     </div>
-  </div>
-</main>
+</div>
 
 <footer class="site">
   <div class="wrap">
@@ -235,58 +242,47 @@ document.getElementById('ask').addEventListener('submit',function(e){
   location.href='/ask/';
 });
 
-/* Real result: the rows are read from the cigar's own page, so this card and that page always agree.
-   A row reads Checked only inside 14 days of the visitor's date (New York), the same rule as verified-expiry.js.
-   If this script cannot run, the card shows bare dates and makes no claim. */
+/* Today's deals. The cigars come from /deals.json, written by the daily build: nothing is typed into this page.
+   {"built":"YYYY-MM-DD","deals":[{"brand","name","page","rows":[{"vendor","pack","ps","checked","tier","url"}]}]}
+   A price reads Checked only inside 14 days of the visitor's date (New York), the same rule as verified-expiry.js.
+   The section stays hidden if the file is missing, more than 2 days old, or holds no box that still passes. */
 (function(){
-  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var rows=document.getElementById('rows'),sum=document.getElementById('sum');
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DAY=864e5,grid=document.getElementById('dgrid');
   function ms(s){ var p=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); return p?Date.UTC(+p[1],p[2]-1,+p[3]):null; }
   function today(){
     if(window.__TC_TODAY) return ms(window.__TC_TODAY);
     var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('/');
     return Date.UTC(+p[2],p[0]-1,+p[1]);
   }
-  function pack(s){
-    s=s.replace(/^\s*per stick\s*·\s*/i,'').trim(); var m;
-    if(m=/^box\s*(?:of|-)\s*(\d+)/i.exec(s)) return 'Box of '+m[1];
-    if(m=/^(\d+)\s*-?\s*pack$/i.exec(s)) return m[1]+'-pack';
-    return s;
-  }
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
-  function render(list){
-    var now=today(),by={};
-    list.forEach(function(r){
-      r.at=ms(r.checked); if(r.at===null||!(r.ps>0)) return;
-      r.ok=r.tier==='verified'&&Math.round((now-r.at)/864e5)<14;
+  function box(d,now){
+    var by={};
+    d.rows.forEach(function(r){
+      r.at=ms(r.checked); if(r.at===null||!(r.ps>0)||!r.pack||!/^https:\/\//.test(r.url||'')) return;
+      r.ok=r.tier==='verified'&&Math.round((now-r.at)/DAY)<14;
       var o=by[r.vendor]; if(!o||(r.ok&&!o.ok)||(r.ok===o.ok&&r.ps<o.ps)) by[r.vendor]=r;
     });
     var all=Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return (b.ok-a.ok)||(a.ps-b.ps); });
-    if(!all.length) return;
-    var ok=all.filter(function(r){ return r.ok; }),group=null;
-    rows.textContent='';
+    if(all.length<4||!all[1].ok||all[0].ps>all[1].ps*.95||all.some(function(r){ return r.ps<all[0].ps; })) return null;
+    var c=el('article','res'),t=el('div','top'),g=null;
+    t.appendChild(el('small','',d.brand)); t.appendChild(el('h3','',d.name));
+    t.appendChild(el('span','save',Math.round((1-all[0].ps/all[1].ps)*100)+'% under the next checked price')); c.appendChild(t);
     all.forEach(function(r,i){
-      if(group!==r.ok){ group=r.ok; rows.appendChild(el('div','grp'+(r.ok?' ok':''),r.ok?'Checked in the last 14 days':'Last seen earlier')); }
-      var d=new Date(r.at),row=el('div','row'+(r.ok?' ok':'')+(r.ok&&i===0?' low':'')),a=el('div'),b=el('div');
-      a.appendChild(el('b','',r.vendor)); a.appendChild(el('small','',r.pack));
-      b.appendChild(el('span','p','$'+r.ps.toFixed(2))); b.appendChild(el('small','d',(r.ok?'Checked ':'Last seen ')+MON[d.getUTCMonth()]+' '+d.getUTCDate()));
-      row.appendChild(a); row.appendChild(b); rows.appendChild(row);
+      if(g!==r.ok){ g=r.ok; c.appendChild(el('div','grp'+(r.ok?' ok':''),r.ok?'Checked in the last 14 days':'Last seen earlier')); }
+      var dt=new Date(r.at),a=el('a','row'+(r.ok?' ok':'')+(i===0?' low':'')),x=el('div'),y=el('div');
+      a.href=window.tcTrack?window.tcTrack(r.url):r.url; a.rel='nofollow sponsored noopener'; a.target='_blank';
+      x.appendChild(el('b','',r.vendor)); x.appendChild(el('small','',r.pack));
+      y.appendChild(el('span','p','$'+r.ps.toFixed(2))); y.appendChild(el('small','d',(r.ok?'Checked ':'Last seen ')+MON[dt.getUTCMonth()]+' '+dt.getUTCDate()));
+      a.appendChild(x); a.appendChild(y); c.appendChild(a);
     });
-    sum.textContent=all.length+(all.length===1?' retailer. ':' retailers. ')+(ok.length?'Checked prices from $'+ok[0].ps.toFixed(2):'Last seen from $'+all[0].ps.toFixed(2))+' a stick.';
+    if(/^\/cigars\/[a-z0-9-]+\.html$/.test(d.page||'')){ var s=el('a','see','See this cigar'); s.href=d.page; c.appendChild(s); }
+    return c;
   }
-  render([].map.call(rows.querySelectorAll('.row'),function(e){
-    return {vendor:e.querySelector('b').textContent,pack:e.querySelector('small').textContent,ps:+e.dataset.ps,checked:e.dataset.checked,tier:e.dataset.tier};
-  }));
-  fetch(document.getElementById('see').getAttribute('href')).then(function(r){
-    if(r.status===404){ document.getElementById('real').hidden=true; return ''; }
-    return r.ok?r.text():'';
-  }).then(function(t){
-    if(!t) return;
-    var doc=new DOMParser().parseFromString(t,'text/html');
-    render([].map.call(doc.querySelectorAll('table.index tr[data-checked]'),function(tr){
-      var c=tr.cells,per=tr.querySelector('.per');
-      return {vendor:c[0].textContent.trim(),pack:pack(per?per.textContent:''),ps:+tr.dataset.ps,checked:tr.dataset.checked,tier:tr.dataset.tier};
-    }));
+  fetch('/deals.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+    var now=today(),b=ms(j.built),n=0;
+    if(b===null||Math.round((now-b)/DAY)>2) return;
+    j.deals.slice(0,3).forEach(function(d){ var c=box(d,now); if(c){ grid.appendChild(c); n++; } });
+    if(n) document.getElementById('deals').hidden=false;
   }).catch(function(){});
 })();
 </script>
