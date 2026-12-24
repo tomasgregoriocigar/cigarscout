@@ -1311,6 +1311,8 @@ function visBrandVariants(s){
  if(outer)out.push(outer);
  var m=raw.match(/\(([^)]*)\)/g)||[];
  m.forEach(function(p){var v=norm(p.replace(/[()]/g," "));if(v&&out.indexOf(v)<0)out.push(v)});
+ /* "My Father Cigars" on the band is filed as "My Father" */
+ out.slice().forEach(function(v){var w=v.replace(/ (premium )?cigars?( co\.?| company)?$/,"");if(w&&w!==v&&out.indexOf(w)<0)out.push(w)});
  return out;
 }
 /* El Mago fix (staged 2026-11-20): text-anchor guard helpers.
@@ -1358,8 +1360,16 @@ function visLineBrand(line){
 function visBrandFieldLine(brandRaw){
  var nl=norm(visClean(brandRaw||""));
  if(!nl)return null;
- for(var i=0;i<NAME_INDEX.length;i++){if(norm(NAME_INDEX[i].brand)===nl)return null}
- for(var j=0;j<NAME_INDEX.length;j++){if(norm(NAME_INDEX[j].line)===nl)return {brand:NAME_INDEX[j].brand,line:NAME_INDEX[j].line}}
+ var own=0;for(var i=0;i<NAME_INDEX.length;i++){if(norm(NAME_INDEX[i].brand)===nl)own++}
+ if(own>1)return null;
+ var best=null,most=0;
+ for(var j=0;j<NAME_INDEX.length;j++){
+  if(norm(NAME_INDEX[j].line)!==nl)continue;
+  if(!own)return {brand:NAME_INDEX[j].brand,line:NAME_INDEX[j].line};
+  var n=DATA.filter(function(c){return norm(c.brand)===norm(NAME_INDEX[j].brand)&&norm(c.line||"")===nl}).length;
+  if(n>most){most=n;best=NAME_INDEX[j]}
+ }
+ if(best&&most>DATA.filter(function(c){return norm(c.brand)===nl}).length)return {brand:best.brand,line:best.line};
  return null;
 }
 function visLineBrandPrefix(line){
@@ -1386,6 +1396,7 @@ function visTextLineEntries(rt){
    The as-read brand keeps first place when its brand and line are filed together and either the text names that
    brand, or the text names no brand beyond the words of the read itself. A line that is another filed brand
    (Pledge, El Mago, San Lotano) still goes to that brand. */
+function visWords(t){return " "+norm(t||"").replace(/[^a-z0-9.&'~-]+/g," ").trim()+" "}
 function visSquash(t){return norm(t).replace(/[^a-z0-9]/g,"")}
 function visFiled(brand,line){
  var vars=visBrandVariants(brand).map(function(v){return norm(v)}),nl=norm(visClean(line||"")),i,y,b;
@@ -1442,7 +1453,7 @@ function visionCandidates(resp){
   }
   var bfl=visBrandFieldLine(vc.brand);
   if(bfl){
-   var bflNamed=norm(bfl.line).length>4&&(" "+norm(resp.readable_text||"")+" ").indexOf(" "+norm(bfl.line)+" ")>=0;
+   var bflNamed=norm(bfl.line).length>4&&visWords(resp.readable_text).indexOf(visWords(bfl.line))>=0;
    if(bflNamed)jobs=jobs.filter(function(j){return !(j.reinterpreted&&norm(j.brand).indexOf(" ")<0&&(norm(bfl.line)+" ").indexOf(norm(j.brand)+" ")===0)});
    var bflJob={brand:bfl.brand,line:bfl.line,confidence:vc.confidence,forcePossible:false,reinterpreted:true,trusted:bflNamed};
    if(norm(visClean(vc.brand))!==norm(visClean(vc.line))&&visFiled(vc.brand,vc.line)){bflJob.forcePossible=true;bflJob.trusted=false;jobs.push(bflJob)}else jobs.unshift(bflJob);
@@ -1459,7 +1470,7 @@ function visionCandidates(resp){
    var nb=variants[vi],nl=norm(visClean(vc2.line||""));
    if(nl&&nl.indexOf(nb)===0)nl=nl.slice(nb.length).trim();
    for(i=0;i<NAME_INDEX.length;i++){if(norm(NAME_INDEX[i].brand)===nb&&norm(NAME_INDEX[i].line)===nl&&!(NAME_INDEX[i].line&&TC_PACK_LINE.test(norm(NAME_INDEX[i].line)))){e=NAME_INDEX[i];break}}
-   if(!e&&nl){for(i=0;i<NAME_INDEX.length;i++){var y=NAME_INDEX[i];if(norm(y.brand)===nb&&norm(y.line)&&!(y.line&&TC_PACK_LINE.test(norm(y.line)))&&(norm(y.line).indexOf(nl)>=0||nl.indexOf(norm(y.line))>=0)){var named=(" "+norm(resp.readable_text||"")+" ").indexOf(" "+norm(y.line)+" ")>=0;if(!e||named)e=y;if(named)break}}}
+   if(!e&&nl){var best=0;for(i=0;i<NAME_INDEX.length;i++){var y=NAME_INDEX[i];if(norm(y.brand)===nb&&norm(y.line)&&!(y.line&&TC_PACK_LINE.test(norm(y.line)))&&(norm(y.line).indexOf(nl)>=0||nl.indexOf(norm(y.line))>=0)){var named=visWords(resp.readable_text).indexOf(visWords(y.line))>=0;if(named?norm(y.line).length>best:!e)e=y;if(named)best=Math.max(best,norm(y.line).length)}}}
    if(!e){var bl=NAME_INDEX.filter(function(z){return norm(z.brand)===nb});if(bl.length===1&&!(bl[0].line&&TC_PACK_LINE.test(norm(bl[0].line))))e=bl[0]
     /* Scanner V2 (2026-11-19): a brand-only read (the band
        names the brand and NO line — the El Mago band is exactly this)
