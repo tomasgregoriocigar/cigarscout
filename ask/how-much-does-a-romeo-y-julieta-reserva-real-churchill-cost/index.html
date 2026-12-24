@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#2b1d10">
+<meta name="theme-color" content="#ffffff">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,16 +39,16 @@
 }
 </script>
 <style>
-article.qa{background:#fff;border:1px solid #e5d9bd;border-radius:14px;padding:22px 24px;margin:0 0 22px;box-shadow:0 2px 10px rgba(43,29,16,.06)}
+article.qa{background:#fff;border:1px solid #c9ced4;border-radius:14px;padding:22px 24px;margin:0 0 22px;box-shadow:0 2px 10px rgba(17,19,21,.06)}
 article.qa .qmeta{font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:var(--warn);margin:0 0 8px;font-weight:700}
 article.qa .a p{margin:0 0 10px}
 article.qa .a p:last-child{margin-bottom:0}
 .qnav{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}
-.qnav a{background:#fff;border:1px solid #d8c49a;border-radius:999px;padding:9px 16px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.qnav a{background:#fff;border:1px solid #c9ced4;border-radius:999px;padding:9px 16px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 </style>
 </head>
 <body>
-<div id="tcBackBar" style="position:sticky;top:0;z-index:65;display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#171310;border-bottom:1px solid #3a322a"><button type="button" onclick="tcGoBack()" style="color:#ffe1a1;background:#2b241d;border:1px solid #d8a94e;border-radius:999px;padding:9px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit">&#8249; Back</button><a href="/app/" style="color:#f5ead9;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #6b543a;border-radius:999px;padding:9px 20px">Home</a></div><script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
+<script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
 <div id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
   <div class="box">
     <h2 id="ag-title">Are you 21 or older?</h2>
@@ -58,23 +58,7 @@ article.qa .a p:last-child{margin-bottom:0}
     
   </div>
 </div>
-<header class="site">
-  <div class="wrap">
-    <div class="brand">
-      <div class="mark">✓</div>
-      <div class="name">Trusted<b>Cigar</b></div>
-    </div>
-    <nav class="main">
-      
-      <a href="/prices.html">Price checks</a>
-      
-      <a href="/chart/">The weekly chart</a>
-      <a href="/ask/">Ask Cubichi</a>
-      <a href="/scanner/">Scan a cigar</a>
-      
-    </nav>
-  </div>
-</header>
+<header class="site"><div class="wrap"><button class="bk" type="button" aria-label="Back" onclick="tcGoBack()"></button><a class="name" href="/">TrustedCigar</a><nav class="main" aria-label="Main"><a href="/scanner/">Scan</a><a href="/ask/" aria-current="page">Ask</a><a href="/chart/">Chart</a></nav></div></header>
 <section>
 <div class="wrap">
 <p class="ev" style="margin-bottom:10px"><a href="/ask/">Ask Cubichi</a> &middot; Questions smokers ask, answered from verified data</p>
@@ -82,7 +66,7 @@ article.qa .a p:last-child{margin-bottom:0}
 <p class="sub">Answered by <strong>Cubichi</strong>, TrustedCigar's cigar expert, from the verified price catalogue. See each cigar's catalogue page for its current verified per-stick prices. Published November 14, 2026.</p>
 </div>
 </section>
-<section style="background:#fbf6ea">
+<section style="background:#f5f6f7">
 <div class="wrap">
 <article class="qa">
 <p class="qmeta">Ask Cubichi &middot; Answered November 14, 2026</p>
@@ -109,7 +93,7 @@ article.qa .a p:last-child{margin-bottom:0}
 <p class="ev" style="margin-top:14px">Have a question of your own? <a href="/ask/">Ask Cubichi</a> and the answer posts here once it is checked against the data.</p>
 </div>
 </section>
-<section style="background:#f3e9d4">
+<section style="background:#f5f6f7">
   <div class="wrap">
     <h2 class="sec">Scan first, ask second</h2>
     <p class="sub">Half the questions Cubichi gets start with a cigar already in someone's hand. Scan it in the app and you get the match on the spot, prices and all, and the scan saves to your History with the prices it carried that day. Then ask Cubichi what to smoke next.</p>

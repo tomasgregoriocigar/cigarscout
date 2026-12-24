@@ -21,41 +21,41 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#2b1d10">
+<meta name="theme-color" content="#ffffff">
 <style>
-:root{--amber:#d8a94e;--cigar:#2b1d10;--ink:#241c14;--paper:#fbf6ea;--warn:#a3541f}
+:root{--cigar:#0b6b3a}
 body{background:var(--paper);color:var(--ink)}
 .survey-wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
-.counter-card{background:#171310;color:#f5ead9;border-radius:18px;padding:30px 28px;text-align:center;box-shadow:0 10px 30px rgba(43,29,16,.28)}
-.counter-num{font-size:64px;font-weight:800;line-height:1;color:#ffe1a1;margin:6px 0 2px}
-.counter-of{font-size:19px;color:#e8dcc4}
-.counter-label{font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:#cbb58d;margin-top:8px}
-.counter-bar{height:12px;background:#2b241d;border-radius:999px;margin:18px auto 4px;max-width:520px;overflow:hidden}
+.counter-card{background:#f5f6f7;color:#111315;border-radius:18px;padding:30px 28px;text-align:center;box-shadow:0 10px 30px rgba(17,19,21,.28)}
+.counter-num{font-size:64px;font-weight:800;line-height:1;color:#0b6b3a;margin:6px 0 2px}
+.counter-of{font-size:19px;color:#4a4f55}
+.counter-label{font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:#4a4f55;margin-top:8px}
+.counter-bar{height:12px;background:#dfe3e7;border-radius:999px;margin:18px auto 4px;max-width:520px;overflow:hidden}
 .counter-fill{height:100%;background:var(--amber);border-radius:999px}
-.why{background:#fff;border:1px solid #e5d9bd;border-radius:14px;padding:22px 24px;margin:22px 0;box-shadow:0 2px 10px rgba(43,29,16,.06)}
+.why{background:#fff;border:1px solid #c9ced4;border-radius:14px;padding:22px 24px;margin:22px 0;box-shadow:0 2px 10px rgba(17,19,21,.06)}
 .why p{margin:0 0 10px}.why p:last-child{margin-bottom:0}
-fieldset.q{background:#fff;border:1px solid #e5d9bd;border-radius:14px;padding:22px 24px;margin:0 0 22px;box-shadow:0 2px 10px rgba(43,29,16,.06)}
+fieldset.q{background:#fff;border:1px solid #c9ced4;border-radius:14px;padding:22px 24px;margin:0 0 22px;box-shadow:0 2px 10px rgba(17,19,21,.06)}
 fieldset.q legend{font-size:21px;font-weight:700;padding:0 6px}
-.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid #e5d9bd;border-radius:10px;margin:0 0 10px;cursor:pointer;background:#fffdf7}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid #c9ced4;border-radius:10px;margin:0 0 10px;cursor:pointer;background:#fff}
 .opt:hover{border-color:var(--amber)}
-.opt input{margin-top:4px;accent-color:#a3541f;width:18px;height:18px}
+.opt input{margin-top:4px;accent-color:#0b6b3a;width:18px;height:18px}
 .opt .t{font-size:17px}
-.prize{background:#fdf3da;border:1px solid var(--amber);border-radius:14px;padding:20px 24px;margin:0 0 22px}
+.prize{background:#f1f8f3;border:1px solid var(--amber);border-radius:14px;padding:20px 24px;margin:0 0 22px}
 .prize h3{margin:0 0 8px;font-size:19px}
 .prize p{margin:0 0 8px}.prize p:last-child{margin-bottom:0}
 .emailrow{margin:0 0 18px}
 .emailrow label{display:block;font-weight:600;margin-bottom:6px}
-.emailrow input{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #d9c9a3;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
-.submitbtn{display:block;width:100%;padding:16px;background:var(--cigar);color:#ffe1a1;border:none;border-radius:12px;font-size:19px;font-weight:700;cursor:pointer;font-family:inherit}
+.emailrow input{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #c9ced4;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+.submitbtn{display:block;width:100%;padding:16px;background:var(--cigar);color:#fff;border:none;border-radius:12px;font-size:19px;font-weight:700;cursor:pointer;font-family:inherit}
 .submitbtn:disabled{opacity:.55;cursor:default}
-.fineprint{font-size:13px;color:#6d5c43;margin-top:14px;text-align:center}
-.thanks{display:none;background:#171310;color:#f5ead9;border-radius:18px;padding:30px 28px;text-align:center}
-.thanks h2{color:#ffe1a1;margin:0 0 10px}
-.err{display:none;color:#a31f1f;font-weight:600;margin:0 0 12px}
+.fineprint{font-size:13px;color:#4a4f55;margin-top:14px;text-align:center}
+.thanks{display:none;background:#f1f8f3;color:#111315;border-radius:18px;padding:30px 28px;text-align:center}
+.thanks h2{color:#0b6b3a;margin:0 0 10px}
+.err{display:none;color:#b3382e;font-weight:600;margin:0 0 12px}
 </style>
 </head>
 <body>
-<div id="tcBackBar" style="position:sticky;top:0;z-index:65;display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#171310;border-bottom:1px solid #3a322a"><button type="button" onclick="tcGoBack()" style="color:#ffe1a1;background:#2b241d;border:1px solid #d8a94e;border-radius:999px;padding:9px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit">&#8249; Atrás</button><a href="/app/" style="color:#f5ead9;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #6b543a;border-radius:999px;padding:9px 20px">Inicio</a></div><script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
+<script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
 
 <div id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
   <div class="box">
@@ -67,20 +67,7 @@ fieldset.q legend{font-size:21px;font-weight:700;padding:0 6px}
   </div>
 </div>
 
-<header class="site">
-  <div class="wrap">
-    <div class="brand">
-      <div class="mark">✓</div>
-      <div class="name">Trusted<b>Cigar</b></div>
-    </div>
-    <nav class="main">
-      
-      <a href="/scanner/">Escáner</a>
-      <a href="/chart/">La tabla semanal</a>
-      <a href="/ask/">Pregúntale a Cubichi</a>
-    </nav>
-  </div>
-</header>
+<header class="site"><div class="wrap"><button class="bk" type="button" aria-label="Volver" onclick="tcGoBack()"></button><a class="name" href="/">TrustedCigar</a><nav class="main" aria-label="Main"><a href="/scanner/">Escáner</a><a href="/ask/">Dudas</a><a href="/chart/">Tabla</a></nav></div></header>
 
 <main class="survey-wrap">
   <h1>La Encuesta de los 1,000 Fumadores</h1>

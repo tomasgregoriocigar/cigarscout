@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="tcBackBar" style="position:sticky;top:0;z-index:65;display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#171310;border-bottom:1px solid #3a322a"><button type="button" onclick="tcGoBack()" style="color:#ffe1a1;background:#2b241d;border:1px solid #d8a94e;border-radius:999px;padding:9px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit">&#8249; Back</button><a href="/app/" style="color:#f5ead9;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #6b543a;border-radius:999px;padding:9px 20px">Home</a></div><script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
+<script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
 
 <div id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
   <div class="box">
@@ -28,16 +28,7 @@
     
   </div>
 </div>
-<header class="site">
-  <div class="wrap">
-    <div class="brand"><div class="mark">✓</div><div class="name">Trusted<b>Cigar</b></div></div>
-    <nav class="main">
-      <a href="index.html">Home</a>
-      <a href="prices.html">Price checks</a>
-      <a href="/scanner/">Scan a cigar</a>
-    </nav>
-  </div>
-</header>
+<header class="site"><div class="wrap"><button class="bk" type="button" aria-label="Back" onclick="tcGoBack()"></button><a class="name" href="/">TrustedCigar</a><nav class="main" aria-label="Main"><a href="/scanner/">Scan</a><a href="/ask/">Ask</a><a href="/chart/">Chart</a></nav></div></header>
 
 <section>
   <div class="wrap">

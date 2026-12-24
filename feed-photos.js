@@ -16,3 +16,26 @@ if (window.TC_FEED_PHOTOS_ENABLED) {
   tcFeedPhotoStyle.textContent = "img.tc-feed-photo{display:inline-block!important}";
   document.head.appendChild(tcFeedPhotoStyle);
 }
+
+/* Cigar page look (Dec 23, 2026). Generated pages are not touched: this gives them the same
+   header links as every other page, a white browser bar, green Verified dates and the Lowest
+   pill. It never changes a price, a date, a link or the row order. */
+if (/\/cigars\//.test(location.pathname)) {
+  document.addEventListener("DOMContentLoaded", function () {
+    var t = document.querySelector('meta[name="theme-color"]'); if (t) { t.content = "#ffffff"; }
+    var n = document.querySelector("header.site nav.main");
+    if (n) { n.innerHTML = '<a href="/scanner/">Scan</a><a href="/ask/">Ask</a><a href="/chart/">Chart</a>'; }
+    var w = document.querySelector("header.site .name");
+    if (w) { w.innerHTML = '<a href="/" style="color:inherit;text-decoration:none">TrustedCigar</a>'; }
+    setTimeout(function () { /* after verified-expiry.js has set the labels */
+      var low = null;
+      [].forEach.call(document.querySelectorAll("table.index tr[data-ps]"), function (r) {
+        var d = r.cells[2];
+        if (!d || !/^Verified /.test(d.textContent)) { return; }
+        d.className = "ok";
+        if (!low || +r.getAttribute("data-ps") < +low.getAttribute("data-ps")) { low = r; }
+      });
+      if (low) { low.className = "low"; }
+    }, 0);
+  });
+}
