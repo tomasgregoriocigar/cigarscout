@@ -28,6 +28,14 @@ window.tcTrack = function (u) {
   return id ? "https://www.awin1.com/cread.php?awinmid=" + id + "&awinaffid=3185210&ued=" + encodeURIComponent(u) : u;
 };
 
+/* Pack size beside a price. The build's own wording (pack_label) wins. Without it the size alone is
+   stated, because the data does not say whether 20 cigars are a box or a bundle. */
+window.tcPack = function (p) {
+  if (p.pack_label) { return String(p.pack_label); }
+  var n = +p.pack_size;
+  return !n ? "" : n === 1 ? "Single" : n < 10 ? n + "-pack" : n + " cigars";
+};
+
 /* Cigar page look (Dec 23, 2026). Generated pages are not touched: this gives them the same
    header links as every other page, a white browser bar, green Verified dates and the Lowest
    pill. It never changes a price, a date, a link or the row order. */
