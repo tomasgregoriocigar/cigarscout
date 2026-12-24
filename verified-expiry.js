@@ -86,7 +86,7 @@
       rec = plan[i];
       if (rec.cell && rec.ms !== null && rec.tier === "verified") {
         rec.cell.textContent =
-          (rec.survives ? "Verified " : "Last seen ") + fmtDate(rec.ms);
+          fmtDate(rec.ms);
       }
     }
     if (table.getAttribute("data-headline") !== "priced") { return; }
@@ -102,21 +102,21 @@
     var lede = document.querySelector(".sub");
     if (lede) {
       lede.textContent =
-        "TrustedCigar has verified this cigar's per-stick price at " +
+        "TrustedCigar has checked this cigar's per-stick price at " +
         vn + " " + rword(vn) + ". Prices below are the latest checked " +
         "price per stick at each retailer — no estimates, no scraped " +
         "list prices.";
     }
     if (full) {
       document.title = full + " — " + rng +
-        " per stick, verified | TrustedCigar";
+        " per stick | TrustedCigar";
     }
     var meta = document.querySelector('meta[name="description"]');
     if (meta && full && latest !== null) {
       var cur = meta.getAttribute("content") || "";
       var mm = /(\. MSRP \$[0-9,]+\.[0-9]{2} per stick\.)/.exec(cur);
       meta.setAttribute("content",
-        full + ": verified per-stick prices " + rng + " at " + vn +
+        full + ": per-stick prices " + rng + " at " + vn +
         " " + rword(vn) + ", checked on each retailer's own page, " +
         "most recently " + fmtDate(latest) + (mm ? mm[1] : "") +
         " Compare the true cost — shipping and checkout fees change " +

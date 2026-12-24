@@ -209,3 +209,6 @@ table.index tr.low{background:#f1f8f3}
 table.index tr.low td:first-child::after{content:"Lowest";display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--amber);color:#fff;font-size:12px;font-weight:700;line-height:1.35}
 .cub{flex:none;width:56px !important;height:56px !important;max-width:none !important;border-radius:50% !important;object-fit:cover;box-shadow:none !important}
 @media (max-width:640px){section{padding:26px 0}}
+
+/* Older prices, plain dates (Dec 23, 2026) */
+table.index tr.old td:nth-child(2),table.index tr.old td:nth-child(3){color:var(--muted)}

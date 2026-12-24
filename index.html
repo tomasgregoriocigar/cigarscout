@@ -54,8 +54,6 @@
   .res .top small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
   .res h3{font-size:20px;line-height:1.25;letter-spacing:-.2px;margin:2px 0 4px}
   .res .top p{margin:0;font-size:15px;line-height:1.4;color:var(--muted)}
-  .grp{padding:8px 16px;border-top:1px solid #e6e9ec;background:#f5f6f7;font-size:13px;font-weight:700;color:var(--muted)}
-  .grp.ok{color:var(--amber)}
   .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-top:1px solid #e6e9ec}
   .row>div:last-child{text-align:right;flex:none}
   .row b{display:block;font-size:16px;font-weight:600;line-height:1.3}
@@ -244,10 +242,10 @@ document.getElementById('ask').addEventListener('submit',function(e){
 
 /* Today's deals. The cigars come from /deals.json, written by the daily build: nothing is typed into this page.
    {"built":"YYYY-MM-DD","deals":[{"brand","name","page","rows":[{"vendor","pack","ps","checked","tier","url"}]}]}
-   A price reads Checked only inside 14 days of the visitor's date (New York), the same rule as verified-expiry.js.
+   A box lists the prices read in the last 14 days; the cigar's own page has them all.
    The section stays hidden if the file is missing, more than 2 days old, or holds no box that still passes. */
 (function(){
-  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DAY=864e5,grid=document.getElementById('dgrid');
+  var DAY=864e5,grid=document.getElementById('dgrid');
   function ms(s){ var p=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); return p?Date.UTC(+p[1],p[2]-1,+p[3]):null; }
   function today(){
     if(window.__TC_TODAY) return ms(window.__TC_TODAY);
@@ -259,23 +257,23 @@ document.getElementById('ask').addEventListener('submit',function(e){
     var by={};
     d.rows.forEach(function(r){
       r.at=ms(r.checked); if(r.at===null||!(r.ps>0)||!r.pack||!/^https:\/\//.test(r.url||'')) return;
-      r.ok=r.tier==='verified'&&Math.round((now-r.at)/DAY)<14;
+      r.ok=window.tcRecent(r.checked,r.tier);
       var o=by[r.vendor]; if(!o||(r.ok&&!o.ok)||(r.ok===o.ok&&r.ps<o.ps)) by[r.vendor]=r;
     });
     var all=Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return (b.ok-a.ok)||(a.ps-b.ps); });
     if(all.length<4||!all[1].ok||all[0].ps>all[1].ps*.95||all.some(function(r){ return r.ps<all[0].ps; })) return null;
-    var c=el('article','res'),t=el('div','top'),g=null;
+    var c=el('article','res'),t=el('div','top');
     t.appendChild(el('small','',d.brand)); t.appendChild(el('h3','',d.name));
-    t.appendChild(el('span','save',Math.round((1-all[0].ps/all[1].ps)*100)+'% under the next checked price')); c.appendChild(t);
+    t.appendChild(el('span','save',Math.round((1-all[0].ps/all[1].ps)*100)+'% less than the next price here')); c.appendChild(t);
     all.forEach(function(r,i){
-      if(g!==r.ok){ g=r.ok; c.appendChild(el('div','grp'+(r.ok?' ok':''),r.ok?'Checked in the last 14 days':'Last seen earlier')); }
-      var dt=new Date(r.at),a=el('a','row'+(r.ok?' ok':'')+(i===0?' low':'')),x=el('div'),y=el('div');
+      if(!r.ok) return;
+      var a=el('a','row'+(r.ok?' ok':'')+(i===0?' low':'')),x=el('div'),y=el('div');
       a.href=window.tcTrack?window.tcTrack(r.url):r.url; a.rel='nofollow sponsored noopener'; a.target='_blank';
       x.appendChild(el('b','',r.vendor)); x.appendChild(el('small','',r.pack));
-      y.appendChild(el('span','p','$'+r.ps.toFixed(2))); y.appendChild(el('small','d',(r.ok?'Checked ':'Last seen ')+MON[dt.getUTCMonth()]+' '+dt.getUTCDate()));
+      y.appendChild(el('span','p','$'+r.ps.toFixed(2))); y.appendChild(el('small','d',window.tcDay(r.checked)));
       a.appendChild(x); a.appendChild(y); c.appendChild(a);
     });
-    if(/^\/cigars\/[a-z0-9-]+\.html$/.test(d.page||'')){ var s=el('a','see','See this cigar'); s.href=d.page; c.appendChild(s); }
+    if(/^\/cigars\/[a-z0-9-]+\.html$/.test(d.page||'')){ var s=el('a','see','See every price'); s.href=d.page; c.appendChild(s); }
     return c;
   }
   fetch('/deals.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){

@@ -36,9 +36,24 @@ window.tcPack = function (p) {
   return !n ? "" : n === 1 ? "Single" : n < 10 ? n + "-pack" : n + " cigars";
 };
 
+/* One date rule everywhere (Dec 23, 2026). A price shows the day it was read, and nothing else: no "Verified",
+   no "Last seen". Prices read in the last 14 days come first, cheapest at the top; older ones follow in gray. */
+window.tcDay = function (iso) {
+  var p = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+  if (!p) { return ""; }
+  var y = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric" }).format(new Date());
+  return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][p[2] - 1] + " " + (+p[3]) + (p[1] === y ? "" : ", " + p[1]);
+};
+window.tcRecent = function (iso, tier) {
+  var p = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+  if (!p || tier !== "verified") { return false; }
+  var q = (window.__TC_TODAY || new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())).split("-");
+  return Math.round((Date.UTC(+q[0], q[1] - 1, +q[2]) - Date.UTC(+p[1], p[2] - 1, +p[3])) / 864e5) < 14;
+};
+
 /* Cigar page look (Dec 23, 2026). Generated pages are not touched: this gives them the same
-   header links as every other page, a white browser bar, green Verified dates and the Lowest
-   pill. It never changes a price, a date, a link or the row order. */
+   header links as every other page, a white browser bar, plain dates, recent prices first and the
+   Lowest pill. It never changes a price, a date or a link. */
 if (/\/cigars\//.test(location.pathname)) {
   document.addEventListener("DOMContentLoaded", function () {
     var t = document.querySelector('meta[name="theme-color"]'); if (t) { t.content = "#ffffff"; }
@@ -50,15 +65,24 @@ if (/\/cigars\//.test(location.pathname)) {
       var t = window.tcTrack(a.href);
       if (t !== a.href) { a.href = t; a.rel = "nofollow sponsored"; }
     });
-    setTimeout(function () { /* after verified-expiry.js has set the labels */
-      var low = null;
-      [].forEach.call(document.querySelectorAll("table.index tr[data-ps]"), function (r) {
-        var d = r.cells[2];
-        if (!d || !/^Verified /.test(d.textContent)) { return; }
-        d.className = "ok";
-        if (!low || +r.getAttribute("data-ps") < +low.getAttribute("data-ps")) { low = r; }
+    setTimeout(function () { /* after verified-expiry.js, which this replaces on screen */
+      var rows = [].slice.call(document.querySelectorAll("table.index tr")).filter(function (r) { return r.cells.length > 2 && r.cells[0].tagName === "TD"; }), old = 0;
+      if (!rows.length || !rows.some(function (r) { return /\$\d/.test(r.cells[1].textContent); })) { return; }
+      rows.forEach(function (r, i) {
+        var iso = r.getAttribute("data-checked"), d = r.cells[2];
+        r.tcNew = window.tcRecent(iso, r.getAttribute("data-tier")); r.tcAt = i;
+        d.textContent = iso ? window.tcDay(iso) : d.textContent.replace(/^\s*(Verified|Last seen)\s+/, "");
+        d.className = r.tcNew ? "ok" : ""; r.className = r.tcNew ? "" : "old"; if (!r.tcNew) { old++; }
       });
-      if (low) { low.className = "low"; }
+      if (rows[0].getAttribute("data-ps")) {
+        rows.sort(function (a, b) { return (b.tcNew - a.tcNew) || (a.getAttribute("data-ps") - b.getAttribute("data-ps")) || (a.tcAt - b.tcAt); });
+        rows.forEach(function (r) { r.parentNode.appendChild(r); });
+        if (rows[0].tcNew) { rows[0].className = "low"; }
+      }
+      var s = document.querySelector("p.sub"); if (s && /price per stick at each/.test(s.textContent)) { s.textContent = "The latest price per stick we have from each store, with the day we read it."; }
+      [].forEach.call(document.querySelectorAll("p.ev"), function (e) {
+        if (/reads Verified|Last seen/.test(e.textContent)) { e.textContent = "Every price was read on the store's own page, on the day shown." + (old && old < rows.length ? " Gray prices are older or may have changed." : ""); }
+      });
     }, 0);
   });
 }
