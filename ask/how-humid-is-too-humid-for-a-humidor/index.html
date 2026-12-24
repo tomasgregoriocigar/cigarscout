@@ -109,9 +109,9 @@ article.qa .a p:last-child{margin-bottom:0}
 <p><a href="/terms.html">Terms of use</a></p></footer>
 <script>
   var gate=document.getElementById('agegate');
-  try{ if(sessionStorage.getItem('tc-age')==='1'){ gate.style.display='none'; } }catch(e){}
+  try{ if(sessionStorage.getItem('tc-age')==='1'||Date.now()-(parseInt(localStorage.getItem('tc-age-ts')||'0',10)||0)<30*24*60*60*1000){ gate.style.display='none'; } }catch(e){}
   document.getElementById('ag-yes').addEventListener('click',function(){
-    try{ sessionStorage.setItem('tc-age','1'); }catch(e){}
+    try{ sessionStorage.setItem('tc-age','1'); localStorage.setItem('tc-age-ts',String(Date.now())); }catch(e){}
     gate.style.display='none';
   });
   document.getElementById('ag-no').addEventListener('click',function(){
