@@ -66,6 +66,25 @@ button.bk::before{content:"";width:10px;height:10px;margin-left:4px;border:solid
 body{padding-top:0}header.site{margin:0 -16px 20px}header.site button{max-width:none;outline-offset:-4px}h1{font-size:28px;letter-spacing:-.6px;line-height:1.2}.sub{font-size:16px}
 @media (min-width:821px){header.site{margin:0 0 24px}}
 #verdict tr:has(+tr.go) td{border-bottom:0;padding-bottom:0}#verdict tr.go td{padding-top:0}#verdict tr.go a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--gold)}
+
+#btnBand{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;margin-top:0;font-size:18px}
+#btnBandUpload,#btnSearch{min-height:50px;text-align:center;font-size:16px;border:1.5px solid var(--ink)}
+.tip{margin-top:10px;font-size:14px}.small{font-size:14px}
+.card.hero .status{margin-top:6px;font-size:14px}
+label[for=q]{display:block;font-size:17px}input[type=text]{min-height:50px}
+.card.build{border:0;padding:0 2px;font-size:13px}
+#scanAgainBar{position:static;margin-top:16px}#scanAgainBar button{box-shadow:none;background:#fff;color:var(--ink);border:1.5px solid var(--ink);min-height:50px;font-size:16px}
+#verdict{padding:0;overflow:hidden;border:1px solid var(--line)}#verdict>*{margin-left:16px;margin-right:16px}#verdict>.name{margin-top:16px;font-size:22px;line-height:1.25;letter-spacing:-.3px}#verdict>p{font-size:15px;line-height:1.5}
+#verdict>table{display:block;width:auto;margin:14px 0;font-size:15px}#verdict>table tbody{display:block}#verdict>table tr:has(th){display:none}
+#verdict tr.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;padding:13px 16px 0;border-top:1px solid #e6e9ec}
+#verdict tr.pr td{display:block;padding:0;border:0}
+#verdict tr.pr td:nth-child(1){grid-row:1/span 2;font-size:16.5px;font-weight:600;line-height:1.35}
+#verdict tr.pr td:nth-child(2){grid-column:2;text-align:right;font-size:20px;font-weight:700;line-height:1.3;white-space:nowrap;color:var(--muted)}#verdict tr.pr.ok td:nth-child(2){color:var(--ink)}
+#verdict tr.pr td:nth-child(3){grid-column:2;text-align:right;font-size:13.5px;font-weight:600}#verdict tr.pr.ok td:nth-child(3){color:var(--gold)}
+#verdict tr.go,#verdict tr.go td{display:block;border:0}#verdict tr.go td{padding:0 16px 4px}
+#verdict tr.pr.ok:first-child,#verdict tr:has(th)+tr.pr.ok,#verdict tr:has(th)+tr.pr.ok+tr.go{background:#f1f8f3}
+#verdict tr:has(th)+tr.pr.ok td:nth-child(1)::after{content:"Lowest";display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;vertical-align:1px}
+#verdict tr.pr:not(:has(+tr.go)){padding-bottom:12px}
 </style>
 <script src="/feed-photos.js"></script></head><body>
 <div id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
@@ -81,41 +100,22 @@ body{padding-top:0}header.site{margin:0 -16px 20px}header.site button{max-width:
 <script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
 <header class="site"><div class="wrap"><button class="bk" type="button" aria-label="Back" onclick="tcGoBack()"></button><a class="name" href="/">TrustedCigar</a><nav class="main" aria-label="Main"><a href="/scanner/" aria-current="page">Scan</a><a href="/ask/">Ask</a><a href="/chart/">Chart</a></nav></div></header>
 <header class="ttl"><h1>Scan a cigar</h1>
-<div class="sub">Photograph the band and see every verified price per stick, with its date.</div><details class="how"><summary>How it works, and what happens to your photo</summary><div class="sub">Check a cigar before you buy it. Start with the band: photograph it and see every verified price per stick across the retailers we track, each read from the retailer itself. Two bands on the stick? Photograph each one — every band adds evidence. A band photo is sent to our vision reader for the read and is never kept by us — a small copy stays on your phone only, for your own scan history. No account. We count successful scans in aggregate, no name attached, to learn which cigars smokers reach for and price those first.</div></details></header>
+<div class="sub">Photograph the band and see every verified price per stick, with its date.</div></header>
 
 <div id="scanAgainBar" style="display:none"><button id="btnScanAgain">Scan another cigar</button></div>
-<div class="card" id="histCard">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<div style="font-weight:700">History — your last scans</div>
-<button id="btnHist" class="secondary" style="width:auto;margin:0;padding:8px 16px">Show</button>
-</div>
-<div id="histBody" style="display:none">
-<div id="histList"></div>
-<div style="margin-top:10px;border-top:1px solid #c9ced4;padding-top:10px">
-<div class="small">Your scan history holds your last 5 scans on this phone, each with the prices it saw, date-stamped.</div>
-<div style="margin-top:10px;border-top:1px solid #c9ced4;padding-top:10px">
-<div class="small"><b>Found-it alerts.</b> When we price a cigar you scanned, a dot appears on your home screen icon and you get one notification. Nothing else, ever.</div>
-<button id="btnAlerts" class="secondary" style="margin-top:8px">Turn on found-it alerts</button>
- <div id="alertsEmailRow" style="display:none;margin-top:8px"><input id="alertsEmail" type="email" placeholder="you@email.com" autocomplete="email" style="width:100%;box-sizing:border-box;padding:10px;border:2px solid #0b6b3a;border-radius:10px;font-size:16px"><button id="alertsSave" class="secondary" style="margin-top:6px;width:100%">Save email and turn on alerts</button></div>
-<div class="small" id="alertsMsg" style="margin-top:6px"></div>
-</div>
-</div>
-</div>
-</div>
 <div id="scanEfforts">
-<div class="card hero"><div style="font-weight:700">Step 1 — Scan or upload the band</div>
-<div class="small">The band names the cigar. On a phone, photograph it; on a computer, upload a picture of it — same read either way. Straight-on, fill the frame, mind the glare. <b>Two bands on the stick? Photograph each one</b> — after the first read you'll get the chance to add the other, and the reads combine.</div>
-<button id="btnBand">Take a photo of the band</button>
-<div class="row"><button id="btnBandUpload" class="secondary">Upload a band photo</button></div>
+<div class="card hero">
+<button id="btnBand"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take a photo of the band</button>
+<div class="row"><button id="btnBandUpload" class="secondary">Upload a photo or screenshot</button></div>
+<div class="small tip">Fill the frame and avoid glare. Two bands? Take one photo of each: you can add the second after the first read.</div>
 <input id="bandInput" type="file" accept="image/*" capture="environment" style="display:none">
 <input id="bandUploadInput" type="file" accept="image/*" style="display:none">
 <div class="status" id="status">Photograph the band to start.</div>
 </div>
 
-<div class="card"><div style="font-weight:700">Or type the band (brand + line)</div>
-<div class="small">Type the brand or line on the band:</div>
+<div class="card"><label for="q" style="font-weight:700">Or type the name</label>
 <input type="text" id="q" placeholder="e.g. Padron 1964, Oliva Serie V, La Aroma de Cuba">
-<button id="btnSearch">Identify</button><div class="small" id="searchStatus" style="margin-top:8px">Loading catalogue data…</div>
+<button id="btnSearch" class="secondary">Find it</button><div class="small" id="searchStatus" style="margin-top:8px">Loading catalogue data…</div>
 <div id="lineResults"></div></div>
 </div>
 <div class="card" id="vitolaCard" style="display:none"><div style="font-weight:700">Pick the vitola in your hand</div>
@@ -156,7 +156,26 @@ body{padding-top:0}header.site{margin:0 -16px 20px}header.site button{max-width:
 <button class="secondary tcInstallDismiss" type="button">Not now</button>
 </div>
 </div>
-<div class="card"><div style="font-weight:700">The catalogue behind this scanner</div><!-- TrustedCigar scanner, build 2026-12-04.1 -->
+<div class="card" id="histCard">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="font-weight:700">History — your last scans</div>
+<button id="btnHist" class="secondary" style="width:auto;margin:0;padding:8px 16px">Show</button>
+</div>
+<div id="histBody" style="display:none">
+<div id="histList"></div>
+<div style="margin-top:10px;border-top:1px solid #c9ced4;padding-top:10px">
+<div class="small">Your scan history holds your last 5 scans on this phone, each with the prices it saw, date-stamped.</div>
+<div style="margin-top:10px;border-top:1px solid #c9ced4;padding-top:10px">
+<div class="small"><b>Found-it alerts.</b> When we price a cigar you scanned, a dot appears on your home screen icon and you get one notification. Nothing else, ever.</div>
+<button id="btnAlerts" class="secondary" style="margin-top:8px">Turn on found-it alerts</button>
+ <div id="alertsEmailRow" style="display:none;margin-top:8px"><input id="alertsEmail" type="email" placeholder="you@email.com" autocomplete="email" style="width:100%;box-sizing:border-box;padding:10px;border:2px solid #0b6b3a;border-radius:10px;font-size:16px"><button id="alertsSave" class="secondary" style="margin-top:6px;width:100%">Save email and turn on alerts</button></div>
+<div class="small" id="alertsMsg" style="margin-top:6px"></div>
+</div>
+</div>
+</div>
+</div>
+<details class="how"><summary>How it works, and what happens to your photo</summary><div class="sub">Check a cigar before you buy it. Start with the band: photograph it and see every verified price per stick across the retailers we track, each read from the retailer itself. Two bands on the stick? Photograph each one — every band adds evidence. A band photo is sent to our vision reader for the read and is never kept by us — a small copy stays on your phone only, for your own scan history. No account. We count successful scans in aggregate, no name attached, to learn which cigars smokers reach for and price those first.</div></details>
+<div class="card build"><div style="font-weight:700">The catalogue behind this scanner</div><!-- TrustedCigar scanner, build 2026-12-04.1 -->
 <div class="small" id="buildstamp">Scanner build: 2026-12-04.1</div></div>
 <div class="card" id="tcAppCard"><div style="font-weight:700">Put TrustedCigar on your phone</div>
 <div id="tcAppForm">
@@ -659,7 +678,7 @@ function tcAboutHtml(c){
 }
 function tcPriceRow(p,fresh){
  var ph=(window.TC_FEED_PHOTOS_ENABLED===true&&p.img)?"<img class='tc-feed-photo' src='"+esc(p.img).replace(/'/g,"&#39;")+"' alt='"+esc(p.img_title||"").replace(/'/g,"&#39;")+"' loading='lazy' onerror='this.remove()'>":"";
- return "<tr><td>"+ph+esc(p.vendor)+(HIDDEN_COST[p.vendor]?"<br><span class='warn'>⚠ Hidden-cost warning: "+esc(HIDDEN_COST[p.vendor])+"</span>":"")+"</td><td>$"+p.per_stick.toFixed(2)+" / stick</td><td class='small'>"+(fresh?"Verified ":"Last seen ")+tcVerDate(p.checked_at)+(p.feed_absent?" — Not in Famous's current feed":"")+"</td></tr>"+tcGoRow(p);
+ return "<tr class='pr"+(fresh?" ok":"")+"'><td>"+ph+esc(p.vendor)+(HIDDEN_COST[p.vendor]?"<br><span class='warn'>⚠ Hidden-cost warning: "+esc(HIDDEN_COST[p.vendor])+"</span>":"")+"</td><td>$"+p.per_stick.toFixed(2)+" / stick</td><td class='small'>"+(fresh?"Verified ":"Last seen ")+tcVerDate(p.checked_at)+(p.feed_absent?" — Not in Famous's current feed":"")+"</td></tr>"+tcGoRow(p);
 }
 /* Retailer link under each price row (Dec 23, 2026): the link already in the price data, with the
    commission tracking where TrustedCigar has a programme. Opens the retailer's own page. */
@@ -695,7 +714,7 @@ function showVerdict(L,vitola,c){
    v.innerHTML=nameHtml+
    "<div class='meta'>"+[c.length_in?c.length_in+" in":"",(c.length_in&&c.ring_gauge)?"× "+c.ring_gauge+" ring":"",c.strength||"",c.origin||"",c.wrapper?c.wrapper+" wrapper":""].filter(Boolean).join(" · ")+(c.rating?" · Rating "+c.rating+(c.rating_source?" ("+esc(c.rating_source)+")":""):"")+"</div>"+
    head+
-   (c.msrp?"<p class='small'>MSRP: $"+Number(c.msrp).toFixed(2)+" per stick</p>":"<p class='small'>MSRP: not recorded for this cigar</p>")+
+   (c.msrp?"<p class='small'>MSRP: $"+Number(c.msrp).toFixed(2)+" per stick</p>":"")+
    (c.notes?"<p class='small'>Tasting notes: "+esc(c.notes)+(c.profile_source?" ("+esc(c.profile_source)+")":"")+"</p>":"")+
    "<table><tr><th>Retailer</th><th>Per-stick</th><th>Freshness</th></tr>"+rows+"</table>"+
    "<p class='small'><a href='/about-privacy.html' style='color:inherit'>We may earn a commission. It never changes which prices show or their order</a></p>"+
