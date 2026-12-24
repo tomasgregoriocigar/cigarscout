@@ -1373,6 +1373,26 @@ function visTextLineEntries(rt){
  NAME_INDEX.forEach(function(e){var nl=norm(e.line);if(!nl||seenL[nl])return;if(nl.split(" ").length>=2&&nrt.indexOf(" "+nl+" ")>=0){seenL[nl]=1;out.push(e)}});
  return out;
 }
+/* The reader's own brand stands (Dec 23, 2026). The catalogue holds stray words filed as brands ("The",
+   "New", "Serie", "Cuba"), so a line such as "The Judge" was read as the brand "The" and shown ahead of My Father.
+   The as-read brand keeps first place when its brand and line are filed together and either the text names that
+   brand, or the text names no brand beyond the words of the read itself. A line that is another filed brand
+   (Pledge, El Mago, San Lotano) still goes to that brand. */
+function visTrustRead(vc,lb,textBrands,text){
+ var vars=visBrandVariants(vc.brand).map(function(v){return norm(v)}),nl=norm(visClean(vc.line||"")),i,y,b,filed=false,rival=false;
+ for(i=0;i<vars.length;i++)if(nl.indexOf(vars[i]+" ")===0)nl=nl.slice(vars[i].length).trim();
+ var tail=nl.indexOf(lb.nb+" ")===0?nl.slice(lb.nb.length).trim():"";
+ for(i=0;i<NAME_INDEX.length;i++){
+  y=NAME_INDEX[i];b=norm(y.line);if(!b)continue;
+  if(vars.indexOf(norm(y.brand))>=0){if(b===nl||(nl.length>3&&(" "+b+" ").indexOf(" "+nl+" ")>=0)||(b.indexOf(" ")>0&&(" "+nl+" ").indexOf(" "+b+" ")>=0))filed=true}
+  else if(tail&&norm(y.brand)===lb.nb&&(" "+b+" ").indexOf(" "+tail+" ")>=0)rival=true;
+ }
+ var own=vars.some(function(v){return !!textBrands[v]});
+ if(own&&(filed||/^\d+$/.test(lb.nb)||(tail&&!rival&&lb.nb.indexOf(" ")<0)))return true;
+ if(!filed)return false;
+ var words={the:1,"new":1,serie:1,series:1,by:1,el:1,la:1,don:1,no:1};(vars.join(" ")+" "+nl).split(/[^a-z0-9]+/).forEach(function(w){words[w]=1});
+ return !Object.keys(textBrands).some(function(k){return k.split(/[^a-z0-9]+/).some(function(w){return w&&!words[w]})});
+}
 function visionCandidates(resp){
  var out=[],seen={};
  var textBrands=visTextBrands(resp&&resp.readable_text);
@@ -1391,7 +1411,10 @@ function visionCandidates(resp){
   if(lb){
    var readBrands=visBrandVariants(vc.brand).map(function(v){return norm(v)});
    if(readBrands.indexOf(lb.nb)<0){
-    if(textBrands[lb.nb]){
+    if(textBrands[lb.nb]&&visTrustRead(vc,lb,textBrands,resp.readable_text)){
+     jobs[0].trusted=true;
+     if(norm(visClean(vc.line))===lb.nb&&!/^\d+$/.test(lb.nb))jobs.push({brand:lb.brand,line:null,confidence:vc.confidence,forcePossible:true,reinterpreted:true});
+    }else if(textBrands[lb.nb]){
      jobs.unshift({brand:lb.brand,line:null,confidence:vc.confidence,forcePossible:false,reinterpreted:true});
      jobs[1].forcePossible=true;
     }else if(hasTextBrands){
@@ -1401,6 +1424,7 @@ function visionCandidates(resp){
   }
   var bfl=visBrandFieldLine(vc.brand);
   if(bfl)jobs.unshift({brand:bfl.brand,line:bfl.line,confidence:vc.confidence,forcePossible:false,reinterpreted:true});
+  if(norm(visClean(vc.brand))==="cuba aliados")jobs.unshift({brand:"Cuba",line:"Aliados"+(vc.line?" "+vc.line:""),confidence:vc.confidence,forcePossible:false,reinterpreted:true});
   if(norm(visClean(vc.brand))==="joya black"&&!vc.line)jobs.unshift({brand:"Joya de Nicaragua",line:"Black",confidence:vc.confidence,forcePossible:false,reinterpreted:true});
   var aliasT=TC_BRAND_ALIASES[norm(visClean(vc.brand))];
   if(aliasT&&visBrandVariants(vc.brand).indexOf(aliasT)<0)jobs.push({brand:aliasT,line:vc.line,confidence:vc.confidence,forcePossible:false});
@@ -1426,7 +1450,7 @@ function visionCandidates(resp){
   if(e&&norm(e.brand)==="joya"&&norm(e.line)==="black"){for(var ti=0;ti<NAME_INDEX.length;ti++){if(norm(NAME_INDEX[ti].brand)==="joya de nicaragua"&&norm(NAME_INDEX[ti].line)==="black"){e=NAME_INDEX[ti];break}}}
   if(!e)return;
   var k=norm(e.brand)+"||"+norm(e.line);if(seen[k])return;seen[k]=1;
-  var anchored=!!textBrands[norm(e.brand)];
+  var anchored=!!job.trusted||!!textBrands[norm(e.brand)];
   var evid={};(visClean(vc.brand||"")+" "+visClean(vc.line||"")+" "+(resp.readable_text||"")).split(/[^A-Za-z0-9]+/).forEach(function(t){if(t)evid[norm(t)]=1});
   var cand=tcReadLayer({entry:e,brandOnly:!!e.brandOnly,matched:e.tokens.slice(0,4),conf:(typeof vc2.confidence==="number"&&vc2.confidence>=0.5&&!job.forcePossible)?"strong":"possible",vconf:(typeof vc2.confidence==="number"?vc2.confidence:null),viaVision:true,textAnchor:anchored,reinterpreted:!!job.reinterpreted},evid);
   cand.brandOnly=!!cand.entry.brandOnly||!!cand.brandOnly;
@@ -1499,12 +1523,22 @@ function tryVisionBand(file,done){
   try{
    var views=[tcVisionView(img,null,1600),tcVisionView(img,[0.25,0.20,0.75,0.82],1600),tcVisionView(img,[0.05,0.28,0.95,0.88],1600)];
    URL.revokeObjectURL(url);
-   var ctrl=("AbortController" in window)?new AbortController():null;
-   var to=setTimeout(function(){if(ctrl)ctrl.abort()},40000);
+   /* A dropped connection gets one more try before the phone's own lettering reader takes over.
+      A read that ran the full 40 seconds is not sent again, and neither is any answer the reader gave. */
+   (function send(second){
+   var ctrl=("AbortController" in window)?new AbortController():null,slow=false;
+   var to=setTimeout(function(){slow=true;if(ctrl)ctrl.abort()},40000);
+   function dropped(){
+    clearTimeout(to);
+    if(second||slow){window.__tcBandDrop=true;done(false);return}
+    $("bName").textContent="Connection dropped. Trying again…";
+    setTimeout(function(){send(true)},1200);
+   }
    fetch(VISION_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({images:views,image:views[0]}),signal:ctrl?ctrl.signal:undefined})
     .then(function(r){return r.json().then(function(j){return {status:r.status,j:j}})})
     .then(function(res){
      clearTimeout(to);
+     if(res.status>=502&&res.status<=504){dropped();return}
      if(res.j&&res.j.error==="daily_limit"){
       if(bandCands.length){renderBandCandidate()}
       else{renderBandLimit()}
@@ -1523,8 +1557,8 @@ function tryVisionBand(file,done){
       }
      }
      done(false);
-    })
-    .catch(function(){clearTimeout(to);done(false)});
+    },dropped);
+   })(false);
   }catch(e){done(false)}
  },function(){done(false)});
 }
@@ -1538,11 +1572,12 @@ function runBandPhoto(file){
  $("bBtns").style.display="none";
  $("bMoreRow").style.display="none";
  showBandCard();
+ window.__tcBandDrop=false;
  tryVisionBand(file,function(handled){bandMoreMode=false;if(!handled)runBandOcr(file)});
 }
 function runBandOcr(file){
  $("bName").textContent="Reading the band…";
- $("bMeta").textContent="The vision reader couldn't place that one — reading the lettering on your phone instead.";
+ $("bMeta").textContent=window.__tcBandDrop?"We couldn't reach the vision reader. Reading the lettering on your phone instead.":"The vision reader couldn't place that one — reading the lettering on your phone instead.";
  $("bPill").style.display="none";
  $("bLines").innerHTML="The first read takes a little longer while the reading engine loads; after that it's quicker.";
  $("bBtns").style.display="none";
