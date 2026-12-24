@@ -1774,7 +1774,7 @@ function tcResolveMisses(){
   }
   if(!rec)return;
   if(rec.trust_prices&&rec.trust_prices.length){
-   en.prices=rec.trust_prices.map(function(p){return{vendor:p.vendor,per_stick:p.per_stick}});
+   en.prices=rec.trust_prices.map(function(p){return{vendor:p.vendor,per_stick:p.per_stick,pack_size:p.pack_size,pack_label:p.pack_label}});
    en.vitola=rec.vitola||en.vitola; en.found=true; en.found_ts=Date.now(); changed=true;
   } else if(!en.prof&&(rec.strength||rec.notes||rec.wrapper)){
    en.prof={strength:rec.strength||"",wrapper:rec.wrapper||"",origin:rec.origin||"",notes:rec.notes||"",rating:rec.rating||null,rating_source:rec.rating_source||""};
@@ -1786,7 +1786,7 @@ function tcResolveMisses(){
 function tcRecordHistory(c,vitola){
  if(!c||!c.trust_prices||!c.trust_prices.length)return;
  var entry={ts:Date.now(),brand:c.brand||"",line:c.line||"",vitola:c.vitola||vitola||"",
-  prices:c.trust_prices.map(function(p){return{vendor:p.vendor,per_stick:p.per_stick}}),
+  prices:c.trust_prices.map(function(p){return{vendor:p.vendor,per_stick:p.per_stick,pack_size:p.pack_size,pack_label:p.pack_label}}),
   thumb:window.__tcBandThumb||null};
  window.__tcBandThumb=null;
  var list=tcHistLoad();
@@ -1800,7 +1800,7 @@ function tcRenderHistory(){
  var list=tcHistLoad();
  if(!list.length){el.innerHTML="<div class='small'>No scans yet on this phone. Scan a band and the result lands here, with the prices it saw, date-stamped.</div>";return}
  el.innerHTML=list.map(function(en,i){
-  var pr=(en.prices||[]).map(function(p){return esc(p.vendor)+": $"+Number(p.per_stick).toFixed(2)}).join(" · ");
+  var pr=(en.prices||[]).map(function(p){var k=window.tcPack?tcPack(p):"";return esc(p.vendor)+(k?" ("+esc(k)+")":"")+": $"+Number(p.per_stick).toFixed(2)}).join(" · ");
   var nm=en.brand?esc(en.brand)+" "+esc(en.line||""):(en.mode==="barcode"?"Barcode "+esc(en.code||""):(en.text?"Band read: "+esc(String(en.text).slice(0,44)):"Unidentified band"));
   var status;
   if(en.found)status="<div class='small'><b>Found since your scan</b> · "+pr+"</div>";
@@ -1919,9 +1919,9 @@ function tcShowSnapshot(en){
  "<div class='name'>"+nameHtml+"</div>"+
  "<div class='meta'>From your history — scanned "+tcFmtDate(en.ts)+"</div>";
  if(en.prices&&en.prices.length){
-  var lo=Math.min.apply(null,en.prices.map(function(p){return p.per_stick})), hi=Math.max.apply(null,en.prices.map(function(p){return p.per_stick}));
-  var rows=en.prices.map(function(p){return "<tr><td>"+esc(p.vendor)+"</td><td>$"+Number(p.per_stick).toFixed(2)+" / stick</td><td class='small'>Scanned "+tcFmtDate(en.ts)+"</td></tr>"}).join("");
-  html+="<p><b>"+(en.found?"Found since your scan: ":"Prices when you scanned: ")+"$"+lo.toFixed(2)+" – $"+hi.toFixed(2)+" per stick</b> across "+en.prices.length+" retailer"+(en.prices.length>1?"s":"")+".</p>"+
+  var lo=Math.min.apply(null,en.prices.map(function(p){return p.per_stick})), hi=Math.max.apply(null,en.prices.map(function(p){return p.per_stick})), vs={}; en.prices.forEach(function(p){vs[p.vendor]=1}); var vn=Object.keys(vs).length;
+  var rows=en.prices.map(function(p){var k=window.tcPack?tcPack(p):"";return "<tr><td>"+esc(p.vendor)+(k?"<span class='pk'>"+esc(k)+"</span>":"")+"</td><td>$"+Number(p.per_stick).toFixed(2)+" / stick</td><td class='small'>Scanned "+tcFmtDate(en.ts)+"</td></tr>"}).join("");
+  html+="<p><b>"+(en.found?"Found since your scan: ":"Prices when you scanned: ")+"$"+lo.toFixed(2)+" – $"+hi.toFixed(2)+" per stick</b> across "+vn+" retailer"+(vn>1?"s":"")+".</p>"+
   "<table><tr><th>Retailer</th><th>Per-stick</th><th>Freshness</th></tr>"+rows+"</table>";
  } else if(en.miss&&en.prof){
   html+="<p>"+esc([en.prof.strength,en.prof.wrapper,en.prof.origin].filter(Boolean).join(" · "))+(en.prof.notes?" — "+esc(en.prof.notes):"")+"</p>"+
@@ -1933,7 +1933,7 @@ function tcShowSnapshot(en){
   html+="<div style='margin-top:14px'><b>Your scans of this cigar ("+scans.length+")</b>"+
   scans.map(function(o){
    var line;
-   if(o.prices&&o.prices.length)line=o.prices.map(function(p){return esc(p.vendor)+": $"+Number(p.per_stick).toFixed(2)}).join(" · ");
+   if(o.prices&&o.prices.length)line=o.prices.map(function(p){var k=window.tcPack?tcPack(p):"";return esc(p.vendor)+(k?" ("+esc(k)+")":"")+": $"+Number(p.per_stick).toFixed(2)}).join(" · ");
    else line="Not priced yet — we're hunting it.";
    return "<div style='padding:8px 0;border-top:1px solid #c9ced4'><div class='small'><b>"+tcFmtDate(o.ts)+"</b>"+(o.ts===en.ts?" · this scan":"")+"</div><div class='small'>"+line+"</div></div>"}).join("")+"</div>";
  }
