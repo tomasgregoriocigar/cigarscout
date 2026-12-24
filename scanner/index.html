@@ -65,6 +65,7 @@ button.bk{flex:none;width:36px;min-width:0;height:44px;margin:0 0 0 -12px;paddin
 button.bk::before{content:"";width:10px;height:10px;margin-left:4px;border:solid #111315;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
 body{padding-top:0}header.site{margin:0 -16px 20px}header.site button{max-width:none;outline-offset:-4px}h1{font-size:28px;letter-spacing:-.6px;line-height:1.2}.sub{font-size:16px}
 @media (min-width:821px){header.site{margin:0 0 24px}}
+#verdict tr:has(+tr.go) td{border-bottom:0;padding-bottom:0}#verdict tr.go td{padding-top:0}#verdict tr.go a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--gold)}
 </style>
 <script src="/feed-photos.js"></script></head><body>
 <div id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
@@ -658,7 +659,14 @@ function tcAboutHtml(c){
 }
 function tcPriceRow(p,fresh){
  var ph=(window.TC_FEED_PHOTOS_ENABLED===true&&p.img)?"<img class='tc-feed-photo' src='"+esc(p.img).replace(/'/g,"&#39;")+"' alt='"+esc(p.img_title||"").replace(/'/g,"&#39;")+"' loading='lazy' onerror='this.remove()'>":"";
- return "<tr><td>"+ph+esc(p.vendor)+(HIDDEN_COST[p.vendor]?"<br><span class='warn'>⚠ Hidden-cost warning: "+esc(HIDDEN_COST[p.vendor])+"</span>":"")+"</td><td>$"+p.per_stick.toFixed(2)+" / stick</td><td class='small'>"+(fresh?"Verified ":"Last seen ")+tcVerDate(p.checked_at)+(p.feed_absent?" — Not in Famous's current feed":"")+"</td></tr>";
+ return "<tr><td>"+ph+esc(p.vendor)+(HIDDEN_COST[p.vendor]?"<br><span class='warn'>⚠ Hidden-cost warning: "+esc(HIDDEN_COST[p.vendor])+"</span>":"")+"</td><td>$"+p.per_stick.toFixed(2)+" / stick</td><td class='small'>"+(fresh?"Verified ":"Last seen ")+tcVerDate(p.checked_at)+(p.feed_absent?" — Not in Famous's current feed":"")+"</td></tr>"+tcGoRow(p);
+}
+/* Retailer link under each price row (Dec 23, 2026): the link already in the price data, with the
+   commission tracking where TrustedCigar has a programme. Opens the retailer's own page. */
+function tcGoRow(p){
+ if(!/^https?:\/\//i.test(p.url||""))return "";
+ var u=window.tcTrack?window.tcTrack(p.url):p.url;
+ return "<tr class='go'><td colspan='3'><a href='"+esc(u).replace(/'/g,"&#39;")+"' target='_blank' rel='nofollow sponsored noopener'>See it at "+esc(p.vendor)+"</a></td></tr>";
 }
 function showVerdict(L,vitola,c){
  var _pingOk=!window.__tcNoPing;window.__tcNoPing=false;
