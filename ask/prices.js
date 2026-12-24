@@ -3,9 +3,19 @@
    each with the day it was read. Needs feed-photos.js (tcRecent, tcDay, tcTrack). */
 (function () {
   "use strict";
+  /* Older cigar pages carry no data attributes: the price, date and state are read from the cells. */
+  function fill(x) {
+    if (x.getAttribute("data-ps") || x.cells.length < 4) { return x; }
+    var p = /\$([\d,]+\.\d\d)/.exec(x.cells[1].textContent), d = /([A-Z][a-z]{2}) (\d+), (\d{4})/.exec(x.cells[2].textContent);
+    if (!p || !d) { return x; }
+    var m = "JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(d[1]) / 3 + 1;
+    x.setAttribute("data-ps", p[1].replace(/,/g, "")); x.setAttribute("data-checked", d[3] + "-" + ("0" + m).slice(-2) + "-" + ("0" + d[2]).slice(-2));
+    x.setAttribute("data-tier", /^\s*Last seen/.test(x.cells[2].textContent) ? "lastseen" : "verified");
+    return x;
+  }
   function rowsOf(doc) {
-    var r = [].slice.call(doc.querySelectorAll("table.index tr[data-ps]")).filter(function (x) {
-      return x.getAttribute("data-tier") !== "held" && x.cells.length > 3;
+    var r = [].slice.call(doc.querySelectorAll("table.index tr")).map(fill).filter(function (x) {
+      return x.getAttribute("data-ps") && x.getAttribute("data-tier") !== "held" && x.cells.length > 3;
     }).map(function (x, i) {
       var per = x.querySelector(".per"), a = x.querySelector("a[href]"), shop = x.cells[0].textContent.trim();
       return { at: i, shop: shop, ps: +x.getAttribute("data-ps"), iso: x.getAttribute("data-checked"),
