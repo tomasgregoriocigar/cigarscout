@@ -1040,19 +1040,26 @@ function showBandCard(){clearResultCards("bandCard");$("bandCard").style.display
 /* Scanner V2: brand-level candidate (band names the brand, no line).
    Lists the brand's priced lines in the vitola card; each line then
    runs the normal vitola picker. */
-function pickBrandLines(brand){
+function pickBrandLines(brand,readLine){
  clearResultCards("vitolaCard");
  var card=document.getElementById("vitolaCard"); card.style.display="block"; var el=document.getElementById("vitolaList"); el.innerHTML="";
  var lines={},order=[];
  DATA.forEach(function(c){if(norm(c.brand)===norm(brand)){var k=norm(c.brand)+"||"+norm(c.line); if(!lines[k]){lines[k]={brand:c.brand,line:c.line};order.push(k)}}});
  if(!order.length){el.innerHTML="<div class='small'>No priced cigar is recorded for this brand yet.</div>"}
- order.slice(0,40).forEach(function(k){var L=lines[k];var b=document.createElement("button");b.className="secondary";b.textContent=dispName(L.brand)+(L.line?" — "+dispName(L.line):"");b.addEventListener("click",function(){pickLine(L)});el.appendChild(b)});
+ /* The line read from the band comes first; a long brand opens in full instead of stopping at 40. */
+ var rn=norm(readLine||""),rank=function(k){var l=norm(lines[k].line);return !rn?0:l===rn?0:l.indexOf(rn+" ")===0?1:(" "+l+" ").indexOf(" "+rn+" ")>=0?2:3};
+ order=order.map(function(k,i){return [rank(k),i,k]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(x){return x[2]});
+ function add(ks){ks.forEach(function(k){var L=lines[k];var b=document.createElement("button");b.className="secondary";b.textContent=dispName(L.brand)+(L.line?" — "+dispName(L.line):"");b.addEventListener("click",function(){pickLine(L)});el.appendChild(b)})}
+ add(order.slice(0,40));
+ if(order.length>40){var more=document.createElement("button");more.className="secondary";more.id="moreLines";more.textContent="Show all "+order.length+" lines";more.addEventListener("click",function(){more.remove();add(order.slice(40))});el.appendChild(more)}
  card.scrollIntoView({behavior:"smooth"});
 }
 function renderBandCandidate(){
  var c=bandCands[bandIdx];if(!c)return;
  collapseEfforts();
- $("bName").textContent="Looks like: "+c.entry.brand+(c.entry.line?" — "+c.entry.line:"");
+ var shown=c.entry.line||c.readLine||"",brandName=c.entry.brand;
+ if(norm(brandName)==="cuba"){brandName="Cuba Aliados";shown=shown.replace(/^aliados\s*/i,"")}
+ $("bName").textContent="Looks like: "+brandName+(shown?" — "+shown:"");
  $("bMeta").textContent="Matched from your band photo"+(bandIdx>0?" · next closest match":"");
  var pill=$("bPill");pill.style.display="inline-block";
  /* El Mago fix (staged 2026-11-20): display guard — a vision
@@ -1066,7 +1073,8 @@ function renderBandCandidate(){
  pill.className="pill "+(pillConf==="strong"?"good":"known");
  pill.textContent=(pillConf==="strong"?"Strong match":"Possible match")+" · band read: "+(bandText?bandText.slice(0,90):c.matched.join(" "));
  $("bLines").innerHTML=c.brandOnly
-  ?"That band names the brand but no line. Is that the brand in your hand? If it is, pick its line and we'll show the prices."
+  ?(c.readLine?"Is that the cigar in your hand? If it is, pick the exact one from the list and we'll show the prices."
+   :"Is that the brand in your hand? If it is, pick its line and we'll show the prices.")
   :(pillConf!=="strong"
    ?"That read was faint. A second photo with the name showing reads better. If this is the cigar in your hand, pick its vitola and we'll show the prices."
    :"Is that the cigar in your hand? If it is, pick its vitola and we'll show the prices.");
@@ -1303,6 +1311,8 @@ function visBrandVariants(s){
  if(outer)out.push(outer);
  var m=raw.match(/\(([^)]*)\)/g)||[];
  m.forEach(function(p){var v=norm(p.replace(/[()]/g," "));if(v&&out.indexOf(v)<0)out.push(v)});
+ /* "My Father Cigars" on the band is filed as "My Father" */
+ out.slice().forEach(function(v){var w=v.replace(/ (premium )?cigars?( co\.?| company)?$/,"");if(w&&w!==v&&out.indexOf(w)<0)out.push(w)});
  return out;
 }
 /* El Mago fix (staged 2026-11-20): text-anchor guard helpers.
@@ -1350,8 +1360,16 @@ function visLineBrand(line){
 function visBrandFieldLine(brandRaw){
  var nl=norm(visClean(brandRaw||""));
  if(!nl)return null;
- for(var i=0;i<NAME_INDEX.length;i++){if(norm(NAME_INDEX[i].brand)===nl)return null}
- for(var j=0;j<NAME_INDEX.length;j++){if(norm(NAME_INDEX[j].line)===nl)return {brand:NAME_INDEX[j].brand,line:NAME_INDEX[j].line}}
+ var own=0;for(var i=0;i<NAME_INDEX.length;i++){if(norm(NAME_INDEX[i].brand)===nl)own++}
+ if(own>1)return null;
+ var best=null,most=0;
+ for(var j=0;j<NAME_INDEX.length;j++){
+  if(norm(NAME_INDEX[j].line)!==nl)continue;
+  if(!own)return {brand:NAME_INDEX[j].brand,line:NAME_INDEX[j].line};
+  var n=DATA.filter(function(c){return norm(c.brand)===norm(NAME_INDEX[j].brand)&&norm(c.line||"")===nl}).length;
+  if(n>most){most=n;best=NAME_INDEX[j]}
+ }
+ if(best&&most>DATA.filter(function(c){return norm(c.brand)===nl}).length)return {brand:best.brand,line:best.line};
  return null;
 }
 function visLineBrandPrefix(line){
@@ -1378,16 +1396,27 @@ function visTextLineEntries(rt){
    The as-read brand keeps first place when its brand and line are filed together and either the text names that
    brand, or the text names no brand beyond the words of the read itself. A line that is another filed brand
    (Pledge, El Mago, San Lotano) still goes to that brand. */
+function visWords(t){return " "+norm(t||"").replace(/[^a-z0-9.&'~-]+/g," ").trim()+" "}
+function visSquash(t){return norm(t).replace(/[^a-z0-9]/g,"")}
+function visFiled(brand,line){
+ var vars=visBrandVariants(brand).map(function(v){return norm(v)}),nl=norm(visClean(line||"")),i,y,b;
+ if(!nl)return false;
+ for(i=0;i<vars.length;i++)if(nl.indexOf(vars[i]+" ")===0)nl=nl.slice(vars[i].length).trim();
+ for(i=0;i<NAME_INDEX.length;i++){
+  y=NAME_INDEX[i];b=norm(y.line);if(!b||vars.indexOf(norm(y.brand))<0)continue;
+  if(b===nl||(nl.length>3&&(" "+b+" ").indexOf(" "+nl+" ")>=0)||(b.indexOf(" ")>0&&(" "+nl+" ").indexOf(" "+b+" ")>=0))return true;
+ }
+ return false;
+}
 function visTrustRead(vc,lb,textBrands,text){
- var vars=visBrandVariants(vc.brand).map(function(v){return norm(v)}),nl=norm(visClean(vc.line||"")),i,y,b,filed=false,rival=false;
+ var vars=visBrandVariants(vc.brand).map(function(v){return norm(v)}),nl=norm(visClean(vc.line||"")),i,y,b,filed=visFiled(vc.brand,vc.line),rival=false,sq=visSquash(text||"");
  for(i=0;i<vars.length;i++)if(nl.indexOf(vars[i]+" ")===0)nl=nl.slice(vars[i].length).trim();
  var tail=nl.indexOf(lb.nb+" ")===0?nl.slice(lb.nb.length).trim():"";
  for(i=0;i<NAME_INDEX.length;i++){
   y=NAME_INDEX[i];b=norm(y.line);if(!b)continue;
-  if(vars.indexOf(norm(y.brand))>=0){if(b===nl||(nl.length>3&&(" "+b+" ").indexOf(" "+nl+" ")>=0)||(b.indexOf(" ")>0&&(" "+nl+" ").indexOf(" "+b+" ")>=0))filed=true}
-  else if(tail&&norm(y.brand)===lb.nb&&(" "+b+" ").indexOf(" "+tail+" ")>=0)rival=true;
+  if(tail&&norm(y.brand)===lb.nb&&(" "+b+" ").indexOf(" "+tail+" ")>=0)rival=true;
  }
- var own=vars.some(function(v){return !!textBrands[v]});
+ var own=vars.some(function(v){var q=visSquash(v);return !!textBrands[v]||(q.length>4&&sq.indexOf(q)>=0)});
  if(own&&(filed||/^\d+$/.test(lb.nb)||(tail&&!rival&&lb.nb.indexOf(" ")<0)))return true;
  if(!filed)return false;
  var words={the:1,"new":1,serie:1,series:1,by:1,el:1,la:1,don:1,no:1};(vars.join(" ")+" "+nl).split(/[^a-z0-9]+/).forEach(function(w){words[w]=1});
@@ -1417,13 +1446,18 @@ function visionCandidates(resp){
     }else if(textBrands[lb.nb]){
      jobs.unshift({brand:lb.brand,line:null,confidence:vc.confidence,forcePossible:false,reinterpreted:true});
      jobs[1].forcePossible=true;
-    }else if(hasTextBrands){
+    }else if(hasTextBrands&&!visTrustRead(vc,lb,textBrands,resp.readable_text)){
      jobs[0].forcePossible=true;
     }
    }
   }
   var bfl=visBrandFieldLine(vc.brand);
-  if(bfl)jobs.unshift({brand:bfl.brand,line:bfl.line,confidence:vc.confidence,forcePossible:false,reinterpreted:true});
+  if(bfl){
+   var bflNamed=norm(bfl.line).length>4&&visWords(resp.readable_text).indexOf(visWords(bfl.line))>=0;
+   if(bflNamed)jobs=jobs.filter(function(j){return !(j.reinterpreted&&norm(j.brand).indexOf(" ")<0&&(norm(bfl.line)+" ").indexOf(norm(j.brand)+" ")===0)});
+   var bflJob={brand:bfl.brand,line:bfl.line,confidence:vc.confidence,forcePossible:false,reinterpreted:true,trusted:bflNamed};
+   if(norm(visClean(vc.brand))!==norm(visClean(vc.line))&&visFiled(vc.brand,vc.line)){bflJob.forcePossible=true;bflJob.trusted=false;jobs.push(bflJob)}else jobs.unshift(bflJob);
+  }
   if(norm(visClean(vc.brand))==="cuba aliados")jobs.unshift({brand:"Cuba",line:"Aliados"+(vc.line?" "+vc.line:""),confidence:vc.confidence,forcePossible:false,reinterpreted:true});
   if(norm(visClean(vc.brand))==="joya black"&&!vc.line)jobs.unshift({brand:"Joya de Nicaragua",line:"Black",confidence:vc.confidence,forcePossible:false,reinterpreted:true});
   var aliasT=TC_BRAND_ALIASES[norm(visClean(vc.brand))];
@@ -1436,7 +1470,7 @@ function visionCandidates(resp){
    var nb=variants[vi],nl=norm(visClean(vc2.line||""));
    if(nl&&nl.indexOf(nb)===0)nl=nl.slice(nb.length).trim();
    for(i=0;i<NAME_INDEX.length;i++){if(norm(NAME_INDEX[i].brand)===nb&&norm(NAME_INDEX[i].line)===nl&&!(NAME_INDEX[i].line&&TC_PACK_LINE.test(norm(NAME_INDEX[i].line)))){e=NAME_INDEX[i];break}}
-   if(!e&&nl){for(i=0;i<NAME_INDEX.length;i++){var y=NAME_INDEX[i];if(norm(y.brand)===nb&&norm(y.line)&&!(y.line&&TC_PACK_LINE.test(norm(y.line)))&&(norm(y.line).indexOf(nl)>=0||nl.indexOf(norm(y.line))>=0)){e=y;break}}}
+   if(!e&&nl){var best=0;for(i=0;i<NAME_INDEX.length;i++){var y=NAME_INDEX[i];if(norm(y.brand)===nb&&norm(y.line)&&!(y.line&&TC_PACK_LINE.test(norm(y.line)))&&(norm(y.line).indexOf(nl)>=0||nl.indexOf(norm(y.line))>=0)){var named=visWords(resp.readable_text).indexOf(visWords(y.line))>=0;if(named?norm(y.line).length>best:!e)e=y;if(named)best=Math.max(best,norm(y.line).length)}}}
    if(!e){var bl=NAME_INDEX.filter(function(z){return norm(z.brand)===nb});if(bl.length===1&&!(bl[0].line&&TC_PACK_LINE.test(norm(bl[0].line))))e=bl[0]
     /* Scanner V2 (2026-11-19): a brand-only read (the band
        names the brand and NO line — the El Mago band is exactly this)
@@ -1454,6 +1488,7 @@ function visionCandidates(resp){
   var evid={};(visClean(vc.brand||"")+" "+visClean(vc.line||"")+" "+(resp.readable_text||"")).split(/[^A-Za-z0-9]+/).forEach(function(t){if(t)evid[norm(t)]=1});
   var cand=tcReadLayer({entry:e,brandOnly:!!e.brandOnly,matched:e.tokens.slice(0,4),conf:(typeof vc2.confidence==="number"&&vc2.confidence>=0.5&&!job.forcePossible)?"strong":"possible",vconf:(typeof vc2.confidence==="number"?vc2.confidence:null),viaVision:true,textAnchor:anchored,reinterpreted:!!job.reinterpreted},evid);
   cand.brandOnly=!!cand.entry.brandOnly||!!cand.brandOnly;
+  if(cand.brandOnly){var rl=visClean(vc.line||""),rn=norm(rl),same=rn?NAME_INDEX.filter(function(z){return norm(z.brand)===norm(e.brand)&&(" "+norm(z.line)+" ").indexOf(" "+rn+" ")>=0}):[];if(same.length)cand.readLine=rl}
   out.push(cand);
   });
  });
@@ -1635,7 +1670,7 @@ $("btnBandYes").addEventListener("click",function(){
  var c=bandCands[bandIdx];if(!c)return;
  tcSizeHint=bandSizeHint||"";
  $("bandCard").style.display="none";
- if(c.brandOnly){pickBrandLines(c.entry.brand);setStatus("<b>Matched from the band.</b> Pick the line in your hand, then its vitola, for the prices.");return}
+ if(c.brandOnly){pickBrandLines(c.entry.brand,c.readLine);setStatus("<b>Matched from the band.</b> Pick the line in your hand, then its vitola, for the prices.");return}
  pickLine({brand:c.entry.brand,line:c.entry.line});
  setStatus("<b>Matched from the band.</b> Pick the vitola in your hand for the prices.");
 });
