@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#171310">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -10,15 +10,15 @@
 <link rel="canonical" href="https://trustedcigar.com/scanner/">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>TrustedCigar Scanner</title>
 <style>
-:root{--bg:#171310;--panel:#221c17;--panel2:#2b241d;--ink:#f3ead9;--muted:#b8a98f;--gold:#d9a441;--green:#57c46a;--red:#e2604d;--line:#3a322a}
+:root{--bg:#fff;--panel:#fff;--panel2:#fff;--ink:#111315;--muted:#4a4f55;--gold:#0b6b3a;--green:#0b6b3a;--red:#b3382e;--line:#c9ced4}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
 h1{font-size:21px;margin:0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:8px}
 .sub{color:var(--muted);font-size:14px;margin-top:5px;line-height:1.45}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
-.card.hero{border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(216,169,78,.22),0 0 24px rgba(216,169,78,.35);animation:heroPulse 2.6s ease-in-out infinite}
-@keyframes heroPulse{0%,100%{box-shadow:0 0 0 3px rgba(216,169,78,.18),0 0 16px rgba(216,169,78,.25)}50%{box-shadow:0 0 0 4px rgba(216,169,78,.32),0 0 30px rgba(216,169,78,.5)}}
-.card.hero button#btnBand{outline:2px solid #ffe1a1;outline-offset:2px}
-button{appearance:none;border:0;border-radius:12px;padding:13px 15px;font-size:15px;font-weight:600;background:var(--gold);color:#1d1607;width:100%;margin-top:9px;cursor:pointer}
+.card.hero{border:2px solid var(--gold);}
+@keyframes heroPulse{0%,100%{box-shadow:0 0 0 3px rgba(11,107,58,.18),0 0 16px rgba(11,107,58,.25)}50%{box-shadow:0 0 0 4px rgba(11,107,58,.32),0 0 30px rgba(11,107,58,.5)}}
+
+button{appearance:none;border:0;border-radius:12px;padding:13px 15px;font-size:15px;font-weight:600;background:var(--gold);color:#fff;width:100%;margin-top:9px;cursor:pointer}
 button.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line);text-align:left}
 button:disabled{opacity:.45}
 .row{display:flex;gap:10px}.row button{flex:1}
@@ -39,19 +39,32 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 .status{font-size:14px;color:var(--muted);margin-top:10px;min-height:20px;line-height:1.45}
 .status b{color:var(--ink)}
 .pill{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
-.pill.good{background:#17351d;color:var(--green);border:1px solid var(--green)}
-.pill.known{background:#33270f;color:var(--gold);border:1px solid var(--gold)}
+.pill.good{background:#f1f8f3;color:var(--green);border:1px solid var(--green)}
+.pill.known{background:#f1f8f3;color:var(--gold);border:1px solid var(--gold)}
 .scanlines{margin-top:12px;font-size:15px;line-height:1.55}
 .scanlines span{color:var(--muted)}
 .bandtext{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.5;word-break:break-word}
 #scanAgainBar{position:sticky;top:8px;z-index:6}
 #scanAgainBar button{margin-top:0;box-shadow:0 4px 18px rgba(0,0,0,.5)}
 
-#agegate{position:fixed;inset:0;background:rgba(10,7,4,.94);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px}
+#agegate{position:fixed;inset:0;background:rgba(17,19,21,.92);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px}
 #agegate .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:420px;padding:28px;text-align:center}
 #agegate h2{margin:0 0 8px}
 #agegate button.no{background:transparent;color:var(--muted);border:1px solid var(--line)}
 #ag-msg{color:var(--red);font-size:13px;min-height:18px;margin:8px 0 0}
+.how{margin-top:6px}.how summary{min-height:44px;display:flex;align-items:center;color:var(--gold);font-size:15px;font-weight:600;cursor:pointer}
+header.site{background:#fff;color:#111315;border-bottom:1px solid #e6e9ec;padding-top:env(safe-area-inset-top)}
+header.site .wrap{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:0 12px 0 20px}
+header.site .name{display:flex;align-items:center;min-height:44px;font-family:inherit;font-size:19px;font-weight:700;letter-spacing:-.2px;color:#111315;text-decoration:none;margin-right:auto}
+nav.main{display:flex;flex-wrap:nowrap;gap:0;margin:0}
+nav.main a{display:flex;align-items:center;min-height:44px;padding:0 8px;font-size:15px;font-weight:600;color:#111315;text-decoration:none;white-space:nowrap}
+nav.main a:hover,nav.main a[aria-current]{color:#0b6b3a;text-decoration:none}
+@media (max-width:400px){nav.main a{padding:0 6px;font-size:14px}header.site .wrap{gap:4px;padding-right:8px}}
+button,input,textarea{font-family:inherit}
+button.bk{flex:none;width:36px;min-width:0;height:44px;margin:0 0 0 -12px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+button.bk::before{content:"";width:10px;height:10px;margin-left:4px;border:solid #111315;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
+body{padding-top:0}header.site{margin:0 -16px 20px}header.site button{max-width:none;outline-offset:-4px}h1{font-size:28px;letter-spacing:-.6px;line-height:1.2}.sub{font-size:16px}
+@media (min-width:821px){header.site{margin:0 0 24px}}
 </style>
 <script src="/feed-photos.js"></script></head><body>
 <div id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
@@ -64,9 +77,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   </div>
 </div>
 
-<div id="tcBackBar" style="display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#171310;border-bottom:1px solid #3a322a"><button type="button" onclick="tcGoBack()" style="color:#ffe1a1;background:#2b241d;border:1px solid #d8a94e;border-radius:999px;padding:9px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit">&#8249; Back</button><a href="/app/" style="color:#f5ead9;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #6b543a;border-radius:999px;padding:9px 20px">Home</a><a href="/ask/" aria-label="Ask Cubichi about any cigar" style="color:#f5ead9;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #6b543a;border-radius:999px;padding:9px 20px;position:relative;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-width:76px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 12" width="52" height="11" aria-hidden="true" style="position:absolute;left:50%;bottom:2px;transform:translateX(-50%);opacity:.95"><rect x="0" y="3" width="11" height="6" rx="3" fill="#b9b3aa"/><rect x="10" y="3" width="2" height="6" fill="#e2604d"/><rect x="12" y="3" width="40" height="6" rx="3" fill="#8a5a2b"/><rect x="42" y="3" width="4" height="6" fill="#d9a441"/></svg><span style="position:relative;z-index:1;text-shadow:0 1px 2px #171310">Ask</span></a></div><script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
-<header><h1><span class="dot"></span>TrustedCigar Scanner</h1>
-<div class="sub">Check a cigar before you buy it. Start with the band: photograph it and see every verified price per stick across the retailers we track, each read from the retailer itself. Two bands on the stick? Photograph each one — every band adds evidence. A band photo is sent to our vision reader for the read and is never kept by us — a small copy stays on your phone only, for your own scan history. No account. We count successful scans in aggregate, no name attached, to learn which cigars smokers reach for and price those first.</div></header>
+<script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
+<header class="site"><div class="wrap"><button class="bk" type="button" aria-label="Back" onclick="tcGoBack()"></button><a class="name" href="/">TrustedCigar</a><nav class="main" aria-label="Main"><a href="/scanner/" aria-current="page">Scan</a><a href="/ask/">Ask</a><a href="/chart/">Chart</a></nav></div></header>
+<header class="ttl"><h1>Scan a cigar</h1>
+<div class="sub">Photograph the band and see every verified price per stick, with its date.</div><details class="how"><summary>How it works, and what happens to your photo</summary><div class="sub">Check a cigar before you buy it. Start with the band: photograph it and see every verified price per stick across the retailers we track, each read from the retailer itself. Two bands on the stick? Photograph each one — every band adds evidence. A band photo is sent to our vision reader for the read and is never kept by us — a small copy stays on your phone only, for your own scan history. No account. We count successful scans in aggregate, no name attached, to learn which cigars smokers reach for and price those first.</div></details></header>
 
 <div id="scanAgainBar" style="display:none"><button id="btnScanAgain">Scan another cigar</button></div>
 <div class="card" id="histCard">
@@ -76,12 +90,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 </div>
 <div id="histBody" style="display:none">
 <div id="histList"></div>
-<div style="margin-top:10px;border-top:1px solid #e5d9c3;padding-top:10px">
+<div style="margin-top:10px;border-top:1px solid #c9ced4;padding-top:10px">
 <div class="small">Your scan history holds your last 5 scans on this phone, each with the prices it saw, date-stamped.</div>
-<div style="margin-top:10px;border-top:1px solid #e5d9c3;padding-top:10px">
+<div style="margin-top:10px;border-top:1px solid #c9ced4;padding-top:10px">
 <div class="small"><b>Found-it alerts.</b> When we price a cigar you scanned, a dot appears on your home screen icon and you get one notification. Nothing else, ever.</div>
 <button id="btnAlerts" class="secondary" style="margin-top:8px">Turn on found-it alerts</button>
- <div id="alertsEmailRow" style="display:none;margin-top:8px"><input id="alertsEmail" type="email" placeholder="you@email.com" autocomplete="email" style="width:100%;box-sizing:border-box;padding:10px;border:2px solid #d8a94e;border-radius:10px;font-size:16px"><button id="alertsSave" class="secondary" style="margin-top:6px;width:100%">Save email and turn on alerts</button></div>
+ <div id="alertsEmailRow" style="display:none;margin-top:8px"><input id="alertsEmail" type="email" placeholder="you@email.com" autocomplete="email" style="width:100%;box-sizing:border-box;padding:10px;border:2px solid #0b6b3a;border-radius:10px;font-size:16px"><button id="alertsSave" class="secondary" style="margin-top:6px;width:100%">Save email and turn on alerts</button></div>
 <div class="small" id="alertsMsg" style="margin-top:6px"></div>
 </div>
 </div>
@@ -137,7 +151,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <div id="tcInstallIos" style="display:none">
 <div style="font-weight:700">Put TrustedCigar on your phone</div>
 <div class="small">Two taps and the scanner lives on your home screen like an app:</div>
-<div style="margin-top:8px;font-size:15px;line-height:1.65">1. Tap the <b>Share</b> button <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d9a441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px" aria-hidden="true"><path d="M12 15V4"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> in Safari or Chrome.<br>2. Tap <b>Add to Home Screen</b>, then <b>Add</b>.<br><span class="small">Don't see Add to Home Screen in the share menu? You're likely inside an app's built-in browser (Google, Facebook, Instagram). Choose <b>Open in Safari</b> from that same share menu, then tap Share in Safari and Add to Home Screen will be there.</span></div>
+<div style="margin-top:8px;font-size:15px;line-height:1.65">1. Tap the <b>Share</b> button <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0b6b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px" aria-hidden="true"><path d="M12 15V4"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> in Safari or Chrome.<br>2. Tap <b>Add to Home Screen</b>, then <b>Add</b>.<br><span class="small">Don't see Add to Home Screen in the share menu? You're likely inside an app's built-in browser (Google, Facebook, Instagram). Choose <b>Open in Safari</b> from that same share menu, then tap Share in Safari and Add to Home Screen will be there.</span></div>
 <button class="secondary tcInstallDismiss" type="button">Not now</button>
 </div>
 </div>
@@ -146,7 +160,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <div class="card" id="tcAppCard"><div style="font-weight:700">Put TrustedCigar on your phone</div>
 <div id="tcAppForm">
 <div class="small">Get the app link by email, then save TrustedCigar to your home screen — it opens straight here, like an app, every time you reach for a cigar.</div>
-<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><input id="tcAppEmail" type="email" placeholder="you@email.com" style="flex:1;min-width:180px;padding:10px;border-radius:8px;border:1px solid #6b543a;background:#241a12;color:#f5ead9"><button id="tcAppBtn" type="button" style="width:auto;margin-top:0">Email me the app link</button></div>
+<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><input id="tcAppEmail" type="email" placeholder="you@email.com" style="flex:1;min-width:180px;padding:10px;border-radius:8px;border:1px solid #c9ced4;background:#fff;color:#111315"><button id="tcAppBtn" type="button" style="width:auto;margin-top:0">Email me the app link</button></div>
 <div class="small" id="tcAppMsg" style="margin-top:6px"></div>
 </div>
 <div id="tcAppDone" style="display:none">
@@ -1623,11 +1637,11 @@ $("btnScanAgain").addEventListener("click",function(){
     Hidden when already installed (standalone) or dismissed. */
  var tcBar=document.createElement("div");
  tcBar.id="tcInstallBar";
- tcBar.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,13,8,.97);border-top:1px solid var(--gold);display:none";
+ tcBar.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--gold);display:none";
  tcBar.innerHTML='<button type="button" id="tcInstallBarBtn" style="width:100%;margin:0">Put TrustedCigar on my home screen</button>';
  document.body.appendChild(tcBar);
  var tcSt=document.createElement("style");
- tcSt.textContent="@keyframes tcFlash{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,0)}50%{box-shadow:0 0 0 7px rgba(201,162,39,.9)}}";
+ tcSt.textContent="@keyframes tcFlash{0%,100%{box-shadow:0 0 0 0 rgba(11,107,58,0)}50%{box-shadow:0 0 0 7px rgba(11,107,58,.9)}}";
  document.head.appendChild(tcSt);
  var tcBarBtn=document.getElementById("tcInstallBarBtn");
  function syncBar(){
@@ -1764,7 +1778,7 @@ function tcRenderHistory(){
   else if(en.miss&&en.prof)status="<div class='small'>"+esc([en.prof.strength,en.prof.wrapper,en.prof.origin].filter(Boolean).join(" · "))+(en.prof.notes?" — "+esc(en.prof.notes):"")+"</div><div class='small'>Still hunting a verified price.</div>";
   else if(en.miss)status="<div class='small'>Not priced yet — we're hunting it. It lands here the day we find it.</div>";
   else status="<div class='small'>"+pr+"</div>";
-  return "<div class='histrow' data-i='"+i+"' style='display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eee2c8;cursor:pointer'>"+
+  return "<div class='histrow' data-i='"+i+"' style='display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #c9ced4;cursor:pointer'>"+
    (en.thumb?"<img src='"+en.thumb+"' alt='' style='width:44px;height:44px;object-fit:cover;border-radius:8px'>":"")+
    "<div><div><b>"+nm+"</b>"+(en.vitola?" — "+esc(en.vitola):"")+"</div>"+
    "<div class='small'>"+tcFmtDate(en.ts)+"</div>"+status+"</div></div>"}).join("");
@@ -1892,7 +1906,7 @@ function tcShowSnapshot(en){
    var line;
    if(o.prices&&o.prices.length)line=o.prices.map(function(p){return esc(p.vendor)+": $"+Number(p.per_stick).toFixed(2)}).join(" · ");
    else line="Not priced yet — we're hunting it.";
-   return "<div style='padding:8px 0;border-top:1px solid #eee2c8'><div class='small'><b>"+tcFmtDate(o.ts)+"</b>"+(o.ts===en.ts?" · this scan":"")+"</div><div class='small'>"+line+"</div></div>"}).join("")+"</div>";
+   return "<div style='padding:8px 0;border-top:1px solid #c9ced4'><div class='small'><b>"+tcFmtDate(o.ts)+"</b>"+(o.ts===en.ts?" · this scan":"")+"</div><div class='small'>"+line+"</div></div>"}).join("")+"</div>";
  }
  html+="<button id='btnHistNow' class='secondary'>Check today's prices</button>";
  v.innerHTML=html;
@@ -1925,11 +1939,11 @@ function tcShowSnapshot(en){
  tcRenderHistory();
 })();
 </script>
-<div id="missPrompt" style="display:none;position:fixed;inset:0;z-index:90;background:rgba(10,7,5,.72);align-items:center;justify-content:center;padding:18px">
-<div id="missPromptBody" style="background:#241a12;border:1px solid #d8a94e;border-radius:14px;max-width:420px;width:100%;padding:20px;color:#f5ead9;box-shadow:0 10px 34px rgba(0,0,0,.55)">
+<div id="missPrompt" style="display:none;position:fixed;inset:0;z-index:90;background:rgba(17,19,21,.6);align-items:center;justify-content:center;padding:18px">
+<div id="missPromptBody" style="background:#fff;border:1px solid #0b6b3a;border-radius:14px;max-width:420px;width:100%;padding:20px;color:#111315;box-shadow:0 10px 34px rgba(0,0,0,.55)">
 <div style="font-weight:700;font-size:19px;margin-bottom:8px">We're hunting it down</div>
 <div class="small" style="font-size:15px;line-height:1.5">This one is not priced yet. The answer will land in your History box in this app. Leave your email and we will email you the price as soon as we find it.</div>
-<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><input id="missEmail" type="email" placeholder="you@email.com" style="flex:1;min-width:180px;padding:10px;border-radius:8px;border:1px solid #6b543a;background:#1a120b;color:#f5ead9"><button class="btn" type="button" onclick="missPromptSubmit()">Email me the price</button></div>
+<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><input id="missEmail" type="email" placeholder="you@email.com" style="flex:1;min-width:180px;padding:10px;border-radius:8px;border:1px solid #c9ced4;background:#fff;color:#111315"><button class="btn" type="button" onclick="missPromptSubmit()">Email me the price</button></div>
 <div id="missMsg" style="margin-top:6px"></div>
 <div style="margin-top:10px"><button class="secondary" type="button" onclick="missPromptClose()">No thanks</button></div>
 </div>

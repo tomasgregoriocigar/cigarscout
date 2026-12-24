@@ -22,18 +22,18 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#2b1d10">
+<meta name="theme-color" content="#ffffff">
 <style>
-.weekbadge{display:inline-block;background:#d9a441;color:#241a12;font-weight:700;font-size:13.5px;letter-spacing:.6px;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.weekbadge{display:inline-block;background:#0b6b3a;color:#111315;font-weight:700;font-size:13.5px;letter-spacing:.6px;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:12px}
 table.index td .price{display:block;margin:2px 0}
 table.index td .price b{color:var(--amber-dark)}
-.deal{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.4px;padding:3px 10px;border-radius:999px;text-transform:uppercase;background:#fbf0d3;color:var(--warn);border:1px solid #ecd9a0;margin-bottom:6px}
+.deal{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.4px;padding:3px 10px;border-radius:999px;text-transform:uppercase;background:#f1f8f3;color:var(--warn);border:1px solid #c9ced4;margin-bottom:6px}
 .chart-note{margin-top:14px}
 @media (max-width:640px){table.index th,table.index td{padding:10px 8px}}
 </style>
 </head>
 <body>
-<div id="tcBackBar" style="position:sticky;top:0;z-index:65;display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#171310;border-bottom:1px solid #3a322a"><button type="button" onclick="tcGoBack()" style="color:#ffe1a1;background:#2b241d;border:1px solid #d8a94e;border-radius:999px;padding:9px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit">&#8249; Back</button><a href="/app/" style="color:#f5ead9;text-decoration:none;font-weight:600;font-size:15px;border:1px solid #6b543a;border-radius:999px;padding:9px 20px">Home</a></div><script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
+<script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
 
 <div id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
   <div class="box">
@@ -45,22 +45,7 @@ table.index td .price b{color:var(--amber-dark)}
   </div>
 </div>
 
-<header class="site">
-  <div class="wrap">
-    <div class="brand">
-      <div class="mark">✓</div>
-      <div class="name">Trusted<b>Cigar</b></div>
-    </div>
-    <nav class="main">
-      
-      <a href="/prices.html">Price checks</a>
-      
-      <a href="/chart/">The weekly chart</a>
-      <a href="/scanner/">Scan a cigar</a>
-      
-    </nav>
-  </div>
-</header>
+<header class="site"><div class="wrap"><button class="bk" type="button" aria-label="Back" onclick="tcGoBack()"></button><a class="name" href="/">TrustedCigar</a><nav class="main" aria-label="Main"><a href="/scanner/">Scan</a><a href="/ask/">Ask</a><a href="/chart/" aria-current="page">Chart</a></nav></div></header>
 
 <section>
   <div class="wrap">
@@ -114,7 +99,7 @@ table.index td .price b{color:var(--amber-dark)}
   </div>
 </section>
 
-<section style="background:#f3e9d4">
+<section style="background:#f5f6f7">
   <div class="wrap">
     <h2 class="sec">Keep your own chart</h2>
     <p class="sub">This chart is the week's. Yours is better, because it is built from the cigars in your hand. Scan a cigar in the app and the scan is saved to your History with the prices it carried that day, date-stamped, so next month you can see exactly what a stick cost when you smoked it, and what it costs now. Your last five scans are kept free on your phone; members keep every scan.</p>

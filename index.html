@@ -11,22 +11,76 @@
   gtag('js', new Date());
   gtag('config', 'G-4ZJFW35M55');
 </script>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TrustedCigar — Compare verified cigar prices.</title>
 <meta name="description" content="TrustedCigar compares cigar prices per stick across every retailer we track, each read from the retailer and shown with its date.">
-<meta name="theme-color" content="#2b1d10">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="styles.css">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-  .frontdoor{max-width:860px;margin:0 auto;padding:56px 20px 8px;text-align:center}
-  .frontdoor h1{font-size:40px;margin-bottom:.35em}
-  .frontdoor .why{font-size:19px;line-height:1.6;color:var(--ink);max-width:62ch;margin-left:auto;margin-right:auto}
-  .frontdoor .cta{display:block;max-width:420px;margin:30px auto 6px;font-size:19px;padding:16px 22px}
-  .frontdoor .links{margin-top:30px;font-size:16px}
-  .frontdoor .links a{margin:0 12px;font-weight:600}
+  .home{max-width:640px;margin:0 auto;padding:28px 20px 8px}
+  .home h1{font-size:34px;line-height:1.12;letter-spacing:-.8px;margin:0 0 12px;text-wrap:balance}
+  .home .lede{margin:0;font-size:16.5px;line-height:1.5;color:var(--muted)}
+  .home a:focus-visible,.home button:focus-visible,.home textarea:focus-visible,footer a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .find{margin-top:20px}
+  .find label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:8px}
+  .sb{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:16px;padding:4px 4px 4px 16px;height:60px}
+  .sb:focus-within{border-color:var(--amber);box-shadow:0 0 0 3px #cfe6d8}
+  .sb input{flex:1;min-width:0;height:44px;border:0;outline:0;background:none;font:inherit;font-size:17px;color:var(--ink);-webkit-appearance:none;appearance:none}
+  .sb input::-webkit-search-cancel-button{display:none}
+  .sb input::placeholder,.ask textarea::placeholder{color:#5f6570;opacity:1}
+  .cam{flex:none;width:48px;height:48px;border-radius:12px;background:var(--amber);color:#fff;display:flex;align-items:center;justify-content:center}
+  .cam:hover{background:var(--amber-dark)}
+  .hint{margin:8px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
+  .hits{list-style:none;margin:10px 0 0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .hits:empty{display:none}
+  .hits li+li{border-top:1px solid #e6e9ec}
+  .hits a,.hits button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:10px 16px;font:inherit;font-size:16px;line-height:1.3;color:var(--ink);text-align:left;text-decoration:none;background:none;border:0;cursor:pointer}
+  .hits a:hover,.hits a:focus-visible{background:#f1f8f3}
+  .hits a::after{content:"";flex:none;width:8px;height:8px;border:solid var(--amber);border-width:2px 2px 0 0;transform:rotate(45deg)}
+  .hits b{font-weight:700}
+  .hits button{justify-content:center;color:var(--amber);font-weight:600}
+  .ask{margin-top:18px;background:#f5f6f7;border:1px solid var(--line);border-radius:16px;padding:16px}
+  .ask label{display:block;font-size:18px;line-height:1.3;font-weight:700}
+  .ask p{margin:2px 0 10px;font-size:14.5px;line-height:1.4;color:var(--muted)}
+  .ask textarea{display:block;width:100%;height:76px;padding:12px 14px;border:1px solid #aeb4bb;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16.5px;line-height:1.35;resize:none}
+  .ask button{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:12px;background:var(--amber);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+  .ask button:hover{background:var(--amber-dark)}
+  .real{margin-top:28px}
+  .real>h2{font-size:15px;font-weight:700;color:var(--muted);margin:0 0 10px}
+  .res{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .res .top{padding:16px}
+  .res .top small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+  .res h3{font-size:20px;line-height:1.25;letter-spacing:-.2px;margin:2px 0 4px}
+  .res .top p{margin:0;font-size:15px;line-height:1.4;color:var(--muted)}
+  .grp{padding:8px 16px;border-top:1px solid #e6e9ec;background:#f5f6f7;font-size:13px;font-weight:700;color:var(--muted)}
+  .grp.ok{color:var(--amber)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-top:1px solid #e6e9ec}
+  .row>div:last-child{text-align:right;flex:none}
+  .row b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+  .row small{display:block;font-size:13.5px;line-height:1.35;color:var(--muted)}
+  .row .p{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .row .d{font-weight:600}
+  .row.ok .p{color:var(--ink)} .row.ok .d{color:var(--amber)}
+  .row.low{background:#f1f8f3}
+  .row.low b::after{content:"Lowest";display:inline-block;vertical-align:1px;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--amber);color:#fff;font-size:12px;font-weight:700;line-height:1.35}
+  .res>a{display:flex;align-items:center;justify-content:center;min-height:50px;border-top:1px solid #e6e9ec;font-size:16px;font-weight:600;color:var(--amber);text-decoration:none}
+  .res>a:hover{background:#f1f8f3}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 8px;padding:0}
+  .facts div{font-size:14px;line-height:1.3;color:var(--muted)}
+  .facts strong{display:block;font-size:23px;letter-spacing:-.4px;color:var(--ink);line-height:1.3}
+  footer.site{margin-top:24px}
+  footer.site a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;font-weight:600}
+  @media (min-width:960px){
+    .home{max-width:1060px;padding-top:52px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:0 64px;align-items:start}
+    .home h1{font-size:50px;line-height:1.06;letter-spacing:-1.4px}
+    .home .lede{font-size:19px;max-width:32em}
+    .find{margin-top:28px}
+    .real{margin-top:0}
+    .facts strong{font-size:27px}
+  }
 </style>
 </head>
 <body>
@@ -41,39 +95,64 @@
   </div>
 </div>
 
-<header class="site">
-  <div class="wrap">
-    <div class="brand">
-      <div class="mark">✓</div>
-      <div class="name">Trusted<b>Cigar</b></div>
-    </div>
-    <nav class="main">
-      <a href="/">Home</a>
-      <a href="/scanner/">Scan a cigar</a>
-      <a href="/ask/">Ask Cubichi</a>
-    </nav>
-  </div>
-</header>
+<header class="site"><div class="wrap"><a class="name" href="/">TrustedCigar</a><nav class="main" aria-label="Main"><a href="/scanner/">Scan</a><a href="/ask/">Ask</a><a href="/chart/">Chart</a></nav></div></header>
 
-<main class="frontdoor">
-  <h1>Scan the band. See every verified price.</h1>
-  <p class="why">A cigar smoker got tired of checking a dozen sites to find a fair price, so he built one place that checks them for you. Scan the band and see every price from every retailer we track, each read from the retailer and shown with the date it was checked.</p>
-  <a class="cta" href="/scan">Scan a cigar — check its price</a>
-  <p class="links">
-    <a href="/about-privacy.html">About &amp; privacy</a>
-    <a href="/ask/">Ask Cubichi about any cigar</a>
-  </p>
-  <p style="margin-top:22px;font-size:16px;">Cigars with a price on record: <strong style="font-size:22px;">12,774</strong> of the 17,675 cigars in the catalogue. Every price read from the retailer itself, and every price shows the date it was checked.</p>
+<main class="home">
+  <div>
+    <h1>Find the fair price for any cigar.</h1>
+    <p class="lede">We check 10 retailers and put a date on every price. We do not sell cigars.</p>
+
+    <form class="find" id="find" role="search" autocomplete="off">
+      <label for="q">Search by cigar, brand or size</label>
+      <div class="sb">
+        <input id="q" type="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Padron 1964, Hemingway…" aria-describedby="hint">
+        <a class="cam" href="/scanner/" aria-label="Scan a cigar band"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></a>
+      </div>
+      <p class="hint" id="hint" aria-live="polite">Or tap the camera and scan the band.</p>
+      <ul class="hits" id="hits"></ul>
+    </form>
+
+    <form class="ask" id="ask">
+      <label for="aq">Ask Cubichi</label>
+      <p>Any cigar question.</p>
+      <textarea id="aq" maxlength="1000" placeholder="What is this cigar, and what should I pay?"></textarea>
+      <button type="submit">Ask</button>
+    </form>
+  </div>
+
+  <div>
+    <section class="real" id="real" style="padding:0">
+      <h2>A real result</h2>
+      <div class="res">
+        <div class="top"><small>Oliva</small><h3>Serie V Melanio Maduro Churchill</h3><p id="sum">5 retailers, each price per stick with its date.</p></div>
+        <div id="rows">
+          <div class="row" data-checked="2026-12-19" data-tier="verified" data-ps="14.786"><div><b>The Cigar Store</b><small>Box of 10</small></div><div><span class="p">$14.79</span><small class="d">Dec 19</small></div></div>
+          <div class="row" data-checked="2026-12-18" data-tier="verified" data-ps="16.299"><div><b>Gotham Cigars</b><small>Box of 10</small></div><div><span class="p">$16.30</span><small class="d">Dec 18</small></div></div>
+          <div class="row" data-checked="2026-12-20" data-tier="verified" data-ps="18.4"><div><b>Neptune Cigar</b><small>Single</small></div><div><span class="p">$18.40</span><small class="d">Dec 20</small></div></div>
+          <div class="row" data-checked="2026-11-29" data-tier="lastseen" data-ps="12.756"><div><b>Cigar Page</b><small>5-pack</small></div><div><span class="p">$12.76</span><small class="d">Last seen Nov 29</small></div></div>
+          <div class="row" data-checked="2026-12-07" data-tier="verified" data-ps="20.408"><div><b>I Heart Cigars</b><small>Box of 10</small></div><div><span class="p">$20.41</span><small class="d">Dec 7</small></div></div>
+        </div>
+        <a id="see" href="/cigars/oliva-serie-v-melanio-maduro-churchill.html">See this cigar</a>
+      </div>
+    </section>
+    <div class="facts">
+      <div><strong>12,572</strong>cigars with a price</div>
+      <div><strong>10</strong>retailers checked</div>
+      <div><strong>Every</strong>price shows its date</div>
+    </div>
+  </div>
 </main>
 
 <footer class="site">
   <div class="wrap">
     <p><strong>Disclosures.</strong> TrustedCigar does not sell cigars. TrustedCigar may earn a commission when you buy through a retailer link. A commission never changes which prices we show or their order. Tobacco products are for adults 21+. Please smoke responsibly.</p>
+    <p><a href="/about-privacy.html">About and privacy</a><a href="/terms.html">Terms of use</a><a href="/cubichi/">Cubichi</a></p>
     <p>© 2026 TrustedCigar.</p>
   </div>
-<p><a href="/chart/">The weekly chart</a> · <a href="/cubichi/">Cubichi</a> · <a href="/terms.html">Terms of use</a></p></footer>
+</footer>
 
 <script>
+/* Age gate: same behaviour as before. */
 (function(){
   var gate=document.getElementById('agegate');
   try{ var ts=parseInt(localStorage.getItem('tc-age-ts')||'0',10); if(ts>0 && (Date.now()-ts)<30*24*60*60*1000){ gate.style.display='none'; } }catch(e){}
@@ -84,6 +163,131 @@
   document.getElementById('ag-no').addEventListener('click',function(){
     document.getElementById('ag-msg').textContent='Sorry — this resource is for adults 21 and older.';
   });
+})();
+
+/* Search: names come from search-names.json, loaded on first use. No prices are in it. */
+(function(){
+  var q=document.getElementById('q'),hits=document.getElementById('hits'),hint=document.getElementById('hint');
+  var HINT=hint.textContent,names=null,loading=null,shown=8,last='';
+  function norm(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+  function slug(s){ return s.normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+  function load(){
+    if(!loading) loading=fetch('search-names.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(a){
+      names=a.map(function(x){ var i=x.indexOf('|'),n=i<0?x:x.slice(0,i),k=norm(n); return {n:n,s:i<0?slug(n):x.slice(i+1),k:k,w:k.split(' ')}; });
+    }).catch(function(){ loading=null; throw 0; });
+    return loading;
+  }
+  /* true when a and b differ by at most one letter added, dropped, changed or swapped */
+  function near(a,b){
+    var la=a.length,lb=b.length; if(Math.abs(la-lb)>1) return false;
+    var i=0; while(i<la&&i<lb&&a[i]===b[i]) i++;
+    var x=la-1,y=lb-1; while(x>=i&&y>=i&&a[x]===b[y]){ x--; y--; }
+    return (x-i<1&&y-i<1)||(x-i===1&&y-i===1&&a[i]===b[y]&&a[x]===b[i]);
+  }
+  function find(t,loose){
+    var out=[];
+    names.forEach(function(c){
+      var score=0;
+      for(var i=0;i<t.length;i++){
+        var best=0;
+        for(var j=0;j<c.w.length;j++){
+          var w=c.w[j],v=w===t[i]?3:w.indexOf(t[i])===0?2:(loose&&t[i].length>3&&(near(t[i],w)||near(t[i],w.slice(0,t[i].length))))?1:0;
+          if(v&&j===i) v+=.5;
+          if(v>best) best=v;
+        }
+        if(!best) return;
+        score+=best;
+      }
+      if((' '+c.k).indexOf(' '+t.join(' '))>=0) score+=2;
+      out.push([score-c.w.length*.05,c]);
+    });
+    return out.sort(function(a,b){ return b[0]-a[0]||(a[1].n<b[1].n?-1:1); }).map(function(x){ return x[1]; });
+  }
+  function li(el){ var l=document.createElement('li'); l.appendChild(el); hits.appendChild(l); return el; }
+  function link(text,href){ var a=document.createElement('a'); a.href=href; a.textContent=text; return li(a); }
+  function draw(){
+    var t=norm(q.value).split(' ').filter(Boolean);
+    if(t.join('').length<2){ hits.textContent=''; hint.textContent=HINT; return; }
+    if(!names){ hint.textContent='Loading the cigar list…'; load().then(draw,function(){ hint.textContent='The list did not load. Try again, or scan the band.'; }); return; }
+    var r=find(t,false),near1=false;
+    if(!r.length){ r=find(t,true); near1=r.length>0; }
+    hits.textContent='';
+    if(!r.length){
+      hint.textContent='No match for that name in our price list.';
+      link('Scan the band instead','/scanner/'); link('Ask Cubichi about it','/ask/'); return;
+    }
+    hint.textContent=near1?'Closest names:':r.length+(r.length===1?' cigar':' cigars')+'. Tap one for its prices.';
+    r.slice(0,shown).forEach(function(c){ link(c.n,'/cigars/'+c.s+'.html'); });
+    if(r.length>shown){ var b=document.createElement('button'); b.type='button'; b.textContent='Show more'; b.addEventListener('click',function(){ var n=shown; shown+=20; draw(); var a=hits.querySelectorAll('a')[n]; if(a) a.focus(); }); li(b); }
+  }
+  q.addEventListener('focus',function(){ load().catch(function(){}); });
+  q.addEventListener('input',function(){ if(q.value!==last){ last=q.value; shown=8; } draw(); });
+  document.getElementById('find').addEventListener('submit',function(e){ e.preventDefault(); draw(); q.blur(); });
+  if(q.value) draw();
+})();
+
+/* Ask: the question travels to the Ask page in this browser tab only, never in the address. */
+document.getElementById('ask').addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=document.getElementById('aq').value.trim();
+  if(!v){ document.getElementById('aq').focus(); return; }
+  try{ sessionStorage.setItem('tc-ask-q',v); }catch(x){}
+  location.href='/ask/';
+});
+
+/* Real result: the rows are read from the cigar's own page, so this card and that page always agree.
+   A row reads Checked only inside 14 days of the visitor's date (New York), the same rule as verified-expiry.js.
+   If this script cannot run, the card shows bare dates and makes no claim. */
+(function(){
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var rows=document.getElementById('rows'),sum=document.getElementById('sum');
+  function ms(s){ var p=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); return p?Date.UTC(+p[1],p[2]-1,+p[3]):null; }
+  function today(){
+    if(window.__TC_TODAY) return ms(window.__TC_TODAY);
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('/');
+    return Date.UTC(+p[2],p[0]-1,+p[1]);
+  }
+  function pack(s){
+    s=s.replace(/^\s*per stick\s*·\s*/i,'').trim(); var m;
+    if(m=/^box\s*(?:of|-)\s*(\d+)/i.exec(s)) return 'Box of '+m[1];
+    if(m=/^(\d+)\s*-?\s*pack$/i.exec(s)) return m[1]+'-pack';
+    return s;
+  }
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function render(list){
+    var now=today(),by={};
+    list.forEach(function(r){
+      r.at=ms(r.checked); if(r.at===null||!(r.ps>0)) return;
+      r.ok=r.tier==='verified'&&Math.round((now-r.at)/864e5)<14;
+      var o=by[r.vendor]; if(!o||(r.ok&&!o.ok)||(r.ok===o.ok&&r.ps<o.ps)) by[r.vendor]=r;
+    });
+    var all=Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return (b.ok-a.ok)||(a.ps-b.ps); });
+    if(!all.length) return;
+    var ok=all.filter(function(r){ return r.ok; }),group=null;
+    rows.textContent='';
+    all.forEach(function(r,i){
+      if(group!==r.ok){ group=r.ok; rows.appendChild(el('div','grp'+(r.ok?' ok':''),r.ok?'Checked in the last 14 days':'Last seen earlier')); }
+      var d=new Date(r.at),row=el('div','row'+(r.ok?' ok':'')+(r.ok&&i===0?' low':'')),a=el('div'),b=el('div');
+      a.appendChild(el('b','',r.vendor)); a.appendChild(el('small','',r.pack));
+      b.appendChild(el('span','p','$'+r.ps.toFixed(2))); b.appendChild(el('small','d',(r.ok?'Checked ':'Last seen ')+MON[d.getUTCMonth()]+' '+d.getUTCDate()));
+      row.appendChild(a); row.appendChild(b); rows.appendChild(row);
+    });
+    sum.textContent=all.length+(all.length===1?' retailer. ':' retailers. ')+(ok.length?'Checked prices from $'+ok[0].ps.toFixed(2):'Last seen from $'+all[0].ps.toFixed(2))+' a stick.';
+  }
+  render([].map.call(rows.querySelectorAll('.row'),function(e){
+    return {vendor:e.querySelector('b').textContent,pack:e.querySelector('small').textContent,ps:+e.dataset.ps,checked:e.dataset.checked,tier:e.dataset.tier};
+  }));
+  fetch(document.getElementById('see').getAttribute('href')).then(function(r){
+    if(r.status===404){ document.getElementById('real').hidden=true; return ''; }
+    return r.ok?r.text():'';
+  }).then(function(t){
+    if(!t) return;
+    var doc=new DOMParser().parseFromString(t,'text/html');
+    render([].map.call(doc.querySelectorAll('table.index tr[data-checked]'),function(tr){
+      var c=tr.cells,per=tr.querySelector('.per');
+      return {vendor:c[0].textContent.trim(),pack:pack(per?per.textContent:''),ps:+tr.dataset.ps,checked:tr.dataset.checked,tier:tr.dataset.tier};
+    }));
+  }).catch(function(){});
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1a0436df2f214d81b4258178c56bba9b"}'></script><!-- End Cloudflare Web Analytics -->
