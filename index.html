@@ -88,7 +88,8 @@
     .find{margin-top:28px}
     .home .ask{margin-top:6px}.home .ask textarea{height:132px}
     .deals{max-width:1060px;padding-top:48px}.deals h2{font-size:32px}
-    .dgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+    .dgrid{display:flex;justify-content:center;gap:20px;align-items:stretch}
+    .dgrid .res{flex:0 0 calc((100% - 40px)/3);min-width:0}
     .facts strong{font-size:27px}
   }
   /* === Centered home (Dec 24, 2026): name, search, Cubichi in one centered column; deal boxes across the bottom === */
@@ -269,6 +270,7 @@ document.getElementById('ask').addEventListener('submit',function(e){
 /* Today's deals. The cigars come from /deals.json, written by the daily build: nothing is typed into this page.
    {"built":"YYYY-MM-DD","deals":[{"brand","name","page","rows":[{"vendor","pack","ps","checked","tier","url"}]}]}
    A box lists the prices read in the last 14 days; the cigar's own page has them all.
+   A box hides itself once its low price was read more than 3 days ago.
    The section stays hidden if the file is missing, more than 2 days old, or holds no box that still passes. */
 (function(){
   var DAY=864e5,grid=document.getElementById('dgrid');
@@ -288,6 +290,7 @@ document.getElementById('ask').addEventListener('submit',function(e){
     });
     var all=Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return (b.ok-a.ok)||(a.ps-b.ps); });
     if(all.length<4||!all[1].ok||all[0].ps>all[1].ps*.95||all.some(function(r){ return r.ps<all[0].ps; })) return null;
+    if(Math.round((now-all[0].at)/DAY)>3) return null; /* a deal's low price was read in the last 3 days, on the day it is seen */
     var c=el('article','res'),t=el('div','top');
     t.appendChild(el('small','',d.brand)); t.appendChild(el('h3','',d.name));
     t.appendChild(el('span','save',Math.round((1-all[0].ps/all[1].ps)*100)+'% less than the next price here')); c.appendChild(t);
