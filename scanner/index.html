@@ -1499,12 +1499,22 @@ function tryVisionBand(file,done){
   try{
    var views=[tcVisionView(img,null,1600),tcVisionView(img,[0.25,0.20,0.75,0.82],1600),tcVisionView(img,[0.05,0.28,0.95,0.88],1600)];
    URL.revokeObjectURL(url);
-   var ctrl=("AbortController" in window)?new AbortController():null;
-   var to=setTimeout(function(){if(ctrl)ctrl.abort()},40000);
+   /* A dropped connection gets one more try before the phone's own lettering reader takes over.
+      A read that ran the full 40 seconds is not sent again, and neither is any answer the reader gave. */
+   (function send(second){
+   var ctrl=("AbortController" in window)?new AbortController():null,slow=false;
+   var to=setTimeout(function(){slow=true;if(ctrl)ctrl.abort()},40000);
+   function dropped(){
+    clearTimeout(to);
+    if(second||slow){window.__tcBandDrop=true;done(false);return}
+    $("bName").textContent="Connection dropped. Trying again…";
+    setTimeout(function(){send(true)},1200);
+   }
    fetch(VISION_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({images:views,image:views[0]}),signal:ctrl?ctrl.signal:undefined})
     .then(function(r){return r.json().then(function(j){return {status:r.status,j:j}})})
     .then(function(res){
      clearTimeout(to);
+     if(res.status>=502&&res.status<=504){dropped();return}
      if(res.j&&res.j.error==="daily_limit"){
       if(bandCands.length){renderBandCandidate()}
       else{renderBandLimit()}
@@ -1523,8 +1533,8 @@ function tryVisionBand(file,done){
       }
      }
      done(false);
-    })
-    .catch(function(){clearTimeout(to);done(false)});
+    },dropped);
+   })(false);
   }catch(e){done(false)}
  },function(){done(false)});
 }
@@ -1538,11 +1548,12 @@ function runBandPhoto(file){
  $("bBtns").style.display="none";
  $("bMoreRow").style.display="none";
  showBandCard();
+ window.__tcBandDrop=false;
  tryVisionBand(file,function(handled){bandMoreMode=false;if(!handled)runBandOcr(file)});
 }
 function runBandOcr(file){
  $("bName").textContent="Reading the band…";
- $("bMeta").textContent="The vision reader couldn't place that one — reading the lettering on your phone instead.";
+ $("bMeta").textContent=window.__tcBandDrop?"We couldn't reach the vision reader. Reading the lettering on your phone instead.":"The vision reader couldn't place that one — reading the lettering on your phone instead.";
  $("bPill").style.display="none";
  $("bLines").innerHTML="The first read takes a little longer while the reading engine loads; after that it's quicker.";
  $("bBtns").style.display="none";
