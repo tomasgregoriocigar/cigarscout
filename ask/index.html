@@ -142,9 +142,9 @@ article.qa .a p:last-child{margin-bottom:0}
 
 <script>
   var gate=document.getElementById('agegate');
-  try{ if(sessionStorage.getItem('tc-age')==='1'){ gate.style.display='none'; } }catch(e){}
+  try{ if(sessionStorage.getItem('tc-age')==='1'||Date.now()-(parseInt(localStorage.getItem('tc-age-ts')||'0',10)||0)<30*24*60*60*1000){ gate.style.display='none'; } }catch(e){}
   document.getElementById('ag-yes').addEventListener('click',function(){
-    try{ sessionStorage.setItem('tc-age','1'); }catch(e){}
+    try{ sessionStorage.setItem('tc-age','1'); localStorage.setItem('tc-age-ts',String(Date.now())); }catch(e){}
     gate.style.display='none';
   });
   document.getElementById('ag-no').addEventListener('click',function(){
@@ -168,7 +168,7 @@ if("serviceWorker" in navigator){
   var btn=document.getElementById('askBtn');
   var ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLScmQfCwJnaar-LVyK6xOZRfciAJl7GyDqAIGjf4APNuokegLw/formResponse';
   var DECLINE='Thanks for writing. Ask Cubichi only answers cigar and tobacco questions: identification, prices, what to smoke, storage, and the craft and history behind them. Ask me one of those and I will get right on it.';
-  var STOP={a:1,an:1,the:1,is:1,it:1,of:1,for:1,me:1,my:1,i:1,do:1,does:1,what:1,how:1,much:1,about:1,tell:1,can:1,you:1,should:1,which:1,who:1,are:1,was:1,were:1,this:1,that:1,with:1,from:1,have:1,has:1,get:1,got:1,good:1,best:1,any:1,and:1,or:1,to:1,in:1,on:1,at:1,by:1,be:1,am:1,im:1,one:1,ones:1,like:1,just:1,really:1,please:1,know:1,find:1,where:1,when:1,why:1,will:1,would:1,should:1,smoke:1,smoking:1};
+  var STOP={pay:1,paying:1,paid:1,fair:1,spend:1,charge:1,charging:1,overpaying:1,reasonable:1,typical:1,usually:1,a:1,an:1,the:1,is:1,it:1,of:1,for:1,me:1,my:1,i:1,do:1,does:1,what:1,how:1,much:1,about:1,tell:1,can:1,you:1,should:1,which:1,who:1,are:1,was:1,were:1,this:1,that:1,with:1,from:1,have:1,has:1,get:1,got:1,good:1,best:1,any:1,and:1,or:1,to:1,in:1,on:1,at:1,by:1,be:1,am:1,im:1,one:1,ones:1,like:1,just:1,really:1,please:1,know:1,find:1,where:1,when:1,why:1,will:1,would:1,should:1,smoke:1,smoking:1};
   function toks(t){return String(t||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(function(w){return w&&!STOP[w];});}
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
   function addUser(text){
@@ -326,7 +326,7 @@ function matchCigar(qt,qraw){
   if(!DB||!DB.length) return null;
   var raw=String(qraw||'').toLowerCase();
   /* Recommendation / advice intent never earns a direct answer. */
-  var recIntent=/\b(something|similar|recommend\w*|suggest\w*|beginner|starter|what should|what to smoke)\b/.test(raw);
+  var recIntent=/\b(something|similar|recommend\w*|suggest\w*|beginner|starter|what should(?! i (?:pay|spend|expect to pay))|what to smoke)\b/.test(raw);
   var qIdentity=qt.filter(function(w){return !GENERIC_Q[w];});
   if(qIdentity.length<1) return null;
   var qset={}; qt.forEach(function(w){qset[w]=1;});
