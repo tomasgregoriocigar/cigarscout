@@ -58,7 +58,7 @@ if (/\/cigars\//.test(location.pathname)) {
   document.addEventListener("DOMContentLoaded", function () {
     var t = document.querySelector('meta[name="theme-color"]'); if (t) { t.content = "#ffffff"; }
     var n = document.querySelector("header.site nav.main");
-    if (n) { n.innerHTML = '<a href="/scanner/">Scan</a><a href="/ask/">Ask</a><a href="/chart/">Chart</a>'; }
+    if (n) { n.innerHTML = '<a href="/scanner/">Scan</a><a href="/ask/">Ask</a>'; }
     var w = document.querySelector("header.site .name");
     if (w) { w.innerHTML = '<a href="/" style="color:inherit;text-decoration:none">TrustedCigar</a>'; }
     [].forEach.call(document.querySelectorAll("table.index td a[href]"), function (a) {
