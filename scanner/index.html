@@ -1319,6 +1319,8 @@ function visBrandVariants(s){
  m.forEach(function(p){var v=norm(p.replace(/[()]/g," "));if(v&&out.indexOf(v)<0)out.push(v)});
  /* "My Father Cigars" on the band is filed as "My Father" */
  out.slice().forEach(function(v){var w=v.replace(/ (premium )?cigars?( co\.?| company)?$/,"");if(w&&w!==v&&out.indexOf(w)<0)out.push(w)});
+ /* "The Griffin's" is filed both as "The Griffins" and as "Griffins" */
+ out.slice().forEach(function(v){var w=v.indexOf("the ")===0?v.slice(4):"the "+v;if(w&&out.indexOf(w)<0&&NAME_INDEX.some(function(e){return norm(e.brand)===w}))out.push(w)});
  return out;
 }
 /* El Mago fix (staged 2026-11-20): text-anchor guard helpers.
@@ -1425,10 +1427,14 @@ function visTrustRead(vc,lb,textBrands,text){
  var own=vars.some(function(v){var q=visSquash(v);return !!textBrands[v]||(q.length>4&&sq.indexOf(q)>=0)});
  if(own&&(filed||/^\d+$/.test(lb.nb)||(tail&&!rival&&lb.nb.indexOf(" ")<0)))return true;
  if(!filed)return false;
- var words={the:1,"new":1,serie:1,series:1,by:1,el:1,la:1,don:1,no:1};(vars.join(" ")+" "+nl).split(/[^a-z0-9]+/).forEach(function(w){words[w]=1});
+ var words={the:1,"new":1,serie:1,series:1,by:1,el:1,la:1,don:1,no:1};(vars.join(" ")+" "+nl).split(/[^a-z0-9]+/).forEach(function(w){words[w]=1;if(w.length>4)words[w.replace(/s$/,"")]=1});
  return !Object.keys(textBrands).some(function(k){return k.split(/[^a-z0-9]+/).some(function(w){return w&&!words[w]})});
 }
+/* The catalogue files every name without an apostrophe (The Griffins, Latelier),
+   so the reader's answer drops them too before it is looked up. */
+function visNoApos(t){return typeof t==="string"?t.replace(/['\u2018\u2019\u02BC\u00B4`]/g,""):t}
 function visionCandidates(resp){
+ if(resp)resp={readable_text:visNoApos(resp.readable_text),candidates:(resp.candidates||[]).map(function(c){return c?Object.assign({},c,{brand:visNoApos(c.brand),line:visNoApos(c.line)}):c})};
  var out=[],seen={};
  var textBrands=visTextBrands(resp&&resp.readable_text);
  var hasTextBrands=Object.keys(textBrands).length>0;
