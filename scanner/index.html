@@ -659,7 +659,10 @@ function linePickerEntries(L){
   for(var i=0;i<cand.length;i++){if(cand[i].trust_prices&&cand[i].trust_prices.length){en.rec=cand[i];return}}
   if(cand.length&&!en.rec)en.rec=cand[0];
  });
- return out;
+ /* One button per cigar (Dec 27, 2026): two filed names can carry the same permanent number. The fuller name stays. */
+ var byId={};
+ out.forEach(function(en){var t=en.rec&&en.rec.tc_id;if(t&&(!byId[t]||en.label.length>byId[t].label.length))byId[t]=en});
+ return out.filter(function(en){var t=en.rec&&en.rec.tc_id;return !t||byId[t]===en});
 }
 function pickLine(L){
  clearResultCards("vitolaCard");
