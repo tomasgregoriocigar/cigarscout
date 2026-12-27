@@ -81,7 +81,7 @@ if (/\/cigars\//.test(location.pathname)) {
       }
       var s = document.querySelector("p.sub"); if (s && /price per stick at each/.test(s.textContent)) { s.textContent = "The latest price per stick we have from each store, with the day we read it."; }
       [].forEach.call(document.querySelectorAll("p.ev"), function (e) {
-        if (/reads Verified|Last seen/.test(e.textContent)) { e.textContent = "Every price was read on the store's own page, on the day shown." + (old && old < rows.length ? " Gray prices are older or may have changed." : ""); }
+        if (/reads Verified|Last seen/.test(e.textContent)) { e.textContent = "Every price comes from the store's own page or price file, on the day shown." + (old && old < rows.length ? " Gray prices are older or may have changed." : ""); }
       });
     }, 0);
   });
