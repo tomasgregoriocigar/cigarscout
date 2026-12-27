@@ -226,3 +226,11 @@ table.index tr.old td:nth-child(2),table.index tr.old td:nth-child(3){color:var(
   .hero>.wrap>h1,.hero>.wrap>p.lede{text-align:center;margin-left:auto;margin-right:auto}
   .hero .scanbox .cta{margin-left:auto;margin-right:auto}
 }
+
+/* The TrustedCigar mark: gold ring, green check, beside the name on every page (Dec 26, 2026) */
+header.site .name::before,.home .logo::before{content:"";flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2221.5%22 fill=%22%23fff%22 stroke=%22%23c9a227%22 stroke-width=%224.5%22/%3E%3Cpath d=%22M14.5 24.8l6.6 6.7L34 17.6%22 fill=%22none%22 stroke=%22%230b6b3a%22 stroke-width=%225%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
+header.site .name::before{width:26px;height:26px;margin-right:7px}
+.home .logo{white-space:nowrap}
+.home .logo::before{display:inline-block;width:.92em;height:.92em;margin-right:.2em;vertical-align:-.13em}
+@media (max-width:360px){header.site .name::before{width:22px;height:22px;margin-right:5px}main.home .logo{font-size:38px}}
+@media (max-width:345px){nav.main a{padding:0 4px}header.site .name{font-size:16px}header.site .name::before{width:19px;height:19px;margin-right:4px}}

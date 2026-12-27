@@ -106,6 +106,8 @@
   .home .sb:focus-within{border-color:var(--amber);box-shadow:0 0 0 3px #cfe6d8}
   .home .cam{width:46px;height:46px;border-radius:50%}
   .home .hint{text-align:center;margin-top:10px}
+  .home .bybrand{margin:0;text-align:center}
+  .home .bybrand a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:15.5px;font-weight:600;color:var(--amber);text-underline-offset:3px}
   .home .ask{margin:20px 0 0;padding:14px 16px 16px;text-align:left;border-radius:20px}
   .home .ask label{font-size:16px;margin-bottom:8px}
   .aline{display:flex;gap:8px;align-items:flex-end}
@@ -137,7 +139,7 @@
   </div>
 </div>
 
-<header class="site home-h"><div class="wrap"><nav class="main" aria-label="Main"><a href="/scanner/">Scan</a><a href="/ask/">Ask</a></nav></div></header>
+<header class="site home-h"><div class="wrap"><nav class="main" aria-label="Main"><a href="/scanner/">Scan</a><a href="/ask/">Ask</a><a href="/brands/">Brands</a></nav></div></header>
 
 <main class="home">
   <div>
@@ -151,6 +153,7 @@
         <a class="cam" href="/scanner/" aria-label="Scan a cigar band"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></a>
       </div>
       <p class="hint" id="hint" aria-live="polite">Or tap the camera and scan the band.</p>
+      <p class="bybrand"><a href="/brands/">Or browse by brand</a></p>
       <ul class="hits" id="hits"></ul>
     </form>
 

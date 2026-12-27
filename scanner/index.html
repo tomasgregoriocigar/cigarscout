@@ -56,10 +56,13 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 header.site{background:#fff;color:#111315;border-bottom:1px solid #e6e9ec;padding-top:env(safe-area-inset-top)}
 header.site .wrap{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:0 12px 0 20px}
 header.site .name{display:flex;align-items:center;min-height:44px;font-family:inherit;font-size:19px;font-weight:700;letter-spacing:-.2px;color:#111315;text-decoration:none;margin-right:auto}
+header.site .name::before{content:"";flex:none;width:26px;height:26px;margin-right:7px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2221.5%22 fill=%22%23fff%22 stroke=%22%23c9a227%22 stroke-width=%224.5%22/%3E%3Cpath d=%22M14.5 24.8l6.6 6.7L34 17.6%22 fill=%22none%22 stroke=%22%230b6b3a%22 stroke-width=%225%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:360px){header.site .name::before{width:22px;height:22px;margin-right:5px}}
 nav.main{display:flex;flex-wrap:nowrap;gap:0;margin:0}
 nav.main a{display:flex;align-items:center;min-height:44px;padding:0 8px;font-size:15px;font-weight:600;color:#111315;text-decoration:none;white-space:nowrap}
 nav.main a:hover,nav.main a[aria-current]{color:#0b6b3a;text-decoration:none}
 @media (max-width:400px){nav.main a{padding:0 6px;font-size:14px}header.site .wrap{gap:4px;padding-right:8px}}
+@media (max-width:345px){nav.main a{padding:0 4px}header.site .name{font-size:16px}header.site .name::before{width:19px;height:19px;margin-right:4px}}
 button,input,textarea{font-family:inherit}
 button.bk{flex:none;width:36px;min-width:0;height:44px;margin:0 0 0 -12px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
 button.bk::before{content:"";width:10px;height:10px;margin-left:4px;border:solid #111315;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
@@ -107,7 +110,7 @@ label[for=q]{display:block;font-size:17px}input[type=text]{min-height:50px}
 </div>
 
 <script>function tcGoBack(){try{var r=document.referrer;if(r&&new URL(r).origin===window.location.origin){window.history.back();return;}}catch(e){}window.location.href="/app/";}</script>
-<header class="site"><div class="wrap"><button class="bk" type="button" aria-label="Back" onclick="tcGoBack()"></button><a class="name" href="/">TrustedCigar</a><nav class="main" aria-label="Main"><a href="/scanner/" aria-current="page">Scan</a><a href="/ask/">Ask</a></nav></div></header>
+<header class="site"><div class="wrap"><button class="bk" type="button" aria-label="Back" onclick="tcGoBack()"></button><a class="name" href="/">TrustedCigar</a><nav class="main" aria-label="Main"><a href="/scanner/" aria-current="page">Scan</a><a href="/ask/">Ask</a><a href="/brands/">Brands</a></nav></div></header>
 <header class="ttl"><h1>Scan a cigar</h1>
 <div class="sub">Photograph the band and see every price per stick, with its date.</div></header>
 
