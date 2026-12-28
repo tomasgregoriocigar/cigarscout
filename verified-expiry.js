@@ -90,7 +90,14 @@
       }
     }
     if (table.getAttribute("data-headline") !== "priced") { return; }
-    if (!survivors.length) { return; }
+    var nameEl = document.querySelector("h1");
+    var name = nameEl ? nameEl.textContent.replace(/\s+/g, " ").trim()
+      .replace(/(\d)(Th|St|Nd|Rd)\b/g, function (m, d, e) { return d + e.toLowerCase(); }) : "";
+    if (!survivors.length) {
+      /* Only old prices: the title names no price (Tomás, Dec 28, 2026). */
+      if (name) { document.title = name + ": price and stores | TrustedCigar"; }
+      return;
+    }
     var rng = rangeStr(survivors.map(function (r) { return r.ps; }));
     var seen = {};
     survivors.forEach(function (r) { seen[r.vendor] = 1; });
@@ -108,8 +115,9 @@
         "list prices.";
     }
     if (full) {
-      document.title = full + " — " + rng +
-        " per stick | TrustedCigar";
+      /* Same words as the title the page ships with (titles.py). */
+      document.title = name + " price: " + (rng.indexOf("–") < 0 ? rng : "from " + rng.split("–")[0]) +
+        " a stick | TrustedCigar";
     }
     var meta = document.querySelector('meta[name="description"]');
     if (meta && full && latest !== null) {
