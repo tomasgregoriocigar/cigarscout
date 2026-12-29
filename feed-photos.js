@@ -21,7 +21,7 @@ if (window.TC_FEED_PHOTOS_ENABLED) {
    gets its Awin tracking link; the visitor lands on the same product page. Only the address of
    the click changes, never the price, the order or which retailers show. To stop, empty the list.
    Famous links already carry CJ tracking in the data and are left as they are. */
-window.TC_AWIN = { "gothamcigars.com": "91119" };
+window.TC_AWIN = { "gothamcigars.com": "91119", "cigarsdirect.com": "131663" };
 window.tcTrack = function (u) {
   var m = /^https?:\/\/(?:www\.)?([^\/?#]+)/i.exec(u || "");
   var id = m && window.TC_AWIN[m[1].toLowerCase()];
