@@ -563,38 +563,49 @@ function matchCigar(qt,qraw){
     if(rec.notes&&/\b(taste|flavor|notes|like)\b/i.test(qraw)) notes='<p style="margin:6px 0 0">'+esc(rec.notes)+'</p>';
     return head+body+notes+priceHTML(rec);
   }
-  function logToInbox(q){
-    try{
-      var name=(document.getElementById('askName').value||'').trim();
-      var email=(document.getElementById('askEmail').value||'').trim();
-      var fd=new FormData();
-      fd.append('entry.831499653',q);
-      if(name) fd.append('entry.29006183',name);
-      if(email) fd.append('entry.234207076',email);
-      fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:fd}).catch(function(){});
-    }catch(e){}
+  /* Every question goes to the Google Form once, with how it ended in front of it (Dec 29, 2026):
+     "[Answered: ...]", "[Declined: ...]" or "[NEEDS A REPLY: ...]". It is sent when the outcome is
+     known, or when the visitor leaves the page or 25 seconds pass without one, so none is lost. */
+  function questionLog(q){
+    var sent=false, name='', email='', timer=null;
+    try{ name=(document.getElementById('askName').value||'').trim(); email=(document.getElementById('askEmail').value||'').trim(); }catch(e){}
+    function done(outcome,leaving){
+      if(sent) return; sent=true;
+      if(timer) clearTimeout(timer);
+      window.removeEventListener('pagehide',left);
+      try{
+        var fd=new FormData();
+        fd.append('entry.831499653','['+outcome+'] '+q);
+        if(name) fd.append('entry.29006183',name);
+        if(email) fd.append('entry.234207076',email);
+        if(leaving&&navigator.sendBeacon&&navigator.sendBeacon(ENDPOINT,fd)) return;
+        fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:fd,keepalive:true}).catch(function(){});
+      }catch(e){}
+    }
+    function left(){ done('NEEDS A REPLY: the visitor left before an answer came',true); }
+    window.addEventListener('pagehide',left);
+    timer=setTimeout(function(){ done('NEEDS A REPLY: no answer after 25 seconds'); },25000);
+    return done;
   }
   /* Warm the database in the background so the first answer is fast too. */
   if(window.requestIdleCallback){ requestIdleCallback(function(){ loadDB(); },{timeout:4000}); }
   else { setTimeout(function(){ loadDB(); },1800); }
-  var lastLog=0;
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     var q=input.value.trim();
     if(!q) { input.focus(); return; }
     input.value='';
     addUser(q);
-    var now=Date.now();
-    if(now-lastLog>4000){ logToInbox(q); lastLog=now; }
+    var logged=questionLog(q);
     var low=q.toLowerCase();
     if(/\bcuban\b|\bcuba\b/.test(low)&&/\b(buy|get|find|order|ship|source|import|bring)\b/.test(low)){
-      addTito('Cubichi does not help source Cuban cigars. Ask me about anything else in the cigar and tobacco world.'); return;
+      logged('Declined: Cuban cigars'); addTito('Cubichi does not help source Cuban cigars. Ask me about anything else in the cigar and tobacco world.'); return;
     }
     if(/\b(health|healthy|safe|safer|cancer|lungs?|doctor|medical|pregnan|disease|risk)\b/.test(low)&&!/\b(risk)\b.*\b(flavor|taste)\b/.test(low)){
-      addTito('Cubichi does not do health claims, and he will not dress one up. Ask me about the cigars themselves: the leaf, the making, the price, the smoke.'); return;
+      logged('Declined: health'); addTito('Cubichi does not do health claims, and he will not dress one up. Ask me about the cigars themselves: the leaf, the making, the price, the smoke.'); return;
     }
     if(!/\b(cigar|tobacco|humidor|smoke|smoking|leaf|wrapper|maduro|connecticut|robusto|toro|churchill|corona|lancero|torpedo|gordo|nicaragua|honduras|dominican|habano|broadleaf|oscuro|vitola|band|ash|draw|burn|aging|age|cellar|factory|brand|roll|blend|strength|flavor|taste|price|rating|rated)\b/.test(low)&&/\b(homework|essay|code|coding|python|javascript|weather|stock market|election|recipe|math|translate|poem|song lyrics)\b/.test(low)){
-      addTito(esc(DECLINE)); return;
+      logged('Declined: not about cigars'); addTito(esc(DECLINE)); return;
     }
     var qt=toks(q);
     /* Intent gate (Nov 16, 2026): a troubleshooting or experience question about a
@@ -610,22 +621,25 @@ function matchCigar(qt,qraw){
       var qa=qaMatch(qt);
       if(qa){
         thinking.firstChild.innerHTML=qa.html+'<p style="margin:8px 0 0;font-size:14px">Already answered on this page: <a href="#'+qa.id+'" style="color:var(--amber);font-weight:700">see it in Questions and answers</a>.</p>';
+        logged('Answered: from this page');
         log.scrollTop=log.scrollHeight; return;
       }
       var mres=experienceOnly?null:matchCigar(qt,q);
       if(mres&&mres.kind==='direct'){
         thinking.firstChild.innerHTML=cigarAnswer(mres.rec,q);
         addCatalogueLink(thinking,mres.rec);
+        logged('Answered: '+((mres.rec.prices||mres.rec.trust_prices||[]).length?'prices for ':'no price on record for ')+mres.rec._name);
         log.scrollTop=log.scrollHeight; return;
       }
       if(mres&&mres.kind==='candidates'){
         thinking.firstChild.innerHTML=candidateAnswer(mres.list);
+        logged('Answered: '+mres.list.length+' cigars to pick from');
         log.scrollTop=log.scrollHeight; return;
       }
       /* No local match: realtime model answer through the band-vision
          Worker (restored Nov 28, 2026, reversing this
          morning's removal). The question is already banked through the
-         Google Form above (logToInbox fires on every submit), so a
+         Google Form above (questionLog, with the outcome), so a
          model-answered question is in the review bank too. A model
          answer is labeled as AI and rendered as text only: the page
          never attaches price data to it. Prices appear only in the
@@ -650,21 +664,26 @@ function matchCigar(qt,qraw){
             if(rec2&&tp2.length){
               thinking.firstChild.innerHTML='That answer was held back because it quoted a price we don\'t have on record. Your question is banked for his review. The prices for <strong>'+esc(rec2._name)+'</strong> are on its catalogue page:';
               addCatalogueLink(thinking,rec2);
+              logged('NEEDS A REPLY: held back because it quoted a price; shown the prices for '+rec2._name);
             } else {
+              logged('NEEDS A REPLY: held back because it quoted a price');
               thinking.firstChild.innerHTML=BANKED;
             }
             log.scrollTop=log.scrollHeight; return;
           }
           if(j&&j.withheld==='health'){
+            logged('NEEDS A REPLY: held back because it made a health claim');
             thinking.firstChild.innerHTML=BANKED;
             log.scrollTop=log.scrollHeight; return;
           }
           if(!j||!j.answer) throw new Error('ask');
           thinking.firstChild.innerHTML='<p style="margin:0 0 8px;font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:var(--warn);font-weight:700">Instant answer from Cubichi (AI).</p>'+j.answer.split(/\n{2,}/).map(function(par){return '<p style="margin:0 0 8px">'+esc(par).replace(/\n/g,'<br>')+'</p>';}).join('');
+          logged('Answered: by the AI');
           log.scrollTop=log.scrollHeight;
         })
         .catch(function(){
           if(to)clearTimeout(to);
+          logged('NEEDS A REPLY: the AI did not answer');
           thinking.firstChild.innerHTML=BANKED;
           log.scrollTop=log.scrollHeight;
         });
