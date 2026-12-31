@@ -163,7 +163,7 @@
     <form class="ask" id="ask">
       <label for="aq">Chat with Cubichi</label>
       <p>Our AI cigar expert. Say hi, name a cigar, or tell him what you like.</p>
-      <div class="aline"><textarea id="aq" rows="1" maxlength="1000" placeholder="Say hi"></textarea><button type="submit">Send</button></div>
+      <div class="aline"><textarea id="aq" enterkeyhint="send" rows="1" maxlength="1000" placeholder="Say hi"></textarea><button type="submit">Send</button></div>
     </form>
   </div>
 </main>
@@ -260,6 +260,8 @@
 })();
 
 /* The Ask box grows with the question. */
+/* sends on Enter, like the chat itself; Shift+Enter makes a new line */
+document.getElementById('aq').addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); this.form.querySelector('button').click(); } });
 document.getElementById('aq').addEventListener('input',function(){ this.style.height='48px'; this.style.height=Math.min(this.scrollHeight+2,140)+'px'; });
 
 /* Ask: the question travels to the Ask page in this browser tab only, never in the address. */

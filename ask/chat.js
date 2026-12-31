@@ -18,14 +18,27 @@ function card(c, base, same) {
   if (c.low) {
     p = '<span class="pr"><b>' + (c.stock ? "from " : "") + B.money(c.low) + "</b> a stick" + (c.buy > 1 ? " when you buy " + c.buy : "") + '</span><span class="pd">Price date: ' + day(c.day) + (c.stock ? "" : ", an older price") + "</span>";
     if (c.one) { p += '<span class="pd">One stick: ' + B.money(c.one) + ", price date " + day(c.oneDay) + "</span>"; }
+    if (c.box && c.boxN !== c.buy) { p += '<span class="pd">Box of ' + c.boxN + ": " + B.money(c.box) + " a stick, about $" + c.boxSum + ", price date " + day(c.boxDay) + "</span>"; }
     if (c.stock) { p += '<span class="pd">In stock at ' + c.stock + " store" + (c.stock > 1 ? "s" : "") + " when we last looked</span>"; }
   }
   return '<a class="card" href="' + base + "/cigars/" + c.slug + '.html"' + (same ? "" : ' target="_blank" rel="noopener"') + '><span class="cn">' + esc(c.name) + "</span>" + (B.why(c) ? '<span class="cw">' + esc(B.why(c)) + "</span>" : "") + p + "</a>";
 }
 /* A dollar amount may only be said if it was in the records or in the visitor's own words. */
 function money(text, seen) {
-  var ok = {}; (seen.match(/\$?\d+(?:\.\d+)?/g) || []).forEach(function (x) { ok[+x.replace("$", "")] = 1; });
-  return text.split(/((?<=[.!?])[ \t]+|\n+)/).filter(function (s) { return !(s.match(/\$\s?\d+(?:,\d{3})*(?:\.\d+)?/g) || []).some(function (x) { var v = +x.replace(/[$,\s]/g, ""); return !ok[v] && !Object.keys(ok).some(function (k) { return Math.abs(k - v) < 0.51 && v % 1 === 0; }); }); }).join("");
+  var ok = {}; (seen.match(/\$?\d+(?:,\d{3})*(?:\.\d+)?/g) || []).forEach(function (x) { ok[+x.replace(/[$,]/g, "")] = 1; });
+  return text.split(/((?<=[.!?])[ \t]+|\n+)/).filter(function (s) { return !(s.match(/\$\s?\d+(?:,\d{3})*(?:\.\d+)?/g) || []).some(function (x) { var v = +x.replace(/[$,\s]/g, ""); return !ok[v] && !Object.keys(ok).some(function (k) { return Math.abs(k - v) < 0.51 && v % 1 === 0; }) && !sumOK(v, s, text, seen); }); }).join("");
+}
+/* "Two boxes", "six of us": a known price of a cigar in this answer, times a number he or the visitor said; or those totals added up. */
+var NW = { two: 2, both: 2, couple: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, dozen: 12, fifteen: 15, twenty: 20 };
+function sumOK(v, part, text, seen) {
+  var amt = function (t) { return (t.match(/\$\s?\d+(?:,\d{3})*(?:\.\d+)?/g) || []).map(function (x) { return +x.replace(/[$,\s]/g, ""); }); };
+  var num = function (t) { return (t.toLowerCase().replace(/\$\s?[\d,.]+/g, " ").replace(/\[\[[^\]]*\]\]/g, " ").match(/\b(?:\d{1,3}|two|both|couple|three|four|five|six|seven|eight|nine|ten|dozen|fifteen|twenty)\b/g) || []).map(function (x) { return NW[x] || +x; }).filter(function (n) { return n > 1 && n <= 200; }); };
+  var lines = seen.split("\n"), rec = lines.filter(function (l) { return /^\[\[/.test(l); }), said = lines.filter(function (l) { return !/^\[\[/.test(l); }).join("\n");
+  var K = rec.filter(function (l) { return text.indexOf(l.slice(0, l.indexOf("]]") + 2)) >= 0; }).reduce(function (a, l) { return a.concat(amt(l)); }, []), all = amt(seen); if (!K.length) { K = amt(said); }
+  var near = function (a, b) { return Math.abs(a - b) <= Math.max(0.51, b * 0.012); }, N = num(said.slice(-1500)).concat(num(part)), prod = function (x) { return K.some(function (k) { return N.some(function (n) { return near(k * n, x); }); }); };
+  if (prod(v)) { return true; } N = N.concat(num(text));
+  var T = amt(text).filter(function (x) { return x !== v && (prod(x) || all.indexOf(x) >= 0); }), t = T.reduce(function (a, b) { return a + b; }, 0); if (T.length > 1 && near(t, v)) { return true; }
+  T = T.filter(prod); return T.length > 1 && near(T.reduce(function (a, b) { return a + b; }, 0), v);
 }
 /* A cigar he names must be one of ours: a sentence with a code we don't have is left out. */
 function known(text) {
@@ -67,7 +80,7 @@ function Chat(o) {
       el.classList.remove("wait"); el.innerHTML = r.html;
       /* a price in his words always comes with a card, because the card carries the price date */
       var show = r.used, usd = (ans.match(/\$\s?[\d,]+(?:\.\d+)?/g) || []).map(function (x) { return +x.replace(/[$,\s]/g, ""); });
-      if (!show.length && usd.length) { show = focus.filter(function (s) { var c = B.bySlug(s); return c && usd.some(function (v) { return Math.abs(v - c.low) < 0.51 || Math.abs(v - c.one) < 0.51; }); }); }
+      if (!show.length && usd.length) { show = focus.filter(function (s) { var c = B.bySlug(s); return c && usd.some(function (v) { return Math.abs(v - c.low) < 0.51 || Math.abs(v - c.one) < 0.51 || c.box && (Math.abs(v - c.box) < 0.51 || v === c.boxSum); }); }); }
       cards(el, show); if (r.used.length) { focus = r.used.slice(0, 5); } else if (g.slugs && g.slugs.length && g.slugs.length < 4) { focus = g.slugs.slice(); }
       remember(text, ans); done("Answered: by Cubichi (AI)");
     } catch (e) {

@@ -26,7 +26,7 @@ function pretty(s) { return s.replace(/~/g, " ").replace(/\s+/g, " ").replace(/(
 function load(k) {
   K = []; V = {}; DF = {}; BYSLUG = {}; N = 0; var T = k.t, g = function (a, i) { return i < 0 ? "" : a[i]; };
   k.c.forEach(function (c, i) {
-    var o = { i: i, slug: c[0], name: pretty(c[1]), w: g(T.w, c[2]), b: g(T.b, c[3]), f: g(T.f, c[4]), m: g(T.m, c[5]), s: g(T.s, c[6]), len: c[7], ring: c[8], n: c[9].map(function (x) { return T.n[x]; }), src: g(T.q, c[10]), low: c[11] ? c[11][0] / 100 : 0, day: c[11] ? c[11][1] : "", stock: c[11] ? c[11][2] : 0, buy: c[11] ? c[11][3] || 0 : 0, one: c[11] && c[11][4] ? c[11][4] / 100 : 0, oneDay: c[11] && c[11][5] || "", tc: c[12], w2: g(T.w, c[13]), story: c[14], x: c[15] };
+    var o = { i: i, slug: c[0], name: pretty(c[1]), w: g(T.w, c[2]), b: g(T.b, c[3]), f: g(T.f, c[4]), m: g(T.m, c[5]), s: g(T.s, c[6]), len: c[7], ring: c[8], n: c[9].map(function (x) { return T.n[x]; }), src: g(T.q, c[10]), low: c[11] ? c[11][0] / 100 : 0, day: c[11] ? c[11][1] : "", stock: c[11] ? c[11][2] : 0, buy: c[11] ? c[11][3] || 0 : 0, one: c[11] && c[11][4] ? c[11][4] / 100 : 0, oneDay: c[11] && c[11][5] || "", box: c[11] && c[11][6] > 0 ? c[11][6] / 100 : 0, boxDay: c[11] && c[11][7] || "", boxN: c[11] && c[11][8] || 0, boxSum: c[11] && c[11][9] || 0, boxMay: !!(c[11] && c[11][6] === -1), tc: c[12], w2: g(T.w, c[13]), story: c[14], x: c[15] };
     o.tk = {}; toks(o.name).forEach(function (w) { o.tk[w] = 1; }); o.base = Object.keys(o.tk).filter(function (w) { return !isSize(w); }).sort().join(" ");
     o.wrapText = o.name + " " + o.w; K.push(o); BYSLUG[o.slug] = o; N++;
     Object.keys(o.tk).forEach(function (w) { (V[w] = V[w] || []).push(i); });
@@ -340,7 +340,16 @@ function likes(c, low, cheap) { cheap = cheap || /\bcheap|less\b/.test(low || ""
 /* ---------- records for Claude ---------- */
 function rec(c) { var a = ["[[" + c.slug + "]] " + c.name]; var p = function (k, v) { if (v) { a.push(k + ": " + v); } };
   p("wrapper", c.w ? c.w + (c.w2 ? " (another store says " + c.w2 + ")" : "") : ""); p("binder", c.b); p("filler", c.f); p("made in", c.m); p("strength", c.s); p("size", c.len ? inch(c.len) + " x " + c.ring + " (about " + mins(c) + ")" : ""); p("flavor notes", c.n.join(", ")); if (c.x) { a.push("flavored or sweetened"); }
-  p("price", c.low ? "from " + money(c.low) + " a stick" + (c.buy > 1 ? " when you buy " + c.buy : c.buy === 1 ? " for a single" : "") + ", price date " + c.day + (c.stock ? ", in stock at " + c.stock + " store" + (c.stock > 1 ? "s" : "") + " when last checked" : ", an older price; no store confirmed in stock") + (c.one ? "; one single stick from " + money(c.one) + ", price date " + c.oneDay : "") : "none on record"); p("facts from", c.src); return a.join(" | "); }
+/* every amount stands alone with its own price date: the service only lets him say amounts it can read here */
+  if (!c.low) { p("price", "none on record"); } else {
+    p("price", "from " + money(c.low) + " a stick" + (c.buy > 1 ? " when you buy " + c.buy : c.buy === 1 ? " for a single" : "") + ", price date " + c.day + (c.stock ? "" : ", an older price; no store confirmed in stock"));
+    if (c.buy > 1 && c.buy !== c.boxN) { p("those " + c.buy + " together", "about $" + Math.round(c.low * c.buy) + ", price date " + c.day); }
+    if (c.stock) { a.push("in stock at " + c.stock + " store" + (c.stock > 1 ? "s" : "") + " when last checked"); }
+    if (c.one) { p("one single stick", "from " + money(c.one) + ", price date " + c.oneDay); }
+    if (c.box) { p("a box of " + c.boxN, "from " + money(c.box) + " a stick, price date " + c.boxDay); p("that whole box of " + c.boxN, "about $" + c.boxSum + ", price date " + c.boxDay); }
+    else if (c.boxMay) { a.push("box price: listed on the cigar's page, not in this record"); } else if (c.stock) { a.push("no box in stock when last checked"); }
+  }
+  p("facts from", c.src); return a.join(" | "); }
 function gather(text, focus) {
   var out = [], got = {}, note = [], add = function (L, n) { L.slice(0, n || 8).forEach(function (c) { if (c && !got[c.slug] && out.length < 22) { got[c.slug] = 1; out.push(c); } }); };
   var low = fold(text), W = want(low), r = resolve(low), F = (focus || []).map(function (s) { return BYSLUG[s]; }).filter(Boolean), t = F[0];
