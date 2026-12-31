@@ -76,7 +76,7 @@ function Chat(o) {
     try {
       if (!o.ask) { throw new Error("off"); }
       var ans = await o.ask(hist.concat([turn]), { search: function (q) { var t; try { t = B.search(q); } catch (e) { t = "The search did not work."; } seen += "\n" + t; return t; }, onText: function (t) { if (!t) { return; } el.classList.remove("wait"); el.innerHTML = render(t, o.base, false, o.same).html; } });
-      ans = known(money(String(ans || "").trim(), seen)).trim(); var r = render(ans, o.base, true, o.same); if (!r.html) { throw new Error("empty"); }
+      ans = known(money(String(ans || "").trim(), seen)).trim(); seen += "\n" + ans; /* his own checked amounts count too: "and two boxes?" */ var r = render(ans, o.base, true, o.same); if (!r.html) { throw new Error("empty"); }
       el.classList.remove("wait"); el.innerHTML = r.html;
       /* a price in his words always comes with a card, because the card carries the price date */
       var show = r.used, usd = (ans.match(/\$\s?[\d,]+(?:\.\d+)?/g) || []).map(function (x) { return +x.replace(/[$,\s]/g, ""); });
