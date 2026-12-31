@@ -302,7 +302,7 @@ document.getElementById('ask').addEventListener('submit',function(e){
       var a=el('a','row'+(r.ok?' ok':'')+(i===0?' low':'')),x=el('div'),y=el('div');
       a.href=window.tcTrack?window.tcTrack(r.url):r.url; a.rel='nofollow sponsored noopener'; a.target='_blank';
       x.appendChild(el('b','',r.vendor)); x.appendChild(el('small','',r.pack));
-      y.appendChild(el('span','p','$'+r.ps.toFixed(2))); y.appendChild(el('small','d',window.tcDay(r.checked)));
+      y.appendChild(el('span','p','$'+r.ps.toFixed(2))); y.appendChild(el('small','d',window.tcPriceDay(r.checked)));
       a.appendChild(x); a.appendChild(y); c.appendChild(a);
     });
     if(/^\/cigars\/[a-z0-9-]+\.html$/.test(d.page||'')){ var s=el('a','see','See every price'); s.href=d.page; c.appendChild(s); }

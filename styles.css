@@ -240,3 +240,16 @@ header.site .name::before{width:26px;height:26px;margin-right:7px}
 .story b{font-weight:700}
 .story a{color:#0b6b3a}
 .story p.story-src{font-size:14px;color:#5b6470;margin:0}
+
+/* In stock first (Dec 30, 2026) */
+.tc-stock{margin:20px 0 -8px;font-weight:700;color:var(--amber)}
+.tc-stock.none{color:var(--ink);font-weight:600}
+.tc-fold{overflow:hidden;margin:12px 0 0;border:1px solid var(--line);border-radius:14px;background:#fff}
+.tc-fold>summary{cursor:pointer;padding:13px 16px;font-weight:600;min-height:48px;box-sizing:border-box;color:var(--ink)}
+.tc-fold table.index{margin:0 !important;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+.tc-in,.tc-pd{display:block;font-size:13.5px;line-height:1.4;color:var(--muted);font-weight:600}
+.tc-in.yes{color:var(--amber)}
+.tc-sw{display:flex;gap:8px;margin:14px 0 4px}
+.tc-sw button{flex:0 1 auto;min-height:46px;padding:0 18px;border:1.5px solid #c9ced4;border-radius:999px;background:#fff;color:var(--ink);font:600 15.5px/1.2 var(--font,inherit);cursor:pointer}
+.tc-sw button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
+.only-in li[data-from]:not(.in),.only-in .no-in{display:none !important}

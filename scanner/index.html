@@ -88,6 +88,10 @@ label[for=q]{display:block;font-size:17px}input[type=text]{min-height:50px}
 #verdict tr.pr.ok:first-child,#verdict tr:has(th)+tr.pr.ok,#verdict tr:has(th)+tr.pr.ok+tr.go{background:#f1f8f3}
 #verdict tr:has(th)+tr.pr.ok td:nth-child(1)::after{content:"Lowest";display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;vertical-align:1px}
 #verdict tr.pr:not(:has(+tr.go)){padding-bottom:12px}
+#verdict .tcst{margin:10px 0 0;padding:0 16px;font-weight:700;color:var(--gold)}#verdict .tcst.none{color:var(--ink)}
+#verdict table.nolow tr:has(th)+tr.pr.ok td:nth-child(1)::after{content:none}#verdict table.nolow tr:has(th)+tr.pr.ok,#verdict table.nolow tr:has(th)+tr.pr.ok+tr.go{background:none}
+#verdict .tci,#verdict .tcd{display:block;line-height:1.4}#verdict .tci{color:var(--gold)}#verdict .tcd{color:var(--muted)}
+#verdict .tcfold{border-top:1px solid #e6e9ec}#verdict .tcfold>summary{cursor:pointer;padding:14px 16px;font-size:15.5px;font-weight:600;min-height:48px;box-sizing:border-box}
 #verdict .pk{display:block;font-size:14px;font-weight:400;color:var(--muted)}
 #verdict tr:has(th)+tr.pr.ok td:nth-child(1){position:relative}
 
@@ -728,9 +732,12 @@ function tcAboutHtml(c){
  var bits=[c.length_in?c.length_in+" in":"",(c.length_in&&c.ring_gauge)?"× "+c.ring_gauge+" ring":"",c.strength?("Strength: "+c.strength):"",c.wrapper?("Wrapper: "+c.wrapper):"",c.origin?("Origin: "+c.origin):"",c.rating?("Rating "+c.rating+(c.rating_source?" ("+c.rating_source+")":"")):""].filter(Boolean).join(" · ");
  return "<div class='meta'>About this cigar</div>"+(bits?"<p class='small'>"+esc(bits)+"</p>":"")+(c.notes?"<p class='small'>Tasting notes: "+esc(c.notes)+"</p>":"")+(c.profile_source?"<p class='small'>Profile: "+esc(c.profile_source)+"</p>":"");
 }
+/* In stock first (Dec 30, 2026): the rule lives in feed-photos.js (tcStock). */
+function tcInStock(p){return window.tcStock?(p&&!p.feed_absent?tcStock(p.vendor,p.checked_at,p.tier==="verified"||p.verified===true?"verified":p.tier):0):(tcIsVerified(p)?2:0)}
+function tcFoldRows(list){return !list.length?"":"<details class='tcfold'><summary>"+(window.tcFold?tcFold(list.length):"Older prices")+"</summary><table>"+list.map(function(p){return tcPriceRow(p,false)}).join("")+"</table></details>"}
 function tcPriceRow(p,fresh){
  var ph=(window.TC_FEED_PHOTOS_ENABLED===true&&p.img)?"<img class='tc-feed-photo' src='"+esc(p.img).replace(/'/g,"&#39;")+"' alt='"+esc(p.img_title||"").replace(/'/g,"&#39;")+"' loading='lazy' onerror='this.remove()'>":"";
- return "<tr class='pr"+(fresh?" ok":"")+"'><td>"+ph+esc(p.vendor)+(HIDDEN_COST[p.vendor]?"<br><span class='warn'>⚠ Hidden-cost warning: "+esc(HIDDEN_COST[p.vendor])+"</span>":"")+(window.tcPack&&tcPack(p)?"<span class='pk'>"+esc(tcPack(p))+"</span>":"")+"</td><td>$"+p.per_stick.toFixed(2)+" / stick</td><td class='small'>"+tcVerDate(p.checked_at)+(p.feed_absent?" — Not in Famous's current feed":"")+"</td></tr>"+tcGoRow(p);
+ return "<tr class='pr"+(fresh?" ok":"")+"'><td>"+ph+esc(p.vendor)+(HIDDEN_COST[p.vendor]?"<br><span class='warn'>⚠ Hidden-cost warning: "+esc(HIDDEN_COST[p.vendor])+"</span>":"")+(window.tcPack&&tcPack(p)?"<span class='pk'>"+esc(tcPack(p))+"</span>":"")+"</td><td>$"+p.per_stick.toFixed(2)+" / stick</td><td class='small'>"+(fresh?(tcInStock(p)===2?"<span class='tci'>In stock</span>":"<span class='tcd'>Stock not listed</span>"):"")+"<span class='tcd'>Price date: "+tcVerDate(p.checked_at)+"</span>"+(p.feed_absent?" — Not in Famous's current feed":"")+"</td></tr>"+tcGoRow(p);
 }
 /* Retailer link under each price row (Dec 23, 2026): the link already in the price data, with the
    commission tracking where TrustedCigar has a programme. Opens the retailer's own page. */
@@ -768,21 +775,23 @@ function showVerdict(L,vitola,c){
  var prices=c?(c.trust_prices||c.prices||[]):[];
  if(c)setTimeout(function(){tcStory(c)},0);
  if(c&&prices.length){
-  var ver=prices.filter(tcIsVerified), old=prices.filter(function(p){return !tcIsVerified(p)});
+  var inS=prices.filter(function(p){return tcInStock(p)===2}),unk=prices.filter(function(p){return tcInStock(p)===1});
+  var ver=inS.concat(unk), old=prices.filter(function(p){return !tcInStock(p)});
+  var headSet=inS.length?inS:unk,nStores=Object.keys(inS.reduce(function(o,p){o[p.vendor]=1;return o},{})).length;
   if(ver.length){
    /* Card 1 (Appendix A as amended Dec 2, 2026): shows only when a
       price was verified in the last 14 days. Verified range and Best
       verified come from verified rows alone; Last seen rows sit below
       them in the table and never count toward either figure. */
-   var lo=ver[0].per_stick, hi=ver[ver.length-1].per_stick; 
-   var head="<p><b>Recent price"+(ver.length>1?"s":"")+": $"+lo.toFixed(2)+(hi>lo?" to $"+hi.toFixed(2):"")+" per stick</b></p>";
-   var rows=ver.map(function(p){return tcPriceRow(p,true)}).join("")+old.map(function(p){return tcPriceRow(p,false)}).join("");
+   var lo=headSet[0].per_stick, hi=headSet[headSet.length-1].per_stick; 
+   var head="<p class='tcst'>"+(inS.length?"In stock at "+nStores+(nStores===1?" store":" stores")+" when we last looked":"Gotham Cigars has a current price, but its file doesn’t say if it’s in stock")+"</p><p><b>"+(inS.length?"In-stock price":"Recent price")+(headSet.length>1?"s":"")+": $"+lo.toFixed(2)+(hi>lo?" to $"+hi.toFixed(2):"")+" per stick</b></p>";
+   var rows=ver.map(function(p){return tcPriceRow(p,true)}).join("");
    v.innerHTML=nameHtml+
    "<div class='meta'>"+[c.length_in?c.length_in+" in":"",(c.length_in&&c.ring_gauge)?"× "+c.ring_gauge+" ring":"",c.strength||"",c.origin||"",c.wrapper?c.wrapper+" wrapper":""].filter(Boolean).join(" · ")+(c.rating?" · Rating "+c.rating+(c.rating_source?" ("+esc(c.rating_source)+")":""):"")+"</div>"+
    head+
    (c.msrp?"<p class='small'>MSRP: $"+Number(c.msrp).toFixed(2)+" per stick</p>":"")+
    (c.notes?"<p class='small'>Tasting notes: "+esc(c.notes)+(c.profile_source?" ("+esc(c.profile_source)+")":"")+"</p>":"")+
-   "<table><tr><th>Retailer</th><th>Per-stick</th><th>Date</th></tr>"+rows+"</table>"+
+   "<table"+(inS.length?"":" class='nolow'")+"><tr><th>Retailer</th><th>Per-stick</th><th>Price date</th></tr>"+rows+"</table>"+tcFoldRows(old)+
    "<p class='small'><a href='/about-privacy.html' style='color:inherit'>We may earn a commission. It never changes which prices show or their order</a></p>"+
    /* Shipping disclaimer — approved Nov 26, 2026. */
    "<p class='small'>Shipping rules differ by retailer and by state, and some retailers cannot ship to every state — check the retailer's shipping page before you order.</p>";
@@ -800,8 +809,8 @@ function showVerdict(L,vitola,c){
   var _liveOld=old.filter(function(p){return !p.feed_absent});
   var recent=(_liveOld.length?_liveOld:old).slice().sort(function(a,b){return String(b.checked_at).localeCompare(String(a.checked_at))})[0];
   var rows2=old.map(function(p){return tcPriceRow(p,false)}).join("");
-  v.innerHTML=nameHtml+"<div class='meta'>Prices</div>"+
-  "<p><b>$"+recent.per_stick.toFixed(2)+" per stick at "+esc(recent.vendor)+", "+tcVerDate(recent.checked_at)+(recent.feed_absent?" — Not in Famous's current feed":"")+".</b></p>"+
+  v.innerHTML=nameHtml+"<div class='meta'>Prices</div><p class='tcst none'>We can’t confirm any store has this right now. These are the last prices we have.</p>"+
+  "<p><b>$"+recent.per_stick.toFixed(2)+" per stick at "+esc(recent.vendor)+", price date "+tcVerDate(recent.checked_at)+(recent.feed_absent?" — Not in Famous's current feed":"")+".</b></p>"+
   "<table><tr><th>Retailer</th><th>Per-stick</th><th>Date</th></tr>"+rows2+"</table>"+
     "<p class='small'>Want a newer price? Leave your email when the prompt appears and we will email it to you — it will be in your History box too.</p>"+
   tcAboutHtml(c);
@@ -828,7 +837,7 @@ function showVerdict(L,vitola,c){
    var lo2=best[0].p.per_stick, hi2=best[best.length-1].p.per_stick;
    html+="<p>No price on record for this size.</p>"+
    "<p><b>Other sizes of this line: $"+lo2.toFixed(2)+" to $"+hi2.toFixed(2)+" per stick.</b></p>"+
-   best.map(function(b){return "<p class='small'>"+esc(dispName(b.vit||""))+" — $"+b.p.per_stick.toFixed(2)+" per stick at "+esc(b.p.vendor)+", "+tcVerDate(b.p.checked_at)+(b.p.feed_absent?" — Not in Famous's current feed":"")+".</p>"}).join("");
+   best.map(function(b){return "<p class='small'>"+esc(dispName(b.vit||""))+" — $"+b.p.per_stick.toFixed(2)+" per stick at "+esc(b.p.vendor)+", price date "+tcVerDate(b.p.checked_at)+(b.p.feed_absent?" — Not in Famous's current feed":"")+".</p>"}).join("");
   }else{
    /* Card 5: nothing on record at any level. */
    html+="<p><b>No price on record yet.</b></p>"+

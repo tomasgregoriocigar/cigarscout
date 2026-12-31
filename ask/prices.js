@@ -40,7 +40,7 @@
     cell(tr, first);
     var p = cell(tr, cash(r.ps), "price"), s = document.createElement("span"), w = packWords(r.pack);
     s.className = "per"; s.textContent = "per stick" + (w ? " · " + w : ""); p.appendChild(s);
-    cell(tr, window.tcDay(r.iso), r.isNew ? "ok" : "");
+    cell(tr, window.tcPriceDay(r.iso), r.isNew ? "ok" : "");
     var l = cell(tr, ""), a = document.createElement("a");
     if (href) { a.href = href; a.textContent = linkText; if (paid) { a.rel = "nofollow sponsored"; } l.appendChild(a); }
     tr.className = r.isNew ? "" : "old";
@@ -57,7 +57,7 @@
         r.forEach(function (x) { var tr = document.createElement("tr"); line(tr, x.shop, x, "See it at " + x.shop, x.url, true); b.appendChild(tr); });
         if (r[0].isNew) { b.rows[0].className = "low"; }
         var s = document.querySelector("[data-lowest]"), w = packWords(r[0].pack);
-        if (s) { s.textContent = "The lowest " + (r[0].isNew ? "recent " : "") + "price we have is " + cash(r[0].ps) + " a stick at " + r[0].shop + (w ? " (" + w + ")" : "") + ", read " + window.tcDay(r[0].iso) + "."; }
+        if (s) { s.textContent = "The lowest " + (r[0].isNew ? "recent " : "") + "price we have is " + cash(r[0].ps) + " a stick at " + r[0].shop + (w ? " (" + w + ")" : "") + ", price date " + window.tcDay(r[0].iso) + "."; }
       }).catch(function () {});
     });
     [].forEach.call(document.querySelectorAll("tr[data-from]"), function (tr) {
