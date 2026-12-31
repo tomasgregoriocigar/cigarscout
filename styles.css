@@ -234,3 +234,9 @@ header.site .name::before{width:26px;height:26px;margin-right:7px}
 .home .logo::before{display:inline-block;width:.92em;height:.92em;margin-right:.2em;vertical-align:-.13em}
 @media (max-width:360px){header.site .name::before{width:22px;height:22px;margin-right:5px}main.home .logo{font-size:38px}}
 @media (max-width:345px){nav.main a{padding:0 4px}header.site .name{font-size:16px}header.site .name::before{width:19px;height:19px;margin-right:4px}}
+/* The short story under a cigar's name (Dec 30, 2026) */
+.story{max-width:38em;margin:6px auto 24px}
+.story p{font-size:19px;line-height:1.55;margin:0 0 14px;color:#111827}
+.story b{font-weight:700}
+.story a{color:#0b6b3a}
+.story p.story-src{font-size:14px;color:#5b6470;margin:0}

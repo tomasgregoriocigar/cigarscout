@@ -33,7 +33,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
   #tcBackBar button,#btnHist{min-width:0}
   #agegate button{width:100%}
 }
-.verdict{border:1px solid var(--gold)} .name{font-size:19px;font-weight:700}.meta{color:var(--muted);font-size:13px;margin-top:3px}
+.verdict{border:1px solid var(--gold)} .tc-story{margin:12px 0 4px}.tc-story p{font-size:18px;line-height:1.55;margin:0 0 12px;color:#111827}.tc-story b{font-weight:700}.tc-story a{color:#0b6b3a}.tc-story p.src{font-size:13px;color:#5b6470}.name{font-size:19px;font-weight:700}.meta{color:var(--muted);font-size:13px;margin-top:3px}
 #reader{width:100%;border-radius:12px;overflow:hidden;background:#000;min-height:180px}
 #reader video{width:100%!important;height:auto!important;display:block}
 .status{font-size:14px;color:var(--muted);margin-top:10px;min-height:20px;line-height:1.45}
@@ -739,6 +739,19 @@ function tcGoRow(p){
  var u=window.tcTrack?window.tcTrack(p.url):p.url;
  return "<tr class='go'><td colspan='3'><a href='"+esc(u).replace(/'/g,"&#39;")+"' target='_blank' rel='nofollow sponsored noopener'>See it at "+esc(p.vendor)+"</a></td></tr>";
 }
+/* The cigar's short story, right under its name (Tomás, Dec 30, 2026): wrapper, filler, flavors and a drink. One small
+   file holds the stories of about twenty cigars. With a story on screen the old small-print profile lines go. */
+function tcStory(c){
+ var v=document.getElementById("verdict"),m=/\/cigars\/([^\/]+)\.html/.exec((c&&c.page)||""); if(!v)return;
+ v.setAttribute("data-story",m?m[1]:""); if(!m)return;
+ var s=m[1],k=0; for(var i=0;i<s.length;i++)k+=s.charCodeAt(i);
+ fetch("/scanner/story/"+(k%128)+".json").then(function(r){return r.ok?r.json():null}).then(function(j){
+  var t=j&&j[s],n=v.querySelector(".name"); if(!t||!n||v.getAttribute("data-story")!==s||v.querySelector(".tc-story"))return;
+  var d=document.createElement("div"); d.className="tc-story"; d.innerHTML="<p>"+t[0]+"</p><p>"+t[1]+"</p><p class='src'>"+t[2]+"</p>";
+  n.parentNode.insertBefore(d,n.nextSibling);
+  [].forEach.call(v.querySelectorAll(".meta,p.small"),function(e){var x=e.textContent;if(e.className==="meta"?x!=="Prices":/^(Tasting notes:|Strength:|Wrapper:|Profile:|[\d.]+ in ·)/.test(x))e.style.display="none"});
+ }).catch(function(){});
+}
 function showVerdict(L,vitola,c){
  var _pingOk=!window.__tcNoPing;window.__tcNoPing=false;
  collapseToVerdict();
@@ -753,6 +766,7 @@ function showVerdict(L,vitola,c){
  }
  var nameHtml="<div class='name'>"+esc(dispName(c?c.brand:L.brand))+" "+esc(dispName((c?c.line:L.line)||""))+(((c?c.vitola:vitola)||"")?" — "+esc(dispName((c?c.vitola:vitola)||"")):"")+"</div>";
  var prices=c?(c.trust_prices||c.prices||[]):[];
+ if(c)setTimeout(function(){tcStory(c)},0);
  if(c&&prices.length){
   var ver=prices.filter(tcIsVerified), old=prices.filter(function(p){return !tcIsVerified(p)});
   if(ver.length){
