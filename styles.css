@@ -253,3 +253,15 @@ header.site .name::before{width:26px;height:26px;margin-right:7px}
 .tc-sw button{flex:0 1 auto;min-height:46px;padding:0 18px;border:1.5px solid #c9ced4;border-radius:999px;background:#fff;color:var(--ink);font:600 15.5px/1.2 var(--font,inherit);cursor:pointer}
 .tc-sw button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
 .only-in li[data-from]:not(.in),.only-in .no-in{display:none !important}
+
+/* facts block on cigar pages (factswrite.py) */
+.facts{margin:26px 0 6px;padding:18px 18px 14px;border:1px solid #e3d9c8;border-radius:14px;background:#fffdf8}
+.facts h2{font-size:22px;margin:0 0 10px}
+.facts dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px 26px}
+.facts dl div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid #efe7da;font-size:17px;line-height:1.4}
+.facts dt{flex:0 0 104px;color:#5f564b}.facts dd{margin:0;font-weight:600;color:var(--ink)}
+.facts .f-o{color:var(--amber-dark)}.facts .f-src{font-size:14px;color:#5f564b;margin:10px 0 0}
+.facts .f-ask{margin:12px 0 2px;display:flex;flex-wrap:wrap;gap:10px}
+.facts .f-ask a{display:inline-block;padding:11px 18px;border-radius:999px;border:1px solid var(--amber-dark);color:var(--amber-dark);font-weight:700;text-decoration:none;font-size:16px}
+.facts .f-ask a:first-child{background:var(--amber-dark);color:#fff}
+/* end facts block */
